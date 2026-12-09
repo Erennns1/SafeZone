@@ -27,7 +27,7 @@ Work is split **by feature**: each member builds their feature end-to-end (datab
 
 | Feature | Scope | Owner |
 |---|---|---|
-| **Users & Authentication** | Sign up, log in, profile page | _TBD_ |
+| **Users & Authentication** | Sign up, log in, profile page, moderation, deploying to Firebase Hosting | _TBD_ |
 | **Map & Streets** | Street / neighborhood data, Sarajevo map, street detail page | _TBD_ |
 | **Ratings & Reports** | Rating form, report form, average score, coloring streets by score | _TBD_ |
 
@@ -44,7 +44,51 @@ Shared work (done together): project skeleton, database connection, common UI st
 
 ## Tech Stack
 
-_To be decided by the team._
+| Part | Technology |
+|---|---|
+| Frontend | [React](https://react.dev) + [Vite](https://vite.dev) |
+| Map | [Leaflet](https://leafletjs.com) + [OpenStreetMap](https://www.openstreetmap.org) |
+| Authentication | Firebase Authentication |
+| Database | Cloud Firestore |
+| Hosting | Firebase Hosting |
+
+## Getting Started
+
+Requirements: [Node.js](https://nodejs.org) 20 or newer.
+
+```bash
+git clone https://github.com/Erennns1/SafeZone.git
+cd SafeZone/frontend
+npm install
+```
+
+Create the Firebase config file:
+
+1. Copy `frontend/.env.example` to `frontend/.env`.
+2. Fill it in from **Firebase Console → Project settings → Your apps → Web app config**.
+
+> `.env` is ignored by git. Never commit it.
+
+Start the app:
+
+```bash
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+## Project Structure
+
+```
+frontend/
+├── src/
+│   ├── components/
+│   │   └── MapView.jsx   # Sarajevo map
+│   ├── firebase.js       # Shared Firebase connection (auth, db)
+│   ├── App.jsx           # Page layout
+│   └── main.jsx          # Entry point
+└── .env.example          # Firebase config template
+```
 
 ## Contributing
 
