@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router'
+import Header from './components/Header.jsx'
 import HomePage from './pages/HomePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
@@ -12,10 +13,7 @@ import './App.css'
 function App() {
   return (
     <div className="app">
-      <header className="header">
-        <h1>SafeZone</h1>
-        <p>Find safe streets in Sarajevo, rated by local residents</p>
-      </header>
+      <Header />
       <main className="content">
         <Routes>
           <Route path="/" element={<HomePage />} />
