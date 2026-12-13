@@ -1,17 +1,19 @@
 // Firebase connection shared by the whole app.
-// Values come from frontend/.env (copy .env.example and fill it in from
-// Firebase Console → Project settings → Your apps → Web app config).
+//
+// This web config is not a secret: Firebase sends it to every visitor's
+// browser anyway. Data is protected by Firestore security rules, not by
+// hiding these values. Keeping it in the code means nobody needs a .env file.
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: 'AIzaSyB0TiFje_FMMPdseauYkK8ndlEzU-cm86o',
+  authDomain: 'safezone-38a42.firebaseapp.com',
+  projectId: 'safezone-38a42',
+  storageBucket: 'safezone-38a42.firebasestorage.app',
+  messagingSenderId: '8802498806',
+  appId: '1:8802498806:web:e11847f4755d81938994d7',
 }
 
 const app = initializeApp(firebaseConfig)

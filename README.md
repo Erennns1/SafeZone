@@ -60,22 +60,10 @@ Requirements: [Node.js](https://nodejs.org) 20 or newer.
 git clone https://github.com/Erennns1/SafeZone.git
 cd SafeZone/frontend
 npm install
-```
-
-Create the Firebase config file:
-
-1. Copy `frontend/.env.example` to `frontend/.env`.
-2. Fill it in from **Firebase Console → Project settings → Your apps → Web app config**.
-
-> `.env` is ignored by git. Never commit it.
-
-Start the app:
-
-```bash
 npm run dev
 ```
 
-Then open http://localhost:5173.
+Then open http://localhost:5173. No extra setup is needed: the Firebase config is already in `src/firebase.js`.
 
 ## Project Structure
 
@@ -87,7 +75,7 @@ frontend/
 │   ├── firebase.js       # Shared Firebase connection (auth, db)
 │   ├── App.jsx           # Page layout
 │   └── main.jsx          # Entry point
-└── .env.example          # Firebase config template
+└── package.json
 ```
 
 ## Contributing
