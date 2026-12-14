@@ -2,8 +2,14 @@
   box-sizing: border-box;
 }
 
+/* The app has a light design only, so keep it light in dark mode too. */
+:root {
+  color-scheme: light;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1a1a1a;
+  background: #ffffff;
 }
