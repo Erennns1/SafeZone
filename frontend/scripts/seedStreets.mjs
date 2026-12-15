@@ -1,5 +1,6 @@
 import { doc, getDocFromServer, runTransaction, terminate } from 'firebase/firestore'
 import { db } from '../src/firebase.js'
+import { offenders } from '../src/data/offenders.js'
 import { streets } from '../src/data/streets.js'
 
 const initialScores = {
@@ -12,27 +13,59 @@ const initialScores = {
 }
 
 try {
-  const references = streets.map(({ id }) => doc(db, 'streets', id))
-  const addedCount = await runTransaction(db, async (transaction) => {
-    const snapshots = await Promise.all(references.map((reference) => transaction.get(reference)))
-    let added = 0
+  const offenderCounts = new Map(streets.map(({ id }) => [id, 0]))
+  const offenderIds = new Set()
+  for (const { id, streetId, caseCode, isDemo } of offenders) {
+    if (!offenderCounts.has(streetId) || isDemo !== true || !/^demo-\d{3}$/.test(id)
+      || caseCode !== id.toUpperCase() || offenderIds.has(id)) {
+      throw new Error(`Invalid demo record: ${id}`)
+    }
+    offenderIds.add(id)
+    offenderCounts.set(streetId, offenderCounts.get(streetId) + 1)
+  }
 
-    for (const [index, snapshot] of snapshots.entries()) {
-      // Preserve existing addresses and ratings if the seed is run again.
-      if (snapshot.exists()) continue
+  const streetRefs = streets.map(({ id }) => doc(db, 'streets', id))
+  const offenderRefs = offenders.map(({ id }) => doc(db, 'offenders', id))
+  const result = await runTransaction(db, async (transaction) => {
+    const streetSnapshots = await Promise.all(streetRefs.map((ref) => transaction.get(ref)))
+    const offenderSnapshots = await Promise.all(offenderRefs.map((ref) => transaction.get(ref)))
+    let addedStreets = 0
+    let updatedStreetCounts = 0
+    let writtenDemoRecords = 0
 
-      transaction.set(references[index], { ...streets[index], ...initialScores })
-      added += 1
+    for (const [index, snapshot] of streetSnapshots.entries()) {
+      const street = streets[index]
+      const offenderCount = offenderCounts.get(street.id)
+      if (!snapshot.exists()) {
+        transaction.set(streetRefs[index], { ...street, ...initialScores, offenderCount })
+        addedStreets += 1
+      } else if (snapshot.get('offenderCount') !== offenderCount) {
+        transaction.update(streetRefs[index], { offenderCount })
+        updatedStreetCounts += 1
+      }
     }
 
-    return added
+    for (const [index, snapshot] of offenderSnapshots.entries()) {
+      const { id, ...record } = offenders[index]
+      if (snapshot.exists() && (snapshot.get('isDemo') !== true || snapshot.get('caseCode') !== record.caseCode)) {
+        throw new Error(`Existing document is not the expected demo record: ${id}`)
+      }
+      if (!snapshot.exists() || Object.entries(record).some(([key, value]) => snapshot.get(key) !== value)) {
+        transaction.set(offenderRefs[index], record)
+        writtenDemoRecords += 1
+      }
+    }
+
+    return { addedStreets, updatedStreetCounts, writtenDemoRecords }
   })
 
   const example = await getDocFromServer(doc(db, 'streets', 'ferhadija'))
-  if (!example.exists()) throw new Error('Could not verify streets/ferhadija')
+  if (!example.exists() || example.get('offenderCount') !== offenderCounts.get('ferhadija')) {
+    throw new Error('Could not verify the demo count in streets/ferhadija')
+  }
 
-  console.log(`Added ${addedCount} streets and kept ${streets.length - addedCount} existing streets.`)
-  console.log(`Verified streets/${example.id}: ${example.get('name')}`)
+  console.log(`Added ${result.addedStreets} streets, updated ${result.updatedStreetCounts} street counts, and wrote ${result.writtenDemoRecords} demo records.`)
+  console.log(`Verified streets/${example.id}: ${example.get('offenderCount')} demo records`)
 } catch (error) {
   console.error('Street seed could not be completed and verified:', error)
   process.exitCode = 1
