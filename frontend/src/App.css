@@ -220,3 +220,38 @@
   background: #e8f5e9;
   color: #1b5e20;
 }
+
+/* Offender alert box on the street page. Owner: Serkan. */
+.offender-alert {
+  max-width: 420px;
+  margin: 16px 0;
+  padding: 10px 14px;
+  border: 1px solid #cfd6df;
+  border-left-width: 6px;
+  border-radius: 6px;
+  background: #f6f8fa;
+}
+
+.offender-alert.warning {
+  border-color: #7b1fa2;
+  background: #f8f1fd;
+  color: #4a148c;
+}
+
+.offender-alert.clear {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.offender-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.demo-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #5f6b77;
+}
