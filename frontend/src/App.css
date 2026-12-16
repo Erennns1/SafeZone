@@ -115,3 +115,59 @@
   height: 100%;
   width: 100%;
 }
+
+/* Rating and report forms on the street page. Owner: Serkan. */
+.rating-form,
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+  margin: 16px 0;
+}
+
+.rating-form h3,
+.report-form h3 {
+  margin: 0;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rating-label {
+  font-weight: 600;
+}
+
+.star {
+  padding: 0 2px;
+  border: none;
+  background: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #c9d1d9;
+  cursor: pointer;
+}
+
+.star.filled {
+  color: #f9a825;
+}
+
+.submit-button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #1f3a5f;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
