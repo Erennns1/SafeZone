@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth'
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db } from '../firebase.js'
+import { useAuth } from '../context/AuthContext.jsx'
 
 // Firebase error codes → messages people can understand.
 const ERROR_MESSAGES = {
@@ -16,6 +17,7 @@ const ERROR_MESSAGES = {
 // Creates the account in Firebase Auth and a users/{uid} document in Firestore.
 function RegisterPage() {
   const navigate = useNavigate()
+  const { refreshUser } = useAuth()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -40,6 +42,7 @@ function RegisterPage() {
     try {
       const { user } = await createUserWithEmailAndPassword(auth, email.trim(), password)
       await updateProfile(user, { displayName: trimmedName })
+      refreshUser() // so the header shows the new name right away
       await setDoc(doc(db, 'users', user.uid), {
         name: trimmedName,
         email: user.email,
