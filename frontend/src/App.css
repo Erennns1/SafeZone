@@ -171,3 +171,23 @@
   opacity: 0.6;
   cursor: default;
 }
+
+.report-form textarea {
+  padding: 8px 10px;
+  border: 1px solid #b8c2cc;
+  border-radius: 6px;
+  font: inherit;
+  resize: vertical;
+}
+
+.report-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: #5f6b77;
+}
+
+.counter.invalid {
+  color: #c62828;
+}
