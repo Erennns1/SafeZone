@@ -44,6 +44,15 @@ function OffenderAlert({ streetId }) {
       ) : (
         <strong>No registered offenders on this street.</strong>
       )}
+      {count > 0 && (
+        <ul className="offender-list">
+          {offenders.map(({ id, caseCode, offenseType, convictionYear }) => (
+            <li key={id}>
+              {caseCode} · {offenseType} · {convictionYear}
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="demo-note">Demo data — all records are fictional.</p>
     </div>
   )
