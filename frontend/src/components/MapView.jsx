@@ -41,8 +41,8 @@ function MapView() {
         <CircleMarker
           key={id}
           center={[lat, lng]}
-          radius={6}
-          pathOptions={{ color: STREET_MARKER_COLOR, fillOpacity: 0.85 }}
+          radius={4}
+          pathOptions={{ color: STREET_MARKER_COLOR, weight: 1, fillOpacity: 0.85 }}
         />
       ))}
       {loadFailed && (
