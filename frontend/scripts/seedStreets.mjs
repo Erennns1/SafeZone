@@ -30,18 +30,19 @@ try {
     const streetSnapshots = await Promise.all(streetRefs.map((ref) => transaction.get(ref)))
     const offenderSnapshots = await Promise.all(offenderRefs.map((ref) => transaction.get(ref)))
     let addedStreets = 0
-    let updatedStreetCounts = 0
+    let updatedStreets = 0
     let writtenDemoRecords = 0
 
     for (const [index, snapshot] of streetSnapshots.entries()) {
       const street = streets[index]
-      const offenderCount = offenderCounts.get(street.id)
+      const { lat, lng } = street
+      const fields = { lat, lng, offenderCount: offenderCounts.get(street.id) }
       if (!snapshot.exists()) {
-        transaction.set(streetRefs[index], { ...street, ...initialScores, offenderCount })
+        transaction.set(streetRefs[index], { ...street, ...initialScores, ...fields })
         addedStreets += 1
-      } else if (snapshot.get('offenderCount') !== offenderCount) {
-        transaction.update(streetRefs[index], { offenderCount })
-        updatedStreetCounts += 1
+      } else if (Object.entries(fields).some(([key, value]) => snapshot.get(key) !== value)) {
+        transaction.update(streetRefs[index], fields)
+        updatedStreets += 1
       }
     }
 
@@ -56,7 +57,7 @@ try {
       }
     }
 
-    return { addedStreets, updatedStreetCounts, writtenDemoRecords }
+    return { addedStreets, updatedStreets, writtenDemoRecords }
   })
 
   const example = await getDocFromServer(doc(db, 'streets', 'ferhadija'))
@@ -64,7 +65,7 @@ try {
     throw new Error('Could not verify the demo count in streets/ferhadija')
   }
 
-  console.log(`Added ${result.addedStreets} streets, updated ${result.updatedStreetCounts} street counts, and wrote ${result.writtenDemoRecords} demo records.`)
+  console.log(`Added ${result.addedStreets} streets, updated ${result.updatedStreets} street documents, and wrote ${result.writtenDemoRecords} demo records.`)
   console.log(`Verified streets/${example.id}: ${example.get('offenderCount')} demo records`)
 } catch (error) {
   console.error('Street seed could not be completed and verified:', error)
