@@ -13,44 +13,44 @@ export const streets = [
     id: 'telali',
     name: 'Telali',
     neighborhood: 'Stari Grad',
-    lat: 43.8590691,
-    lng: 18.433907, // OSM way 10560738
+    lat: 43.8591243,
+    lng: 18.4342643, // OSM way 9936830
   },
   {
     id: 'bravadziluk',
     name: 'Bravadžiluk',
     neighborhood: 'Stari Grad',
-    lat: 43.8589842,
-    lng: 18.4316732, // OSM way 10488876
+    lat: 43.8589542,
+    lng: 18.4326747, // OSM way 1122971100
   },
   {
     id: 'kazandziluk',
     name: 'Kazandžiluk',
     neighborhood: 'Stari Grad',
-    lat: 43.8591463,
-    lng: 18.4317114, // OSM way 23784547
+    lat: 43.8593451,
+    lng: 18.4311028, // OSM way 23784547
   },
   {
     id: 'veliki-alifakovac',
     name: 'Veliki Alifakovac',
     neighborhood: 'Stari Grad',
-    lat: 43.8584948,
-    lng: 18.4341884, // OSM way 10492832
+    lat: 43.8581558,
+    lng: 18.4353919, // OSM way 10063482
   },
   // Centar
   {
     id: 'titova-ulica',
     name: 'Maršala Tita',
     neighborhood: 'Centar',
-    lat: 43.8583668,
-    lng: 18.412784, // OSM way 624101831
+    lat: 43.858935,
+    lng: 18.4171803, // OSM way 624101840
   },
   {
     id: 'alipasina',
     name: 'Alipašina',
     neighborhood: 'Centar',
-    lat: 43.8583497,
-    lng: 18.4120546, // OSM way 494882236
+    lat: 43.8605963,
+    lng: 18.4117571, // OSM way 683000879
   },
   {
     id: 'vrazova',
@@ -85,15 +85,15 @@ export const streets = [
     id: 'lozionicka',
     name: 'Ložionička',
     neighborhood: 'Novo Sarajevo',
-    lat: 43.8525915,
-    lng: 18.3852644, // OSM way 663793279
+    lat: 43.8556718,
+    lng: 18.3845318, // OSM way 9823393
   },
   {
     id: 'vilsonovo-setaliste',
     name: 'Vilsonovo šetalište',
     neighborhood: 'Novo Sarajevo',
-    lat: 43.8516151,
-    lng: 18.3855033, // OSM way 1357707914
+    lat: 43.8515974,
+    lng: 18.3869286, // OSM way 10501705
   },
   {
     id: 'kolodvorska',
@@ -121,8 +121,8 @@ export const streets = [
     id: 'srdana-aleksica',
     name: 'Srđana Aleksića',
     neighborhood: 'Novi Grad',
-    lat: 43.8513103,
-    lng: 18.3572579, // OSM way 77730262
+    lat: 43.8514886,
+    lng: 18.3587484, // OSM way 77730262
   },
   {
     id: 'bulevar-mese-selimovica',
@@ -150,8 +150,8 @@ export const streets = [
     id: 'mala-aleja',
     name: 'Mala aleja',
     neighborhood: 'Ilidža',
-    lat: 43.8299125,
-    lng: 18.3078016, // OSM way 1311957822
+    lat: 43.8298989,
+    lng: 18.3079783, // OSM way 1311957822
   },
   {
     id: 'rustem-pasina',
