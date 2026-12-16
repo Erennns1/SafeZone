@@ -1,8 +1,19 @@
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useNavigate } from 'react-router'
+import { signOut } from 'firebase/auth'
+import { auth } from '../firebase.js'
+import { useAuth } from '../context/AuthContext.jsx'
 
 // Top bar with the logo and page links. Owner: Eren.
-// On Dec 16 it will show the logged in user and a Log out button.
+// Logged in: the user's name, Profile and Log out. Logged out: Log in and Sign up.
 function Header() {
+  const navigate = useNavigate()
+  const { user, loading } = useAuth()
+
+  async function handleLogout() {
+    await signOut(auth)
+    navigate('/')
+  }
+
   return (
     <header className="header">
       <Link to="/" className="logo">
@@ -11,9 +22,21 @@ function Header() {
       </Link>
       <nav className="nav">
         <NavLink to="/" end>Map</NavLink>
-        <NavLink to="/login">Log in</NavLink>
-        <NavLink to="/register">Sign up</NavLink>
-        <NavLink to="/profile">Profile</NavLink>
+        {!loading && user && (
+          <>
+            <NavLink to="/profile">Profile</NavLink>
+            <span className="nav-user">{user.displayName || user.email}</span>
+            <button type="button" className="nav-button" onClick={handleLogout}>
+              Log out
+            </button>
+          </>
+        )}
+        {!loading && !user && (
+          <>
+            <NavLink to="/login">Log in</NavLink>
+            <NavLink to="/register">Sign up</NavLink>
+          </>
+        )}
       </nav>
     </header>
   )
