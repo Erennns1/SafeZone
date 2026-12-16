@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import { saveRating } from '../services/ratings.js'
+
+// Until log in is ready (Dec 19) every rating is saved as this test user.
+const TEST_USER_ID = 'test-user'
 
 // The 4 things people rate. key = field name in Firestore (see the team plan, section 4).
 // For every criterion 1 = bad and 5 = good ("noise": 5 = quiet).
@@ -15,16 +19,30 @@ const STARS = [1, 2, 3, 4, 5]
 function RatingForm({ streetId }) {
   // { safety: 4, lighting: 2, ... } — a criterion is missing until it is picked.
   const [scores, setScores] = useState({})
+  const [saving, setSaving] = useState(false)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
 
   const allPicked = CRITERIA.every(({ key }) => scores[key])
 
   function pickScore(key, value) {
     setScores({ ...scores, [key]: value })
+    setMessage('')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    console.log('Rating for', streetId, scores)
+    setSaving(true)
+    setMessage('')
+    setError('')
+    try {
+      await saveRating(streetId, TEST_USER_ID, scores)
+      setMessage('Thanks! Your rating was saved.')
+    } catch (err) {
+      console.error(err)
+      setError('Could not save your rating. Please try again.')
+    }
+    setSaving(false)
   }
 
   return (
@@ -48,8 +66,10 @@ function RatingForm({ streetId }) {
           </div>
         </div>
       ))}
-      <button type="submit" className="submit-button" disabled={!allPicked}>
-        Submit
+      {message && <p className="form-success">{message}</p>}
+      {error && <p className="form-error">{error}</p>}
+      <button type="submit" className="submit-button" disabled={!allPicked || saving}>
+        {saving ? 'Saving...' : 'Submit'}
       </button>
     </form>
   )
