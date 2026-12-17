@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { CircleMarker, MapContainer, TileLayer } from 'react-leaflet'
+import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet'
+import { Link } from 'react-router'
 import 'leaflet/dist/leaflet.css'
 import { getStreets } from '../services/streets.js'
 
@@ -37,13 +38,29 @@ function MapView() {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {streets.map(({ id, lat, lng }) => (
+      {streets.map(({ id, name, neighborhood, lat, lng, avgScore, ratingCount, offenderCount }) => (
         <CircleMarker
           key={id}
           center={[lat, lng]}
           radius={4}
           pathOptions={{ color: STREET_MARKER_COLOR, weight: 1, fillOpacity: 0.85 }}
-        />
+        >
+          <Popup>
+            <strong>{name}</strong>
+            <div>{neighborhood}</div>
+            <div>
+              {ratingCount > 0 && Number.isFinite(avgScore)
+                ? `Average rating: ${avgScore.toFixed(1)} / 5`
+                : 'No ratings yet'}
+            </div>
+            {offenderCount > 0 && (
+              <div className="street-popup-demo">
+                Demo data: {offenderCount} fictional offender {offenderCount === 1 ? 'record' : 'records'}
+              </div>
+            )}
+            <Link to={`/street/${encodeURIComponent(id)}`}>Details</Link>
+          </Popup>
+        </CircleMarker>
       ))}
       {loadFailed && (
         <p
