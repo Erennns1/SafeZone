@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // SafeZone Firestore security rules. Owner: Eren.
-// Not published yet: the database stays in test mode until Dec 19 (team plan v2).
+// Published on Dec 18. To publish changes: firebase deploy --only firestore:rules
 // Anyone can read everything; only signed-in users can write, and only their own data.
 // Anything not listed here is denied.
 service cloud.firestore {
