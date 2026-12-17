@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// SafeZone Firestore security rules. Owner: Eren.
+// Not published yet: the database stays in test mode until Dec 19 (team plan v2).
+// Anyone can read everything; only signed-in users can write, and only their own data.
+// Anything not listed here is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isScore(value) {
+      return value is int && value >= 1 && value <= 5;
+    }
+
+    // Streets are created by the seed script. Users may only refresh the averages
+    // after rating (Serkan's updateStreetAverages). name, location and offenderCount
+    // can never be changed from the app.
+    match /streets/{streetId} {
+      allow read: if true;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['avgScore', 'avgSafety', 'avgLighting', 'avgNoise', 'avgCleanliness', 'ratingCount']);
+    }
+
+    // One rating per person per street: the id must be "{streetId}_{uid}".
+    match /ratings/{ratingId} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && ratingId == request.resource.data.streetId + '_' + request.auth.uid
+        && isScore(request.resource.data.safety)
+        && isScore(request.resource.data.lighting)
+        && isScore(request.resource.data.noise)
+        && isScore(request.resource.data.cleanliness);
+    }
+
+    // Reports are written by their author and start unflagged.
+    // Any signed-in user may flag a report, but cannot change anything else.
+    match /reports/{reportId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.flagged == false
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 10
+        && request.resource.data.text.size() <= 500;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['flagged']);
+    }
+
+    // Each user can only write their own profile document.
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Fictional demo records: everyone can read, nobody can write from the app.
+    // Only the seed script fills them, before these rules are published.
+    match /offenders/{offenderId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
