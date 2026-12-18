@@ -1,14 +1,65 @@
-import { useParams } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { getStreet } from '../services/streets.js'
 
 // Street detail page. Owner: Yavuz (Dec 18).
-// Serkan adds the rating and report forms here on Dec 19.
+function StreetDetails({ streetId }) {
+  const [street, setStreet] = useState(undefined)
+  const [loadFailed, setLoadFailed] = useState(false)
+
+  useEffect(() => {
+    let active = true
+
+    getStreet(streetId).then(
+      (result) => {
+        if (active) setStreet(result)
+      },
+      () => {
+        if (active) setLoadFailed(true)
+      },
+    )
+
+    return () => {
+      active = false
+    }
+  }, [streetId])
+
+  if (loadFailed) {
+    return <p role="alert">Could not load the street. Refresh the page to try again.</p>
+  }
+
+  if (street === undefined) {
+    return <p role="status">Loading street...</p>
+  }
+
+  if (!street) {
+    return <h2>Street not found</h2>
+  }
+
+  const { name, neighborhood, avgScore, ratingCount = 0 } = street
+  const hasRatings = ratingCount > 0 && Number.isFinite(avgScore)
+
+  return (
+    <>
+      <h2>{name}</h2>
+      {/* OFFENDER_ALERT — Serkan 19 Dec */}
+      <p>Neighborhood: {neighborhood}</p>
+      <p>{hasRatings ? `Average rating: ${avgScore.toFixed(1)} / 5` : 'No ratings yet'}</p>
+      <p>{ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}</p>
+
+      {/* RATING_FORMS — Serkan 19 Dec */}
+      {/* REPORT_LIST — Yavuz 19 Dec */}
+    </>
+  )
+}
+
 function StreetPage() {
   const { streetId } = useParams()
 
   return (
     <div className="page">
-      <h2>Street: {streetId}</h2>
-      <p>Coming soon.</p>
+      <Link to="/">Back to map</Link>
+      <StreetDetails key={streetId} streetId={streetId} />
     </div>
   )
 }
