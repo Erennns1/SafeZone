@@ -2,7 +2,8 @@ rules_version = '2';
 
 // SafeZone Firestore security rules. Owner: Eren.
 // Published on Dec 18. To publish changes: firebase deploy --only firestore:rules
-// Anyone can read everything; only signed-in users can write, and only their own data.
+// Anyone can read streets, ratings, reports and offenders; profiles are private.
+// Only signed-in users can write, and only their own data.
 // Anything not listed here is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -15,14 +16,28 @@ service cloud.firestore {
       return value is int && value >= 1 && value <= 5;
     }
 
+    // An average is 0 (no ratings yet) or between 1 and 5.
+    function isAverage(value) {
+      return value is number && value >= 0 && value <= 5;
+    }
+
     // Streets are created by the seed script. Users may only refresh the averages
     // after rating (Serkan's updateStreetAverages). name, location and offenderCount
     // can never be changed from the app.
+    // Known limit: a signed-in user can still write a wrong (but valid-looking) average.
+    // Fully trusted averages need Cloud Functions, which needs the paid Firebase plan.
     match /streets/{streetId} {
       allow read: if true;
       allow update: if signedIn()
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['avgScore', 'avgSafety', 'avgLighting', 'avgNoise', 'avgCleanliness', 'ratingCount']);
+          .hasOnly(['avgScore', 'avgSafety', 'avgLighting', 'avgNoise', 'avgCleanliness', 'ratingCount'])
+        && isAverage(request.resource.data.avgScore)
+        && isAverage(request.resource.data.avgSafety)
+        && isAverage(request.resource.data.avgLighting)
+        && isAverage(request.resource.data.avgNoise)
+        && isAverage(request.resource.data.avgCleanliness)
+        && request.resource.data.ratingCount is int
+        && request.resource.data.ratingCount >= 0;
     }
 
     // One rating per person per street: the id must be "{streetId}_{uid}".
@@ -38,7 +53,7 @@ service cloud.firestore {
     }
 
     // Reports are written by their author and start unflagged.
-    // Any signed-in user may flag a report, but cannot change anything else.
+    // Any signed-in user may flag a report, but cannot unflag it or change anything else.
     match /reports/{reportId} {
       allow read: if true;
       allow create: if signedIn()
@@ -48,13 +63,14 @@ service cloud.firestore {
         && request.resource.data.text.size() >= 10
         && request.resource.data.text.size() <= 500;
       allow update: if signedIn()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['flagged']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['flagged'])
+        && request.resource.data.flagged == true;
     }
 
-    // Each user can only write their own profile document.
+    // Profiles hold the user's email, so only the owner can read or write their own.
+    // Public names are stored on each report (userName), not read from here.
     match /users/{userId} {
-      allow read: if true;
-      allow write: if signedIn() && request.auth.uid == userId;
+      allow read, write: if signedIn() && request.auth.uid == userId;
     }
 
     // Fictional demo records: everyone can read, nobody can write from the app.
