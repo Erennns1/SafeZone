@@ -260,3 +260,18 @@
   margin: 4px 0;
   color: #7b1fa2;
 }
+
+/* Demo strip above the header. Owner: Eren. */
+.demo-banner {
+  padding: 6px 24px;
+  background: #fff3cd;
+  border-bottom: 1px solid #e0c36a;
+  color: #5c4400;
+  font-size: 13px;
+  text-align: center;
+}
+
+.demo-banner a {
+  color: inherit;
+  font-weight: 600;
+}

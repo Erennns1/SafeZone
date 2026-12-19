@@ -1,5 +1,7 @@
 import { Routes, Route } from 'react-router'
+import DemoBanner from './components/DemoBanner.jsx'
 import Header from './components/Header.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
 import HomePage from './pages/HomePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
@@ -13,13 +15,21 @@ import './App.css'
 function App() {
   return (
     <div className="app">
+      <DemoBanner />
       <Header />
       <main className="content">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/street/:streetId" element={<StreetPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
