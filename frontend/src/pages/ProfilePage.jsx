@@ -21,6 +21,7 @@ function ProfilePage() {
         {user.displayName || 'No name'} · {user.email}
       </p>
       <MyRatings userId={user.uid} />
+      <MyReports userId={user.uid} />
     </div>
   )
 }
@@ -79,6 +80,70 @@ function MyRatings({ userId }) {
               <Link to={`/street/${encodeURIComponent(streetId)}`}>{streetName}</Link>
               {' — '}
               Safety {safety} · Lighting {lighting} · Noise {noise} · Cleanliness {cleanliness}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+// Lists every report this user has written, newest first.
+function MyReports({ userId }) {
+  const [reports, setReports] = useState(null)
+  const [loadFailed, setLoadFailed] = useState(false)
+
+  useEffect(() => {
+    let active = true
+
+    async function load() {
+      const myReports = query(collection(db, 'reports'), where('userId', '==', userId))
+      const [snapshot, streets] = await Promise.all([getDocs(myReports), getStreets()])
+      const streetNames = Object.fromEntries(streets.map((street) => [street.id, street.name]))
+      const list = snapshot.docs.map((report) => {
+        const data = report.data()
+        return { ...data, id: report.id, streetName: streetNames[data.streetId] || data.streetId }
+      })
+      // Sorted here instead of in the query, so Firestore needs no extra index.
+      return list.sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0))
+    }
+
+    load().then(
+      (result) => {
+        if (active) setReports(result)
+      },
+      (err) => {
+        console.error(err)
+        if (active) setLoadFailed(true)
+      },
+    )
+
+    return () => {
+      active = false
+    }
+  }, [userId])
+
+  if (loadFailed) {
+    return <p role="alert">Could not load your reports. Refresh the page to try again.</p>
+  }
+
+  if (reports === null) {
+    return <p role="status">Loading your reports...</p>
+  }
+
+  return (
+    <section>
+      <h3>My reports ({reports.length})</h3>
+      {reports.length === 0 ? (
+        <p>You have not written any reports yet. Open a street to write one.</p>
+      ) : (
+        <ul>
+          {reports.map(({ id, streetId, streetName, text, createdAt, flagged }) => (
+            <li key={id}>
+              <Link to={`/street/${encodeURIComponent(streetId)}`}>{streetName}</Link>
+              {createdAt && ` · ${createdAt.toDate().toLocaleDateString('en-GB')}`}
+              {flagged && ' · hidden after a flag'}
+              <p>{text}</p>
             </li>
           ))}
         </ul>
