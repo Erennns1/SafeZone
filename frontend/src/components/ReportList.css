@@ -1,0 +1,22 @@
+.street-reports ul {
+  list-style: none;
+  padding: 0;
+}
+
+.street-reports li {
+  border-top: 1px solid #dce3eb;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+
+.street-reports time {
+  display: inline-block;
+  margin-left: 12px;
+  font-size: 0.875rem;
+  color: #52657a;
+}
+
+.street-reports li p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}

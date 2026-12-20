@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { getStreet } from '../services/streets.js'
+import ReportList from '../components/ReportList.jsx'
+import ScoreBars from '../components/ScoreBars.jsx'
 
 // Street detail page. Owner: Yavuz (Dec 18).
 function StreetDetails({ streetId }) {
@@ -46,9 +48,10 @@ function StreetDetails({ streetId }) {
       <p>Neighborhood: {neighborhood}</p>
       <p>{hasRatings ? `Average rating: ${avgScore.toFixed(1)} / 5` : 'No ratings yet'}</p>
       <p>{ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}</p>
+      <ScoreBars street={street} />
 
       {/* RATING_FORMS — Serkan 19 Dec */}
-      {/* REPORT_LIST — Yavuz 19 Dec */}
+      <ReportList streetId={streetId} />
     </>
   )
 }
