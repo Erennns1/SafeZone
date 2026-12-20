@@ -1,0 +1,37 @@
+.street-scores {
+  margin: 24px 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f3f7fb;
+  color: #1f3a5f;
+}
+
+.street-scores h3 {
+  margin: 0 0 16px;
+}
+
+.street-score {
+  display: grid;
+  grid-template-columns: 6em 1fr 4em;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.street-score span:last-child {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.score-track {
+  background: #dce5ee;
+  border-radius: 8px;
+  height: 10px;
+}
+
+.score-track > div {
+  background: #176e82;
+  border-radius: inherit;
+  height: 100%;
+}
