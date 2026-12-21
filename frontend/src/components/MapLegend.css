@@ -1,0 +1,55 @@
+.street-map {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(180px, 1fr) auto;
+}
+
+.map-legend, .map-key, .map-key span, .family-mode {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.map-legend {
+  justify-content: space-between;
+  padding: 10px 16px;
+  color: #1f3a5f;
+  font-size: 14px;
+  border-top: 1px solid #cad5e3;
+}
+
+.map-key {
+  gap: 6px 14px;
+}
+
+.map-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.family-mode {
+  cursor: pointer;
+  padding: 8px;
+  background: #f6f0fa;
+  border-radius: 6px;
+}
+
+.family-mode input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #7b1fa2;
+}
+
+@media (max-width: 480px) {
+  .map-legend {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .map-key strong {
+    width: 100%;
+  }
+}
