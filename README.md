@@ -4,6 +4,10 @@
 
 SafeZone is a community-driven map of Sarajevo. Residents rate the streets they know and report problems they see, and everyone else can use those ratings to decide where to live, rent, or buy.
 
+**Live demo: https://safezone-38a42.web.app**
+
+> **Demo data:** every registered offender record in this app is fictional and does not refer to real people. See the [About page](https://safezone-38a42.web.app/about).
+
 ## Features (planned)
 
 - 🗺️ **Interactive map** of Sarajevo with streets colored by their safety score
@@ -64,6 +68,15 @@ npm run dev
 ```
 
 Then open http://localhost:5173. No extra setup is needed: the Firebase config is already in `src/firebase.js`.
+
+## Deploying
+
+The site runs on Firebase Hosting. From the repo root (needs `npm install -g firebase-tools` and `firebase login`):
+
+```bash
+cd frontend && npm run build && cd ..
+firebase deploy --only hosting
+```
 
 ## Project Structure
 
