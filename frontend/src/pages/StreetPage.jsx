@@ -68,7 +68,7 @@ function StreetDetails({ streetId }) {
       )}
       {!user && !userLoading && (
         <p>
-          <Link to="/login">Log in</Link> to rate this street or write a report.
+          <Link to="/login" state={{ from: `/street/${streetId}` }}>Log in</Link> to rate this street or write a report.
         </p>
       )}
       <ReportList streetId={streetId} />
