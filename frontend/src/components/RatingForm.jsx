@@ -1,9 +1,6 @@
 import { useState } from 'react'
 import { saveRating } from '../services/ratings.js'
 
-// Until log in is ready (Dec 19) every rating is saved as this test user.
-const TEST_USER_ID = 'test-user'
-
 // The 4 things people rate. key = field name in Firestore (see the team plan, section 4).
 // For every criterion 1 = bad and 5 = good ("noise": 5 = quiet).
 const CRITERIA = [
@@ -16,7 +13,8 @@ const CRITERIA = [
 const STARS = [1, 2, 3, 4, 5]
 
 // Form to rate a street from 1 to 5 stars on each criterion. Owner: Serkan.
-function RatingForm({ streetId }) {
+// user = the logged in Firebase user. onSaved runs after the new averages are saved.
+function RatingForm({ streetId, user, onSaved }) {
   // { safety: 4, lighting: 2, ... } — a criterion is missing until it is picked.
   const [scores, setScores] = useState({})
   const [saving, setSaving] = useState(false)
@@ -36,8 +34,9 @@ function RatingForm({ streetId }) {
     setMessage('')
     setError('')
     try {
-      await saveRating(streetId, TEST_USER_ID, scores)
+      await saveRating(streetId, user.uid, scores)
       setMessage('Thanks! Your rating was saved.')
+      onSaved()
     } catch (err) {
       console.error(err)
       setError('Could not save your rating. Please try again.')
