@@ -79,7 +79,7 @@ function MyRatings({ userId }) {
             <li key={id}>
               <Link to={`/street/${encodeURIComponent(streetId)}`}>{streetName}</Link>
               {' — '}
-              Safety {safety} · Lighting {lighting} · Noise {noise} · Cleanliness {cleanliness}
+              Safety {safety} · Lighting {lighting} · Quietness {noise} · Cleanliness {cleanliness}
             </li>
           ))}
         </ul>
