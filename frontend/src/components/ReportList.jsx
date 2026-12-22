@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { watchReports } from '../services/recentReports.js'
+import FlagButton from './FlagButton.jsx'
 import './ReportList.css'
 
 function ReportList({ streetId }) {
@@ -28,6 +29,7 @@ function ReportList({ streetId }) {
                 <strong>{typeof userName === 'string' && userName.trim() || 'Anonymous'}</strong>
                 {date && <time dateTime={date.toISOString()}>{date.toLocaleString('en-GB')}</time>}
                 <p>{text}</p>
+                <FlagButton reportId={id} />
               </li>
             )
           })}
