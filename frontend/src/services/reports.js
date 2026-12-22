@@ -1,4 +1,4 @@
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
+import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore'
 import { db } from '../firebase.js'
 
 // Saves a text report about a street. Owner: Serkan.
@@ -13,4 +13,10 @@ export async function addReport(streetId, user, text) {
     createdAt: serverTimestamp(),
     flagged: false,
   })
+}
+
+// Marks a report as inappropriate, which hides it from the street page.
+// The Firestore rules let any logged in user flag a report, but nobody can unflag it.
+export async function flagReport(reportId) {
+  await updateDoc(doc(db, 'reports', reportId), { flagged: true })
 }
