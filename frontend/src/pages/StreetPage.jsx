@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { useAuth } from '../context/AuthContext.jsx'
 import { getStreet } from '../services/streets.js'
+import OffenderAlert from '../components/OffenderAlert.jsx'
+import RatingForm from '../components/RatingForm.jsx'
+import ReportForm from '../components/ReportForm.jsx'
 import ReportList from '../components/ReportList.jsx'
 import ScoreBars from '../components/ScoreBars.jsx'
 
 // Street detail page. Owner: Yavuz (Dec 18).
 function StreetDetails({ streetId }) {
+  const { user, loading: userLoading } = useAuth()
   const [street, setStreet] = useState(undefined)
   const [loadFailed, setLoadFailed] = useState(false)
 
@@ -26,6 +31,11 @@ function StreetDetails({ streetId }) {
     }
   }, [streetId])
 
+  // Shows the new averages after a rating. If this fails the page keeps the old ones.
+  function refreshStreet() {
+    getStreet(streetId).then(setStreet, console.error)
+  }
+
   if (loadFailed) {
     return <p role="alert">Could not load the street. Refresh the page to try again.</p>
   }
@@ -44,13 +54,23 @@ function StreetDetails({ streetId }) {
   return (
     <>
       <h2>{name}</h2>
-      {/* OFFENDER_ALERT — Serkan 19 Dec */}
+      <OffenderAlert streetId={streetId} />
       <p>Neighborhood: {neighborhood}</p>
       <p>{hasRatings ? `Average rating: ${avgScore.toFixed(1)} / 5` : 'No ratings yet'}</p>
       <p>{ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}</p>
       <ScoreBars street={street} />
 
-      {/* RATING_FORMS — Serkan 19 Dec */}
+      {user && (
+        <>
+          <RatingForm streetId={streetId} user={user} onSaved={refreshStreet} />
+          <ReportForm streetId={streetId} user={user} />
+        </>
+      )}
+      {!user && !userLoading && (
+        <p>
+          <Link to="/login">Log in</Link> to rate this street or write a report.
+        </p>
+      )}
       <ReportList streetId={streetId} />
     </>
   )

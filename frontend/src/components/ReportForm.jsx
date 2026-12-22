@@ -4,11 +4,9 @@ import { addReport } from '../services/reports.js'
 const MIN_LENGTH = 10
 const MAX_LENGTH = 500
 
-// Until log in is used on the street page (Dec 19) every report is saved as this test user.
-const TEST_USER = { uid: 'test-user', displayName: 'Test user' }
-
 // Form to write a short text report about a street. Owner: Serkan.
-function ReportForm({ streetId }) {
+// user = the logged in Firebase user.
+function ReportForm({ streetId, user }) {
   const [text, setText] = useState('')
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
@@ -28,7 +26,7 @@ function ReportForm({ streetId }) {
     setMessage('')
     setError('')
     try {
-      await addReport(streetId, TEST_USER, text.trim())
+      await addReport(streetId, user, text.trim())
       setText('')
       setMessage('Thanks! Your report was saved.')
     } catch (err) {
