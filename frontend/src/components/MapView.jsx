@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet'
+import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from 'react-leaflet'
 import { Link } from 'react-router'
 import 'leaflet/dist/leaflet.css'
 import { getStreets } from '../services/streets.js'
@@ -9,8 +9,20 @@ import { demoRing, safetyBand, unrated } from './mapColors.js'
 // Center of Sarajevo
 const SARAJEVO_CENTER = [43.8563, 18.4131]
 const DEFAULT_ZOOM = 13
+const STREET_ZOOM = 17
 
-function MapView() {
+// Moves the map to the street picked in the search bar. Must be inside MapContainer.
+function FlyToStreet({ street }) {
+  const map = useMap()
+
+  useEffect(() => {
+    if (street) map.flyTo([street.lat, street.lng], STREET_ZOOM)
+  }, [map, street])
+
+  return null
+}
+
+function MapView({ focusStreet }) {
   const [streets, setStreets] = useState([])
   const [loadFailed, setLoadFailed] = useState(false)
   const [familyMode, setFamilyMode] = useState(true)
@@ -41,6 +53,7 @@ function MapView() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        <FlyToStreet street={focusStreet} />
         {streets.map(({ id, name, neighborhood, lat, lng, avgScore, avgSafety, ratingCount, offenderCount }) => {
           const band = safetyBand(avgSafety, ratingCount)
           const highlight = familyMode && offenderCount > 0
