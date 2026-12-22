@@ -1,0 +1,27 @@
+.flag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #b71c1c;
+}
+
+.flag-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #5f6b77;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.flag-button:hover {
+  color: #b71c1c;
+}
+
+.flag-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
