@@ -13,8 +13,8 @@ const CRITERIA = [
 const STARS = [1, 2, 3, 4, 5]
 
 // Form to rate a street from 1 to 5 stars on each criterion. Owner: Serkan.
-// user = the logged in Firebase user. onSaved runs after the new averages are saved.
-function RatingForm({ streetId, user, onSaved }) {
+// user = the logged in Firebase user. The page shows the new averages by itself (watchStreets).
+function RatingForm({ streetId, user }) {
   // { safety: 4, lighting: 2, ... } — a criterion is missing until it is picked.
   const [scores, setScores] = useState({})
   const [saving, setSaving] = useState(false)
@@ -36,7 +36,6 @@ function RatingForm({ streetId, user, onSaved }) {
     try {
       await saveRating(streetId, user.uid, scores)
       setMessage('Thanks! Your rating was saved.')
-      onSaved()
     } catch (err) {
       console.error(err)
       setError('Could not save your rating. Please try again.')

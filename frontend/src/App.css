@@ -211,6 +211,78 @@ a.sign:active {
   max-width: none;
   margin: 0;
   overflow-y: auto;
+  animation: panel-in 0.4s ease-out;
+}
+
+/* The panel slides in from the left. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+/* The panel when no street is open. */
+.city-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.city-numbers p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.city-numbers strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--sign-font);
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.best-streets {
+  margin: 12px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.best-streets a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 11px 16px;
+  border-radius: 7px;
+  background: var(--paper);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.best-streets a:hover {
+  transform: translateX(5px);
+}
+
+.best-streets i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.best-streets span {
+  flex: 1;
+}
+
+.best-streets small,
+.city-hint {
+  color: var(--muted);
+}
+
+.best-streets strong {
+  font-family: var(--sign-font);
+  font-size: 22px;
 }
 
 /* The Sarajevo skyline on top of the panel. The street sign hangs in front of it. */
@@ -483,6 +555,11 @@ a.sign:active {
 
   .street-page {
     overflow-y: visible;
+  }
+
+  /* Phones have no room for this panel next to the map. */
+  .city-panel {
+    display: none;
   }
 
   .street-city {

@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useOutletContext, useParams } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
-import { getStreet } from '../services/streets.js'
+import CountUp from '../components/CountUp.jsx'
 import OffenderAlert from '../components/OffenderAlert.jsx'
 import RatingForm from '../components/RatingForm.jsx'
 import ReportForm from '../components/ReportForm.jsx'
@@ -9,38 +8,17 @@ import ReportList from '../components/ReportList.jsx'
 import ScoreBars from '../components/ScoreBars.jsx'
 
 // Street panel, shown next to the map. Owner: Yavuz (Dec 18).
+// The street comes from HomePage and is live, so a new rating shows here right away.
 function StreetDetails({ streetId }) {
   const { user, loading: userLoading } = useAuth()
-  const [street, setStreet] = useState(undefined)
-  const [loadFailed, setLoadFailed] = useState(false)
-
-  useEffect(() => {
-    let active = true
-
-    getStreet(streetId).then(
-      (result) => {
-        if (active) setStreet(result)
-      },
-      () => {
-        if (active) setLoadFailed(true)
-      },
-    )
-
-    return () => {
-      active = false
-    }
-  }, [streetId])
-
-  // Shows the new averages after a rating. If this fails the page keeps the old ones.
-  function refreshStreet() {
-    getStreet(streetId).then(setStreet, console.error)
-  }
+  const { streets, loadFailed } = useOutletContext()
+  const street = streets.find(({ id }) => id === streetId)
 
   if (loadFailed) {
     return <p role="alert">Could not load the street. Refresh the page to try again.</p>
   }
 
-  if (street === undefined) {
+  if (streets.length === 0) {
     return <p role="status">Loading street...</p>
   }
 
@@ -62,7 +40,7 @@ function StreetDetails({ streetId }) {
 
       {hasRatings ? (
         <p className="street-score-big">
-          <strong>{avgScore.toFixed(1)}</strong>
+          <strong><CountUp value={avgScore} decimals={1} /></strong>
           out of 5, from {ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}
         </p>
       ) : (
@@ -72,7 +50,7 @@ function StreetDetails({ streetId }) {
       <OffenderAlert streetId={streetId} />
       {user && (
         <>
-          <RatingForm streetId={streetId} user={user} onSaved={refreshStreet} />
+          <RatingForm streetId={streetId} user={user} />
           <ReportForm streetId={streetId} user={user} />
         </>
       )}

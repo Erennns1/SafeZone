@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react'
 import { CircleMarker, MapContainer, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { Link, useLocation } from 'react-router'
 import 'leaflet/dist/leaflet.css'
-import { getStreets } from '../services/streets.js'
 import MapLegend from './MapLegend.jsx'
 import { demoRing, safetyBand, unrated } from './mapColors.js'
 
 // Center of Sarajevo
 const SARAJEVO_CENTER = [43.8563, 18.4131]
-const DEFAULT_ZOOM = 13
+const FAR_ZOOM = 11 // the map starts here and flies closer
+const CITY_ZOOM = 13
 const STREET_ZOOM = 17
 
-// Moves the map to the open street. Must be inside MapContainer.
+// Moves the map to the open street, or to the whole city. Must be inside MapContainer.
 // location.key is new on every visit, so picking the same street again also moves the map.
 function FlyToStreet({ lat, lng }) {
   const map = useMap()
@@ -22,42 +22,22 @@ function FlyToStreet({ lat, lng }) {
     if (lat && lng) {
       map.closePopup()
       map.flyTo([lat, lng], STREET_ZOOM)
+    } else {
+      map.flyTo(SARAJEVO_CENTER, CITY_ZOOM)
     }
   }, [map, lat, lng, key])
 
   return null
 }
 
-function MapView({ streetId }) {
-  const [streets, setStreets] = useState([])
-  const [loadFailed, setLoadFailed] = useState(false)
+function MapView({ streets, loadFailed, streetId }) {
   const [familyMode, setFamilyMode] = useState(true)
-
-  // Runs again when a street opens or closes, so a new rating changes the dot color.
-  useEffect(() => {
-    let active = true
-
-    getStreets().then(
-      (result) => {
-        if (active) {
-          setStreets(result.filter(({ lat, lng }) => Number.isFinite(lat) && Number.isFinite(lng)))
-        }
-      },
-      () => {
-        if (active) setLoadFailed(true)
-      },
-    )
-
-    return () => {
-      active = false
-    }
-  }, [streetId])
 
   const openStreet = streets.find(({ id }) => id === streetId)
 
   return (
     <div className="street-map">
-      <MapContainer center={SARAJEVO_CENTER} zoom={DEFAULT_ZOOM} className="map">
+      <MapContainer center={SARAJEVO_CENTER} zoom={FAR_ZOOM} className="map">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

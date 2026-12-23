@@ -3,6 +3,7 @@ import DemoBanner from './components/DemoBanner.jsx'
 import Header from './components/Header.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import HomePage from './pages/HomePage.jsx'
+import CityPanel from './pages/CityPanel.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
@@ -20,8 +21,9 @@ function App() {
       <Header />
       <main className="content">
         <Routes>
-          {/* A street opens inside the home page, next to the map. */}
+          {/* These two open inside the home page, next to the map. */}
           <Route path="/" element={<HomePage />}>
+            <Route index element={<CityPanel />} />
             <Route path="street/:streetId" element={<StreetPage />} />
           </Route>
           <Route path="/login" element={<LoginPage />} />
