@@ -151,6 +151,31 @@ a.sign:active {
   margin: 0 0 14px;
 }
 
+/* Login, profile, about...: the skyline on top, with the page title as a street sign. */
+.page:not(.street-page)::before {
+  content: '';
+  display: block;
+  height: 210px;
+  border-radius: 7px;
+  background: var(--blue) url('/sarajevo.svg') center / cover;
+}
+
+.page:not(.street-page) > h2 {
+  position: relative;
+  width: fit-content;
+  margin: -92px 0 46px 24px;
+  padding: 14px 38px 18px;
+  border: 3px solid var(--blue);
+  border-radius: 7px;
+  outline: 2px solid #ffffff;
+  outline-offset: -6px;
+  background: var(--screws), var(--blue);
+  box-shadow: 0 2px 0 var(--blue-dark);
+  color: #ffffff;
+  transform-origin: 18px 50%;
+  animation: sign-swing 0.9s ease-out;
+}
+
 /* Rows with a line between them: reports, my ratings, my reports. */
 .rows {
   margin: 0;
@@ -303,11 +328,7 @@ a.sign:active {
   display: block;
   width: fit-content;
   padding: 14px 38px 18px;
-  /* Two screws, one on each side. */
-  background:
-    radial-gradient(circle at 18px 50%, #dfe6f0 3.5px, transparent 4px),
-    radial-gradient(circle at calc(100% - 18px) 50%, #dfe6f0 3.5px, transparent 4px),
-    var(--blue);
+  background: var(--screws), var(--blue);
   transform-origin: 18px 50%;
   animation: sign-swing 0.9s ease-out;
 }

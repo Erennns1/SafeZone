@@ -55,7 +55,8 @@ function Map3D({ streets, streetId, familyMode }) {
     return () => markers.forEach((marker) => marker.remove())
   }, [map, streets, streetId, familyMode, navigate])
 
-  // Flies to the open street, or back to the city.
+  // Flies to the open street, or back to the city. Then the camera turns slowly
+  // around that place until someone touches the map.
   const openStreet = streets.find(({ id }) => id === streetId)
   const lat = openStreet?.lat
   const lng = openStreet?.lng
@@ -63,6 +64,7 @@ function Map3D({ streets, streetId, familyMode }) {
   useEffect(() => {
     if (!map) return
     map.flyTo(lat && lng ? { ...CITY_VIEW, center: [lng, lat], zoom: 17 } : CITY_VIEW)
+    map.once('moveend', () => map.rotateTo(130, { duration: 90000, easing: (part) => part }))
   }, [map, lat, lng])
 
   return <div ref={box} className="map-3d" />

@@ -24,6 +24,18 @@
   left: auto;
 }
 
+/* Dots light up when the map opens and when a street gets a new rating. */
+.map path.leaflet-interactive {
+  animation: dot-in 1.2s ease-out;
+}
+
+@keyframes dot-in {
+  from {
+    stroke-width: 50;
+    stroke-opacity: 0;
+  }
+}
+
 /* A street dot gets a thicker edge under the mouse. */
 .map path.leaflet-interactive {
   transition: stroke-width 0.15s, fill 0.8s; /* the color fades when a new rating comes in */

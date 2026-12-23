@@ -45,7 +45,7 @@ function MapView({ streets, loadFailed, streetId, familyMode }) {
           const highlight = familyMode && offenderCount > 0
           return (
             <CircleMarker
-              key={id}
+              key={`${id}-${ratingCount}`} // a new rating makes a new dot, so it lights up again
               center={[lat, lng]}
               radius={id === streetId ? 12 : 7}
               pathOptions={{
