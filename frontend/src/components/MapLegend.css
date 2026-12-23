@@ -1,55 +1,137 @@
 .street-map {
+  position: relative;
   height: 100%;
-  display: grid;
-  grid-template-rows: minmax(180px, 1fr) auto;
 }
 
-.map-legend, .map-key, .map-key span, .family-mode {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+.map {
+  width: 100%;
+  height: 100%;
 }
 
+/* A paler map, so the street dots stand out. */
+.map .leaflet-tile-pane {
+  filter: grayscale(0.8) brightness(1.05);
+}
+
+/* Night mode: turns the light map into a dark one. */
+[data-theme='night'] .map .leaflet-tile-pane {
+  filter: invert(0.9) hue-rotate(180deg) grayscale(0.7);
+}
+
+/* The search box is on the left, so the zoom buttons move to the right. */
+.map .leaflet-top.leaflet-left {
+  right: 6px;
+  left: auto;
+}
+
+/* A street dot gets a thicker edge under the mouse. */
+.map path.leaflet-interactive {
+  transition: stroke-width 0.15s;
+}
+
+.map path.leaflet-interactive:hover {
+  stroke-width: 7;
+}
+
+.map .leaflet-control-zoom a,
+.map .leaflet-control-attribution,
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.map .leaflet-control-zoom a:active {
+  background: var(--yellow);
+}
+
+.leaflet-container,
+.leaflet-container .leaflet-popup-content {
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.leaflet-container {
+  background: var(--wall);
+}
+
+.leaflet-container a {
+  color: var(--link);
+}
+
+.leaflet-popup-content .mini-sign {
+  margin-bottom: 8px;
+}
+
+.street-popup-demo {
+  color: var(--purple);
+}
+
+/* The map key: a small card in the corner, like on a paper map. */
 .map-legend {
-  justify-content: space-between;
-  padding: 10px 16px;
-  color: #1f3a5f;
-  font-size: 14px;
-  border-top: 1px solid #cad5e3;
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1000;
+  padding: 14px 18px;
+  border-radius: 7px;
+  background: var(--paper);
+  box-shadow: 0 3px 12px rgb(23 32 46 / 25%);
+  font-size: 15px;
 }
 
 .map-key {
-  gap: 6px 14px;
+  display: grid;
+  gap: 3px;
+}
+
+.map-key span,
+.family-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .map-legend i {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
 }
 
 .family-mode {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
   cursor: pointer;
-  padding: 8px;
-  background: #f6f0fa;
-  border-radius: 6px;
 }
 
 .family-mode input {
+  width: 17px;
+  height: 17px;
   margin: 0;
-  width: 16px;
-  height: 16px;
-  accent-color: #7b1fa2;
+  accent-color: var(--purple);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 760px) {
   .map-legend {
-    font-size: 12px;
-    padding: 8px;
+    right: 16px;
+    bottom: 28px; /* keeps the OpenStreetMap credit visible */
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .map-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
   }
 
   .map-key strong {
     width: 100%;
+  }
+
+  .family-mode {
+    margin-top: 8px;
+    padding-top: 8px;
   }
 }

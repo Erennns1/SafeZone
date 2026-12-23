@@ -26,6 +26,16 @@ function ProfilePage() {
   )
 }
 
+// Five stars, the first ones filled.
+function Stars({ score }) {
+  return (
+    <span className="my-stars" role="img" aria-label={`${score} out of 5`}>
+      <span>{'★'.repeat(score)}</span>
+      {'★'.repeat(5 - score)}
+    </span>
+  )
+}
+
 // Lists every street this user has rated, with the four scores.
 function MyRatings({ userId }) {
   const [ratings, setRatings] = useState(null)
@@ -74,12 +84,16 @@ function MyRatings({ userId }) {
       {ratings.length === 0 ? (
         <p>You have not rated any streets yet. Pick a street on the map to rate it.</p>
       ) : (
-        <ul>
+        <ul className="rating-cards">
           {ratings.map(({ id, streetId, streetName, safety, lighting, noise, cleanliness }) => (
             <li key={id}>
-              <Link to={`/street/${encodeURIComponent(streetId)}`}>{streetName}</Link>
-              {' — '}
-              Safety {safety} · Lighting {lighting} · Quietness {noise} · Cleanliness {cleanliness}
+              <Link to={`/street/${encodeURIComponent(streetId)}`} className="sign mini-sign">
+                {streetName}
+              </Link>
+              <p>Safety <Stars score={safety} /></p>
+              <p>Lighting <Stars score={lighting} /></p>
+              <p>Quietness <Stars score={noise} /></p>
+              <p>Cleanliness <Stars score={cleanliness} /></p>
             </li>
           ))}
         </ul>
@@ -137,7 +151,7 @@ function MyReports({ userId }) {
       {reports.length === 0 ? (
         <p>You have not written any reports yet. Open a street to write one.</p>
       ) : (
-        <ul>
+        <ul className="rows">
           {reports.map(({ id, streetId, streetName, text, createdAt, flagged }) => (
             <li key={id}>
               <Link to={`/street/${encodeURIComponent(streetId)}`}>{streetName}</Link>

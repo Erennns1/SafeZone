@@ -61,16 +61,16 @@ function MapView({ focusStreet }) {
             <CircleMarker
               key={id}
               center={[lat, lng]}
-              radius={4}
+              radius={7}
               pathOptions={{
-                color: highlight ? demoRing : band.color,
-                weight: highlight ? 2 : 1,
+                color: highlight ? demoRing : '#ffffff',
+                weight: highlight ? 4 : 2,
                 fillColor: band.color,
                 fillOpacity: 1,
               }}
             >
               <Popup>
-                <strong>{name}</strong>
+                <strong className="sign mini-sign">{name}</strong>
                 <div>{neighborhood}</div>
                 <div>{band === unrated ? 'Safety: unrated' : `Safety: ${avgSafety} / 5`}</div>
                 <div>
@@ -98,7 +98,7 @@ function MapView({ focusStreet }) {
               transform: 'translateX(-50%)',
               zIndex: 500,
               padding: '8px',
-              background: '#fff',
+              background: 'var(--paper)',
             }}
           >
             Could not load street markers. Refresh the page to try again.

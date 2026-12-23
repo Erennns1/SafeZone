@@ -2,8 +2,51 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
 }
 
+.content {
+  flex: 1;
+}
+
+/* A blue enamel plate with a thin white line inside the edge.
+   Used for the logo and for the street name. */
+.sign {
+  display: inline-block;
+  border: 3px solid var(--blue);
+  border-radius: 7px;
+  outline: 2px solid #ffffff;
+  outline-offset: -6px;
+  background: var(--blue);
+  box-shadow: 0 2px 0 var(--blue-dark);
+  color: #ffffff;
+  font-family: var(--sign-font);
+}
+
+/* A small sign: street names in the map popup and on the profile page. */
+.mini-sign {
+  padding: 5px 14px 7px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+/* Demo strip above the header. Owner: Eren. */
+.demo-banner {
+  padding: 5px 24px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-size: 14px;
+  text-align: center;
+}
+
+.demo-banner a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* Header */
 .header {
   display: flex;
   align-items: center;
@@ -11,65 +54,225 @@
   flex-wrap: wrap;
   gap: 8px 24px;
   padding: 12px 24px;
-  background: #1f3a5f;
-  color: #ffffff;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo:active .sign,
+a.sign:active {
+  transform: translateY(2px);
+  box-shadow: none;
 }
 
 .logo {
-  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
   text-decoration: none;
+}
+
+.header h1 {
+  margin: 0;
+  padding: 6px 15px 8px;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.header p {
+  margin: 0;
+  font-size: 15px;
 }
 
 .nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 6px 22px;
+}
+
+.nav a {
+  padding: 4px 0;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.15s;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  border-color: var(--line);
+}
+
+.nav a.active {
+  border-color: var(--yellow);
 }
 
 .nav-user {
-  color: #ffffff;
-  font-weight: 600;
+  color: var(--muted);
 }
 
 .nav-button {
   padding: 4px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 4px;
-  background: transparent;
-  color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--line);
+  color: var(--ink);
   font: inherit;
   cursor: pointer;
 }
 
 .nav-button:hover {
-  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--ink);
 }
 
-.nav a {
-  color: #ffffff;
-  text-decoration: none;
-  opacity: 0.8;
-}
-
-.nav a:hover,
-.nav a.active {
-  opacity: 1;
-  text-decoration: underline;
-}
-
+/* Pages */
 .page {
-  max-width: 720px;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 32px 24px 64px;
 }
 
-/* Forms (sign up, log in) */
+.page h2 {
+  margin: 0 0 16px;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.page h3 {
+  margin: 28px 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.page p {
+  margin: 0 0 14px;
+}
+
+/* Rows with a line between them: reports, my ratings, my reports. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.rows li p {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}
+
+/* My ratings on the profile page: one card for each street. */
+.rating-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rating-cards li {
+  padding: 16px 18px;
+  border-radius: 7px;
+  background: var(--paper);
+}
+
+.rating-cards .mini-sign {
+  margin-bottom: 8px;
+}
+
+.rating-cards p {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 0 0;
+}
+
+.my-stars {
+  color: var(--empty);
+  letter-spacing: 2px;
+}
+
+.my-stars span {
+  color: #e5a900;
+}
+
+/* Street page: facts on the left, forms and reports on the right. */
+.street-page {
+  max-width: 1060px;
+}
+
+.street-sign {
+  display: block;
+  width: fit-content;
+  margin: 14px 0 28px;
+  padding: 14px 38px 18px;
+  /* Two screws, one on each side. */
+  background:
+    radial-gradient(circle at 18px 50%, #dfe6f0 3.5px, transparent 4px),
+    radial-gradient(circle at calc(100% - 18px) 50%, #dfe6f0 3.5px, transparent 4px),
+    var(--blue);
+  transform-origin: 18px 50%;
+  animation: sign-swing 0.9s ease-out;
+}
+
+/* The street sign swings on its left screw and settles. */
+@keyframes sign-swing {
+  0% { transform: rotate(5deg); }
+  35% { transform: rotate(-2.5deg); }
+  65% { transform: rotate(1deg); }
+  100% { transform: rotate(0); }
+}
+
+.street-sign p {
+  margin: 0;
+  font-size: 17px;
+}
+
+.street-sign h2 {
+  margin: 0;
+  font-size: clamp(30px, 6vw, 46px);
+}
+
+.street-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 56px;
+  align-items: start;
+}
+
+.street-columns h3:first-child {
+  margin-top: 0;
+}
+
+.street-score-big {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.street-score-big strong {
+  color: var(--ink);
+  font-family: var(--sign-font);
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Forms and buttons */
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 360px;
+  gap: 18px;
+  max-width: 380px;
+  margin-bottom: 20px;
 }
 
 .form label {
@@ -79,62 +282,78 @@
   font-weight: 600;
 }
 
-.form input {
-  padding: 8px 10px;
-  border: 1px solid #b8c2cc;
-  border-radius: 6px;
+.form input,
+.report-form textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 5px;
+  background: var(--paper);
+  color: inherit;
   font: inherit;
   font-weight: 400;
 }
 
-.form .hint {
-  font-size: 13px;
-  font-weight: 400;
-  color: #5f6b77;
+.report-form textarea {
+  resize: vertical;
 }
 
-.form button {
-  padding: 10px;
+.form .hint {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.form button,
+.submit-button {
+  align-self: flex-start;
+  padding: 10px 24px;
   border: none;
-  border-radius: 6px;
-  background: #1f3a5f;
-  color: #ffffff;
+  border-radius: 5px;
+  background: var(--yellow);
+  box-shadow: 0 4px 0 var(--yellow-dark);
+  color: var(--on-yellow);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
-.form button:disabled {
-  opacity: 0.6;
+.form button:hover,
+.submit-button:hover {
+  background: #f2bd00;
+}
+
+/* Buttons go down when you press them. */
+.form button:active,
+.submit-button:active,
+.nav-button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.form button:disabled,
+.submit-button:disabled {
+  transform: none;
+  box-shadow: none;
+  background: var(--empty);
+  color: var(--muted);
   cursor: default;
 }
 
+.page .form-error,
+.page .form-success {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
 .form-error {
-  margin: 0;
-  padding: 8px 10px;
-  border-radius: 6px;
-  background: #fdecea;
-  color: #b71c1c;
+  background: var(--red-light);
+  color: var(--red);
 }
 
-.header h1 {
-  margin: 0;
-  font-size: 24px;
-}
-
-.header p {
-  margin: 4px 0 0;
-  font-size: 14px;
-  opacity: 0.85;
-}
-
-.content {
-  flex: 1;
-}
-
-.map {
-  height: 100%;
-  width: 100%;
+.form-success {
+  background: var(--green-light);
+  color: var(--green);
 }
 
 /* Rating and report forms on the street page. Owner: Serkan. */
@@ -143,12 +362,11 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-width: 420px;
-  margin: 16px 0;
+  margin-bottom: 32px;
 }
 
-.rating-form h3,
-.report-form h3 {
+.page .rating-form h3,
+.page .report-form h3 {
   margin: 0;
 }
 
@@ -159,119 +377,108 @@
   gap: 12px;
 }
 
-.rating-label {
-  font-weight: 600;
-}
-
 .star {
-  padding: 0 2px;
+  padding: 0 4px;
   border: none;
   background: none;
-  font-size: 26px;
+  font-size: 30px;
   line-height: 1;
-  color: #c9d1d9;
+  color: var(--empty);
   cursor: pointer;
+  transition: transform 0.15s, color 0.1s;
 }
 
 .star.filled {
-  color: #f9a825;
+  color: #e5a900;
 }
 
-.submit-button {
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
-  background: #1f3a5f;
-  color: #ffffff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+.star:active {
+  transform: scale(0.75);
 }
 
-.submit-button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
+/* With a mouse: every star up to the one under the pointer lights up. */
+@media (hover: hover) {
+  .stars:hover .star {
+    color: #e5a900;
+  }
 
-.report-form textarea {
-  padding: 8px 10px;
-  border: 1px solid #b8c2cc;
-  border-radius: 6px;
-  font: inherit;
-  resize: vertical;
+  .stars .star:hover ~ .star {
+    color: var(--empty);
+  }
+
+  .star:hover {
+    transform: scale(1.2);
+  }
+
+  .star:hover:active {
+    transform: scale(0.75);
+  }
 }
 
 .report-info {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 13px;
-  color: #5f6b77;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .counter.invalid {
-  color: #c62828;
-}
-
-.form-success {
-  margin: 0;
-  padding: 8px 10px;
-  border-radius: 6px;
-  background: #e8f5e9;
-  color: #1b5e20;
+  color: var(--red);
 }
 
 /* Offender alert box on the street page. Owner: Serkan. */
 .offender-alert {
-  max-width: 420px;
-  margin: 16px 0;
-  padding: 10px 14px;
-  border: 1px solid #cfd6df;
-  border-left-width: 6px;
-  border-radius: 6px;
-  background: #f6f8fa;
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
 }
 
 .offender-alert.warning {
-  border-color: #7b1fa2;
-  background: #f8f1fd;
-  color: #4a148c;
+  border-color: var(--purple);
 }
 
-.offender-alert.clear {
-  border-color: #2e7d32;
-  background: #e8f5e9;
-  color: #1b5e20;
+.offender-alert.warning strong {
+  color: var(--purple);
 }
 
 .offender-list {
   margin: 8px 0 0;
   padding-left: 18px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
-.demo-note {
+.page .demo-note {
   margin: 8px 0 0;
-  font-size: 12px;
-  color: #5f6b77;
+  font-size: 14px;
+  color: var(--muted);
 }
 
-.street-popup-demo {
-  margin: 4px 0;
-  color: #7b1fa2;
-}
+@media (max-width: 760px) {
+  .header {
+    padding: 10px 16px;
+  }
 
-/* Demo strip above the header. Owner: Eren. */
-.demo-banner {
-  padding: 6px 24px;
-  background: #fff3cd;
-  border-bottom: 1px solid #e0c36a;
-  color: #5c4400;
-  font-size: 13px;
-  text-align: center;
-}
+  .header p,
+  .nav-user {
+    display: none;
+  }
 
-.demo-banner a {
-  color: inherit;
-  font-weight: 600;
+  .nav {
+    gap: 6px 16px;
+  }
+
+  .page {
+    padding: 22px 16px 48px;
+  }
+
+  .street-sign {
+    padding: 12px 34px 15px;
+  }
+
+  .street-columns {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,49 +1,40 @@
-/* The home page is a column: search box on top, map in the rest. */
+/* The map fills the home page. The search box lies on top of it. */
 .home {
-  display: flex;
-  flex-direction: column;
+  position: relative;
   height: 100%;
 }
 
-.home .street-map {
-  flex: 1;
-  min-height: 0;
-}
-
 .search-bar {
-  position: relative;
+  position: absolute;
+  top: 16px;
+  left: 16px;
   z-index: 1001; /* above the Leaflet map controls (1000) */
-  padding: 10px 16px;
+  width: min(380px, calc(100% - 80px)); /* leaves room for the zoom buttons */
 }
 
 .search-bar input {
   width: 100%;
-  max-width: 420px;
-  padding: 8px 10px;
-  border: 1px solid #b8c2cc;
-  border-radius: 6px;
+  padding: 12px 14px;
+  border: 2px solid var(--link);
+  border-radius: 7px;
+  background: var(--paper);
+  color: inherit;
   font: inherit;
 }
 
-/* Suggestions lie over the map instead of pushing it down. */
 .search-bar ul,
 .search-bar p {
-  position: absolute;
-  top: 100%;
-  left: 16px;
-  right: 16px;
-  max-width: 420px;
-  margin: -6px 0 0;
+  margin: 6px 0 0;
   padding: 0;
-  border: 1px solid #b8c2cc;
-  border-radius: 6px;
-  background: #ffffff;
+  border-radius: 7px;
+  background: var(--paper);
+  box-shadow: 0 3px 12px rgb(23 32 46 / 25%);
   list-style: none;
   overflow: hidden;
 }
 
 .search-bar p {
-  padding: 8px 10px;
+  padding: 10px 14px;
 }
 
 .search-bar li button {
@@ -51,9 +42,10 @@
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  padding: 8px 10px;
+  padding: 9px 14px;
   border: none;
   background: none;
+  color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -61,15 +53,15 @@
 
 .search-bar li button:hover,
 .search-bar li button:focus-visible {
-  background: #eef2f7;
+  background: var(--wall);
 }
 
 .search-bar small {
-  color: #5f6b77;
+  color: var(--muted);
 }
 
 .search-offenders {
-  color: #7b1fa2;
-  font-size: 13px;
+  color: var(--purple);
+  font-size: 14px;
   white-space: nowrap;
 }

@@ -3,22 +3,22 @@
   align-items: center;
   gap: 10px;
   margin-top: 6px;
-  font-size: 13px;
-  color: #b71c1c;
+  font-size: 14px;
+  color: var(--red);
 }
 
 .flag-button {
   padding: 0;
   border: none;
   background: none;
-  color: #5f6b77;
+  color: var(--muted);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
 }
 
 .flag-button:hover {
-  color: #b71c1c;
+  color: var(--red);
 }
 
 .flag-button:disabled {

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
 import { signOut } from 'firebase/auth'
 import { auth } from '../firebase.js'
@@ -5,9 +6,19 @@ import { useAuth } from '../context/AuthContext.jsx'
 
 // Top bar with the logo and page links. Owner: Eren.
 // Logged in: the user's name, Profile and Log out. Logged out: Log in and Sign up.
+// The Night / Day button changes the colors (see index.css) and remembers the choice.
 function Header() {
   const navigate = useNavigate()
   const { user, loading } = useAuth()
+
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme)
+  const otherTheme = theme === 'night' ? 'day' : 'night'
+
+  function switchTheme() {
+    document.documentElement.dataset.theme = otherTheme
+    localStorage.setItem('theme', otherTheme)
+    setTheme(otherTheme)
+  }
 
   async function handleLogout() {
     await signOut(auth)
@@ -17,7 +28,7 @@ function Header() {
   return (
     <header className="header">
       <Link to="/" className="logo">
-        <h1>SafeZone</h1>
+        <h1 className="sign">SafeZone</h1>
         <p>Find safe streets in Sarajevo, rated by local residents</p>
       </Link>
       <nav className="nav">
@@ -37,6 +48,9 @@ function Header() {
             <NavLink to="/register">Sign up</NavLink>
           </>
         )}
+        <button type="button" className="nav-button" onClick={switchTheme}>
+          {theme === 'night' ? 'Day' : 'Night'}
+        </button>
       </nav>
     </header>
   )
