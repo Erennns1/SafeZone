@@ -506,6 +506,15 @@ a.sign:active {
   color: var(--red);
 }
 
+/* AI summary on the street page. */
+.ai-summary {
+  margin-top: 22px;
+}
+
+.ai-summary p {
+  margin: 12px 0 0;
+}
+
 /* Offender alert box on the street page. Owner: Serkan. */
 .offender-alert {
   margin: 28px 0;

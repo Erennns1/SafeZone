@@ -1,5 +1,6 @@
 import { Link, useOutletContext, useParams } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
+import AiSummary from '../components/AiSummary.jsx'
 import CountUp from '../components/CountUp.jsx'
 import OffenderAlert from '../components/OffenderAlert.jsx'
 import RatingForm from '../components/RatingForm.jsx'
@@ -47,6 +48,7 @@ function StreetDetails({ streetId }) {
         <p>No ratings yet</p>
       )}
       <ScoreBars street={street} />
+      <AiSummary street={street} />
       <OffenderAlert streetId={streetId} />
       {user && (
         <>
