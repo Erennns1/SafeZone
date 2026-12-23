@@ -23,10 +23,20 @@
   font-family: var(--sign-font);
 }
 
+/* A small sign: street names in the map popup and on the profile page. */
+.mini-sign {
+  padding: 5px 14px 7px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
 /* Demo strip above the header. Owner: Eren. */
 .demo-banner {
   padding: 5px 24px;
   background: var(--yellow);
+  color: var(--on-yellow);
   font-size: 14px;
   text-align: center;
 }
@@ -48,7 +58,8 @@
   border-bottom: 1px solid var(--line);
 }
 
-.logo:active .sign {
+.logo:active .sign,
+a.sign:active {
   transform: translateY(2px);
   box-shadow: none;
 }
@@ -157,6 +168,41 @@
   white-space: pre-wrap;
 }
 
+/* My ratings on the profile page: one card for each street. */
+.rating-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rating-cards li {
+  padding: 16px 18px;
+  border-radius: 7px;
+  background: var(--paper);
+}
+
+.rating-cards .mini-sign {
+  margin-bottom: 8px;
+}
+
+.rating-cards p {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 0 0;
+}
+
+.my-stars {
+  color: var(--empty);
+  letter-spacing: 2px;
+}
+
+.my-stars span {
+  color: #e5a900;
+}
+
 /* Street page: facts on the left, forms and reports on the right. */
 .street-page {
   max-width: 1060px;
@@ -239,7 +285,7 @@
 .form input,
 .report-form textarea {
   padding: 10px 12px;
-  border: 1px solid #9aa5b4;
+  border: 1px solid var(--muted);
   border-radius: 5px;
   background: var(--paper);
   color: inherit;
@@ -265,7 +311,7 @@
   border-radius: 5px;
   background: var(--yellow);
   box-shadow: 0 4px 0 var(--yellow-dark);
-  color: var(--ink);
+  color: var(--on-yellow);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -288,7 +334,7 @@
 .submit-button:disabled {
   transform: none;
   box-shadow: none;
-  background: #dce1e7;
+  background: var(--empty);
   color: var(--muted);
   cursor: default;
 }
@@ -301,13 +347,13 @@
 }
 
 .form-error {
-  background: #fbe3e1;
-  color: #9c1c1c;
+  background: var(--red-light);
+  color: var(--red);
 }
 
 .form-success {
-  background: #dcf0e4;
-  color: #0c5a3a;
+  background: var(--green-light);
+  color: var(--green);
 }
 
 /* Rating and report forms on the street page. Owner: Serkan. */
@@ -337,7 +383,7 @@
   background: none;
   font-size: 30px;
   line-height: 1;
-  color: #bcc5d0;
+  color: var(--empty);
   cursor: pointer;
   transition: transform 0.15s, color 0.1s;
 }
@@ -357,7 +403,7 @@
   }
 
   .stars .star:hover ~ .star {
-    color: #bcc5d0;
+    color: var(--empty);
   }
 
   .star:hover {
@@ -378,7 +424,7 @@
 }
 
 .counter.invalid {
-  color: #b3261e;
+  color: var(--red);
 }
 
 /* Offender alert box on the street page. Owner: Serkan. */
@@ -415,7 +461,8 @@
     padding: 10px 16px;
   }
 
-  .header p {
+  .header p,
+  .nav-user {
     display: none;
   }
 

@@ -15,7 +15,7 @@
 .search-bar input {
   width: 100%;
   padding: 12px 14px;
-  border: 2px solid var(--blue);
+  border: 2px solid var(--link);
   border-radius: 7px;
   background: var(--paper);
   color: inherit;

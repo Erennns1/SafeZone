@@ -13,6 +13,11 @@
   filter: grayscale(0.8) brightness(1.05);
 }
 
+/* Night mode: turns the light map into a dark one. */
+[data-theme='night'] .map .leaflet-tile-pane {
+  filter: invert(0.9) hue-rotate(180deg) grayscale(0.7);
+}
+
 /* The search box is on the left, so the zoom buttons move to the right. */
 .map .leaflet-top.leaflet-left {
   right: 6px;
@@ -28,12 +33,16 @@
   stroke-width: 7;
 }
 
-.map .leaflet-control-zoom a:active {
-  background: var(--yellow);
+.map .leaflet-control-zoom a,
+.map .leaflet-control-attribution,
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.map .leaflet-control-zoom a {
-  color: var(--blue);
+.map .leaflet-control-zoom a:active {
+  background: var(--yellow);
 }
 
 .leaflet-container,
@@ -42,10 +51,16 @@
   font-size: 15px;
 }
 
-.leaflet-popup-content strong {
-  font-family: var(--sign-font);
-  font-size: 20px;
-  font-weight: 600;
+.leaflet-container {
+  background: var(--wall);
+}
+
+.leaflet-container a {
+  color: var(--link);
+}
+
+.leaflet-popup-content .mini-sign {
+  margin-bottom: 8px;
 }
 
 .street-popup-demo {

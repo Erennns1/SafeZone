@@ -14,12 +14,12 @@
 .score-track {
   position: relative;
   height: 14px;
-  background: #d3dae3;
+  background: var(--empty);
 }
 
 .score-track > div {
   height: 100%;
-  background: var(--blue);
+  background: var(--link);
   transform-origin: left;
   animation: score-fill 0.7s ease-out;
 }

@@ -70,7 +70,7 @@ function MapView({ focusStreet }) {
               }}
             >
               <Popup>
-                <strong>{name}</strong>
+                <strong className="sign mini-sign">{name}</strong>
                 <div>{neighborhood}</div>
                 <div>{band === unrated ? 'Safety: unrated' : `Safety: ${avgSafety} / 5`}</div>
                 <div>
@@ -98,7 +98,7 @@ function MapView({ focusStreet }) {
               transform: 'translateX(-50%)',
               zIndex: 500,
               padding: '8px',
-              background: '#fff',
+              background: 'var(--paper)',
             }}
           >
             Could not load street markers. Refresh the page to try again.

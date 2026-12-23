@@ -1,20 +1,45 @@
 /* The look comes from enamel street signs, in the blue and yellow of the Bosnian flag.
    All colors live here, so changing one line changes the whole site. */
 :root {
-  color-scheme: light; /* light design only, also in dark mode */
+  color-scheme: light;
 
   --blue: #14469f;
   --blue-dark: #0d3278;
   --yellow: #ffcd1f;
   --yellow-dark: #d9a400;
+  --on-yellow: #17202e; /* text on yellow, always dark */
+  --link: #14469f;
   --ink: #17202e;
   --muted: #566173;
   --line: #ccd3dc;
   --wall: #eef1f4; /* page background, the wall the signs hang on */
   --paper: #ffffff;
-  --purple: #7b1fa2; /* demo offender records, same as demoRing in mapColors.js */
+  --empty: #cdd5df; /* empty stars, empty score bars, disabled buttons */
+  --purple: #7b1fa2; /* demo offender records */
+  --red: #9c1c1c;
+  --red-light: #fbe3e1;
+  --green: #0c5a3a;
+  --green-light: #dcf0e4;
 
   --sign-font: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+}
+
+/* Night mode: only the colors change. The button is in Header.jsx. */
+:root[data-theme='night'] {
+  color-scheme: dark;
+
+  --link: #8fb6ff;
+  --ink: #e8ecf2;
+  --muted: #a3aebd;
+  --line: #36414f;
+  --wall: #12171f;
+  --paper: #1c232e;
+  --empty: #3a4554;
+  --purple: #cf8cf0;
+  --red: #ffaaa3;
+  --red-light: #45201f;
+  --green: #8fe0b5;
+  --green-light: #153a2a;
 }
 
 * {
@@ -38,12 +63,12 @@ h3 {
 }
 
 a {
-  color: var(--blue);
+  color: var(--link);
   text-underline-offset: 3px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--link);
   outline-offset: 2px;
 }
 

@@ -4,7 +4,7 @@ export const safetyBands = [
   { min: 1, label: '1 to <3', color: '#c63636' },
 ]
 export const unrated = { label: 'Unrated', color: '#52657a' }
-export const demoRing = '#7b1fa2'
+export const demoRing = 'var(--purple)' // from index.css, so night mode can change it
 
 export function safetyBand(score, count) {
   if (!(count > 0) || !Number.isFinite(score) || score > 5) return unrated

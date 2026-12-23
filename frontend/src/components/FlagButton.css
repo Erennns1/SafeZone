@@ -4,7 +4,7 @@
   gap: 10px;
   margin-top: 6px;
   font-size: 14px;
-  color: #b71c1c;
+  color: var(--red);
 }
 
 .flag-button {
@@ -18,7 +18,7 @@
 }
 
 .flag-button:hover {
-  color: #b71c1c;
+  color: var(--red);
 }
 
 .flag-button:disabled {
