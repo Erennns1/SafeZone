@@ -14,6 +14,8 @@ function ReportForm({ streetId, user }) {
 
   const length = text.trim().length
   const isValid = length >= MIN_LENGTH && length <= MAX_LENGTH
+  // An empty form is not a mistake yet, so the counter only turns red after typing.
+  const showInvalid = length > 0 && !isValid
 
   function handleChange(event) {
     setText(event.target.value)
@@ -48,7 +50,7 @@ function ReportForm({ streetId, user }) {
       />
       <div className="report-info">
         <span className="hint">Describe the street, not people. Do not name or accuse anyone.</span>
-        <span className={isValid ? 'counter' : 'counter invalid'}>
+        <span className={showInvalid ? 'counter invalid' : 'counter'}>
           {length}/{MAX_LENGTH}
         </span>
       </div>
