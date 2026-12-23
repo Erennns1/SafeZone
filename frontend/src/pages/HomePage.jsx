@@ -1,17 +1,21 @@
-import { useState } from 'react'
+import { Outlet, useNavigate, useParams } from 'react-router'
 import MapView from '../components/MapView.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 
 // Home page: the search bar and the Sarajevo map.
+// When a street is open, its page (StreetPage) shows in the Outlet, next to the map.
 // Owner: Yavuz. Search bar: Serkan.
 function HomePage() {
-  const [focusStreet, setFocusStreet] = useState(null)
+  const { streetId } = useParams()
+  const navigate = useNavigate()
 
-  // The copy ({ ...street }) makes the map fly again when the same street is picked twice.
   return (
-    <div className="home">
-      <SearchBar onSelect={(street) => setFocusStreet({ ...street })} />
-      <MapView focusStreet={focusStreet} />
+    <div className={streetId ? 'home with-street' : 'home'}>
+      <Outlet />
+      <div className="home-map">
+        <SearchBar onSelect={(street) => navigate(`/street/${encodeURIComponent(street.id)}`)} />
+        <MapView streetId={streetId} />
+      </div>
     </div>
   )
 }

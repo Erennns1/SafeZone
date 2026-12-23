@@ -6,6 +6,7 @@
 }
 
 .content {
+  position: relative;
   flex: 1;
 }
 
@@ -203,15 +204,32 @@ a.sign:active {
   color: #e5a900;
 }
 
-/* Street page: facts on the left, forms and reports on the right. */
+/* Street page: a panel on the left of the map. It scrolls, the map stays. */
 .street-page {
-  max-width: 1060px;
+  position: relative;
+  flex: 0 0 440px;
+  max-width: none;
+  margin: 0;
+  overflow-y: auto;
+}
+
+/* The Sarajevo skyline on top of the panel. The street sign hangs in front of it. */
+.street-city {
+  margin: -32px -24px 24px;
+  padding: 84px 24px 22px;
+  background: var(--blue) url('/sarajevo.svg') center / cover;
+}
+
+.street-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  text-decoration: none;
 }
 
 .street-sign {
   display: block;
   width: fit-content;
-  margin: 14px 0 28px;
   padding: 14px 38px 18px;
   /* Two screws, one on each side. */
   background:
@@ -237,18 +255,7 @@ a.sign:active {
 
 .street-sign h2 {
   margin: 0;
-  font-size: clamp(30px, 6vw, 46px);
-}
-
-.street-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 56px;
-  align-items: start;
-}
-
-.street-columns h3:first-child {
-  margin-top: 0;
+  font-size: 34px;
 }
 
 .street-score-big {
@@ -429,7 +436,7 @@ a.sign:active {
 
 /* Offender alert box on the street page. Owner: Serkan. */
 .offender-alert {
-  margin: 0 0 28px;
+  margin: 28px 0;
   padding: 14px 18px;
   border: 2px solid var(--line);
   border-radius: 7px;
@@ -474,11 +481,12 @@ a.sign:active {
     padding: 22px 16px 48px;
   }
 
-  .street-sign {
-    padding: 12px 34px 15px;
+  .street-page {
+    overflow-y: visible;
   }
 
-  .street-columns {
-    grid-template-columns: 1fr;
+  .street-city {
+    margin: -22px -16px 20px;
+    padding: 70px 16px 18px;
   }
 }

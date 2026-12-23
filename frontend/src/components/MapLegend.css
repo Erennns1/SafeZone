@@ -63,6 +63,17 @@
   margin-bottom: 8px;
 }
 
+/* The sign above the open street. */
+.leaflet-tooltip.mini-sign {
+  border: 3px solid var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.leaflet-tooltip.mini-sign::before {
+  border-top-color: var(--blue);
+}
+
 .street-popup-demo {
   color: var(--purple);
 }

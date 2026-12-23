@@ -20,7 +20,10 @@ function App() {
       <Header />
       <main className="content">
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          {/* A street opens inside the home page, next to the map. */}
+          <Route path="/" element={<HomePage />}>
+            <Route path="street/:streetId" element={<StreetPage />} />
+          </Route>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route
@@ -31,7 +34,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/street/:streetId" element={<StreetPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

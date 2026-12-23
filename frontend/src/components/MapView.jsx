@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from 'react-leaflet'
-import { Link } from 'react-router'
+import { CircleMarker, MapContainer, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { Link, useLocation } from 'react-router'
 import 'leaflet/dist/leaflet.css'
 import { getStreets } from '../services/streets.js'
 import MapLegend from './MapLegend.jsx'
@@ -11,22 +11,29 @@ const SARAJEVO_CENTER = [43.8563, 18.4131]
 const DEFAULT_ZOOM = 13
 const STREET_ZOOM = 17
 
-// Moves the map to the street picked in the search bar. Must be inside MapContainer.
-function FlyToStreet({ street }) {
+// Moves the map to the open street. Must be inside MapContainer.
+// location.key is new on every visit, so picking the same street again also moves the map.
+function FlyToStreet({ lat, lng }) {
   const map = useMap()
+  const { key } = useLocation()
 
   useEffect(() => {
-    if (street) map.flyTo([street.lat, street.lng], STREET_ZOOM)
-  }, [map, street])
+    map.invalidateSize() // the street panel changes the width of the map
+    if (lat && lng) {
+      map.closePopup()
+      map.flyTo([lat, lng], STREET_ZOOM)
+    }
+  }, [map, lat, lng, key])
 
   return null
 }
 
-function MapView({ focusStreet }) {
+function MapView({ streetId }) {
   const [streets, setStreets] = useState([])
   const [loadFailed, setLoadFailed] = useState(false)
   const [familyMode, setFamilyMode] = useState(true)
 
+  // Runs again when a street opens or closes, so a new rating changes the dot color.
   useEffect(() => {
     let active = true
 
@@ -44,7 +51,9 @@ function MapView({ focusStreet }) {
     return () => {
       active = false
     }
-  }, [])
+  }, [streetId])
+
+  const openStreet = streets.find(({ id }) => id === streetId)
 
   return (
     <div className="street-map">
@@ -53,7 +62,7 @@ function MapView({ focusStreet }) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <FlyToStreet street={focusStreet} />
+        <FlyToStreet lat={openStreet?.lat} lng={openStreet?.lng} />
         {streets.map(({ id, name, neighborhood, lat, lng, avgScore, avgSafety, ratingCount, offenderCount }) => {
           const band = safetyBand(avgSafety, ratingCount)
           const highlight = familyMode && offenderCount > 0
@@ -61,7 +70,7 @@ function MapView({ focusStreet }) {
             <CircleMarker
               key={id}
               center={[lat, lng]}
-              radius={7}
+              radius={id === streetId ? 12 : 7}
               pathOptions={{
                 color: highlight ? demoRing : '#ffffff',
                 weight: highlight ? 4 : 2,
@@ -69,6 +78,11 @@ function MapView({ focusStreet }) {
                 fillOpacity: 1,
               }}
             >
+              {id === streetId && (
+                <Tooltip permanent direction="top" offset={[0, -14]} className="sign mini-sign">
+                  {name}
+                </Tooltip>
+              )}
               {/* Keep popups clear of search, zoom controls and the mobile legend. */}
               <Popup autoPanPaddingTopLeft={[8, 84]} autoPanPaddingBottomRight={[8, 174]}>
                 <strong className="sign mini-sign">{name}</strong>
