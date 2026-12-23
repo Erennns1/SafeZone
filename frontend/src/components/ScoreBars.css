@@ -20,6 +20,12 @@
 .score-track > div {
   height: 100%;
   background: var(--blue);
+  transform-origin: left;
+  animation: score-fill 0.7s ease-out;
+}
+
+@keyframes score-fill {
+  from { transform: scaleX(0); }
 }
 
 /* Cuts the bar into 5 blocks, one for each point. */

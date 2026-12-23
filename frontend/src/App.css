@@ -48,6 +48,11 @@
   border-bottom: 1px solid var(--line);
 }
 
+.logo:active .sign {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
 .logo {
   display: flex;
   align-items: center;
@@ -78,6 +83,7 @@
 .nav a {
   padding: 4px 0;
   border-bottom: 3px solid transparent;
+  transition: border-color 0.15s;
   color: var(--ink);
   font-weight: 500;
   text-decoration: none;
@@ -99,7 +105,8 @@
   padding: 4px 12px;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: transparent;
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--line);
   color: var(--ink);
   font: inherit;
   cursor: pointer;
@@ -159,7 +166,22 @@
   display: block;
   width: fit-content;
   margin: 14px 0 28px;
-  padding: 14px 30px 18px;
+  padding: 14px 38px 18px;
+  /* Two screws, one on each side. */
+  background:
+    radial-gradient(circle at 18px 50%, #dfe6f0 3.5px, transparent 4px),
+    radial-gradient(circle at calc(100% - 18px) 50%, #dfe6f0 3.5px, transparent 4px),
+    var(--blue);
+  transform-origin: 18px 50%;
+  animation: sign-swing 0.9s ease-out;
+}
+
+/* The street sign swings on its left screw and settles. */
+@keyframes sign-swing {
+  0% { transform: rotate(5deg); }
+  35% { transform: rotate(-2.5deg); }
+  65% { transform: rotate(1deg); }
+  100% { transform: rotate(0); }
 }
 
 .street-sign p {
@@ -242,6 +264,7 @@
   border: none;
   border-radius: 5px;
   background: var(--yellow);
+  box-shadow: 0 4px 0 var(--yellow-dark);
   color: var(--ink);
   font: inherit;
   font-weight: 600;
@@ -253,8 +276,18 @@
   background: #f2bd00;
 }
 
+/* Buttons go down when you press them. */
+.form button:active,
+.submit-button:active,
+.nav-button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
 .form button:disabled,
 .submit-button:disabled {
+  transform: none;
+  box-shadow: none;
   background: #dce1e7;
   color: var(--muted);
   cursor: default;
@@ -306,11 +339,34 @@
   line-height: 1;
   color: #bcc5d0;
   cursor: pointer;
+  transition: transform 0.15s, color 0.1s;
 }
 
-.star:hover,
 .star.filled {
   color: #e5a900;
+}
+
+.star:active {
+  transform: scale(0.75);
+}
+
+/* With a mouse: every star up to the one under the pointer lights up. */
+@media (hover: hover) {
+  .stars:hover .star {
+    color: #e5a900;
+  }
+
+  .stars .star:hover ~ .star {
+    color: #bcc5d0;
+  }
+
+  .star:hover {
+    transform: scale(1.2);
+  }
+
+  .star:hover:active {
+    transform: scale(0.75);
+  }
 }
 
 .report-info {
@@ -372,7 +428,7 @@
   }
 
   .street-sign {
-    padding: 12px 22px 15px;
+    padding: 12px 34px 15px;
   }
 
   .street-columns {

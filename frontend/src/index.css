@@ -6,6 +6,7 @@
   --blue: #14469f;
   --blue-dark: #0d3278;
   --yellow: #ffcd1f;
+  --yellow-dark: #d9a400;
   --ink: #17202e;
   --muted: #566173;
   --line: #ccd3dc;
@@ -44,4 +45,12 @@ a {
 :focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
+}
+
+/* Some people turn animations off on their phone or computer. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

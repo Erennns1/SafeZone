@@ -19,6 +19,19 @@
   left: auto;
 }
 
+/* A street dot gets a thicker edge under the mouse. */
+.map path.leaflet-interactive {
+  transition: stroke-width 0.15s;
+}
+
+.map path.leaflet-interactive:hover {
+  stroke-width: 7;
+}
+
+.map .leaflet-control-zoom a:active {
+  background: var(--yellow);
+}
+
 .map .leaflet-control-zoom a {
   color: var(--blue);
 }
