@@ -69,7 +69,8 @@ function MapView({ focusStreet }) {
                 fillOpacity: 1,
               }}
             >
-              <Popup>
+              {/* Keep popups clear of search, zoom controls and the mobile legend. */}
+              <Popup autoPanPaddingTopLeft={[8, 84]} autoPanPaddingBottomRight={[8, 174]}>
                 <strong className="sign mini-sign">{name}</strong>
                 <div>{neighborhood}</div>
                 <div>{band === unrated ? 'Safety: unrated' : `Safety: ${avgSafety} / 5`}</div>

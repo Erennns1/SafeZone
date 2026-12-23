@@ -18,8 +18,13 @@ Tested the production build of `820fe36` in Chrome as a guest with read-only Fir
 
 Used a local signed-in test identity and in-memory data in Chrome at 320px. Rating all four categories 4 and then 2 kept one rating and updated the bars from 80% to 40%. The report form blocked a short message. A valid report appeared in the list and disappeared after flagging.
 
+## Follow-up on 23 December 2026
+
+- The deployed JS and CSS matched the production build of `f42a9be`. Night mode persisted when opening a street page. The signed-out profile route redirected to login.
+- Firestore no longer returned `ratings/ferhadija_test-user` or ratings and reports by `test-user`. Ferhadija had zero ratings and a zero average.
+- At 320×640 the zoom-out control covered the popup close button. To reproduce, search for `titova`, select Maršala Tita, then open its marker. After the local padding fix, the street name, Details link and close button were accessible at 320×640, 375×812 and 1280×850. Family mode showed seven rings when enabled and none when disabled.
+- The build passes with the updated warning threshold. The main JS bundle remains about 1 MB before compression.
+
 ## Before the demo
 
-- The legacy rating `ratings/ferhadija_test-user` was still present during the check. The Firebase owner should remove it and verify Ferhadija's stored rating count and averages. Deleting the rating alone does not refresh stored averages.
 - Verify authenticated writes and flagging against the deployed rules with approved test data. The isolated checks do not cover those permissions.
-- Vite reported a bundle size warning. The production build completed.
