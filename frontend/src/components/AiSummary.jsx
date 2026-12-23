@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { summarizeStreet } from '../services/streetSummary.js'
 
 // Button that asks the AI for a short summary of the ratings and reports of a street.
 function AiSummary({ street }) {
@@ -11,6 +10,8 @@ function AiSummary({ street }) {
     setLoading(true)
     setFailed(false)
     try {
+      // The AI code is downloaded only when someone presses the button.
+      const { summarizeStreet } = await import('../services/streetSummary.js')
       setSummary(await summarizeStreet(street))
     } catch (err) {
       console.error(err)

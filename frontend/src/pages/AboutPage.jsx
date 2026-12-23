@@ -21,6 +21,13 @@ function AboutPage() {
         people.
       </p>
 
+      <h3>The AI summary</h3>
+      <p>
+        When you press "Summarize with AI", the scores and report texts of that street are sent to
+        Google Gemini. Names and accounts are not sent. The summary can be wrong, so read the
+        ratings and reports too.
+      </p>
+
       <h3>A real version</h3>
       <p>
         A real version would only be possible with an official data agreement with the government

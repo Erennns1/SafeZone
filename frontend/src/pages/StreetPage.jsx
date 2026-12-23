@@ -48,7 +48,7 @@ function StreetDetails({ streetId }) {
         <p>No ratings yet</p>
       )}
       <ScoreBars street={street} />
-      <AiSummary street={street} />
+      {hasRatings && <AiSummary street={street} />}
       <OffenderAlert streetId={streetId} />
       {user && (
         <>
