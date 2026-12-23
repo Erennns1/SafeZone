@@ -4,43 +4,37 @@
 
 SafeZone is a community-driven map of Sarajevo. Residents rate the streets they know and report problems they see, and everyone else can use those ratings to decide where to live, rent, or buy.
 
-## Features (planned)
+**Live demo: https://safezone-38a42.web.app**
 
-- 🗺️ **Interactive map** of Sarajevo with streets colored by their safety score
-- ⭐ **Street ratings** from local residents (safety, lighting, noise, cleanliness, …)
-- 📝 **Reports** about specific incidents or problems on a street
-- 📊 **Street detail page** showing the average score, rating breakdown and recent reports
-- 👤 **User accounts** so ratings and reports come from real, accountable users
-- 🛡️ **Moderation** to filter out spam and abusive reports
+> **Demo data:** every registered offender record in this app is fictional and does not refer to real people. See the [About page](https://safezone-38a42.web.app/about).
+
+![Map of Sarajevo with streets colored by safety](docs/screenshots/map.png)
+
+## Features
+
+- 🗺️ **Interactive map** of Sarajevo with 25 streets colored by their safety score, plus a legend
+- 🔎 **Street search** that works without Bosnian letters (type "dzemala" to find "Džemala Bijedića")
+- ⭐ **Street ratings** from 1 to 5 for safety, lighting, quietness and cleanliness (one rating per person per street)
+- 📝 **Reports**: short text reports about a street, newest first
+- 📊 **Street detail page** with the average score, a bar for each category and recent reports
+- 👨‍👩‍👧 **Family mode**: highlights streets with (fictional) registered offender records and shows an alert on the street page
+- 👤 **User accounts**: sign up, log in, and a profile page with your own ratings and reports
+- 🛡️ **Moderation**: any logged in user can hide an inappropriate report
+- 🔒 **Firestore security rules** so people can only write their own ratings and reports
+
+| Street page | About page |
+|---|---|
+| ![Street page with offender alert and category scores](docs/screenshots/street.png) | ![About page explaining the demo data](docs/screenshots/about.png) |
 
 ## Team
 
-| Name | GitHub |
-|---|---|
-| Eren Çapar | [@Erennns1](https://github.com/Erennns1) |
-| Yavuz Emre Çelik | [@yavuzemre123](https://github.com/yavuzemre123) |
-| Serkan Canbaloğlu | [@serkancn](https://github.com/serkancn) |
-
-## Task Division
-
-Work is split **by feature**: each member builds their feature end-to-end (database, API and UI), so everyone works on every layer of the app.
-
-| Feature | Scope | Owner |
+| Name | GitHub | Part |
 |---|---|---|
-| **Users & Authentication** | Sign up, log in, profile page, moderation, deploying to Firebase Hosting | _TBD_ |
-| **Map & Streets** | Street / neighborhood data, Sarajevo map, street detail page | _TBD_ |
-| **Ratings & Reports** | Rating form, report form, average score, coloring streets by score | _TBD_ |
+| Eren Çapar | [@Erennns1](https://github.com/Erennns1) | Users & authentication, profile, security rules, demo banner, deploy |
+| Yavuz Emre Çelik | [@yavuzemre123](https://github.com/yavuzemre123) | Map & streets, street page, demo offender data, family mode, tests |
+| Serkan Canbaloğlu | [@wjfr5ghbmq-creator](https://github.com/wjfr5ghbmq-creator) | Ratings & reports, averages, offender alert, search, moderation |
 
-Shared work (done together): project skeleton, database connection, common UI style, testing and the final presentation.
-
-## Roadmap
-
-| Week | Goal |
-|---|---|
-| 1 | Agree on the tech stack, set up the project skeleton and database schema |
-| 2 | Authentication, showing streets on the map |
-| 3 | Ratings, reports, coloring streets by score |
-| 4 | Testing, bug fixes, documentation and presentation |
+Work was split **by feature**: each member built their feature end-to-end (data, logic and UI).
 
 ## Tech Stack
 
@@ -65,18 +59,39 @@ npm run dev
 
 Then open http://localhost:5173. No extra setup is needed: the Firebase config is already in `src/firebase.js`.
 
+Run the tests with `npm test` (from `frontend/`).
+
+## Deploying
+
+The site runs on Firebase Hosting. From the repo root (needs `npm install -g firebase-tools` and `firebase login`):
+
+```bash
+cd frontend && npm run build && cd ..
+firebase deploy --only hosting
+```
+
 ## Project Structure
 
 ```
+firestore.rules          # Who can read and write what in Firestore
+firebase.json            # Firebase Hosting and rules config
 frontend/
 ├── src/
-│   ├── components/
-│   │   └── MapView.jsx   # Sarajevo map
-│   ├── firebase.js       # Shared Firebase connection (auth, db)
-│   ├── App.jsx           # Page layout
-│   └── main.jsx          # Entry point
-└── package.json
+│   ├── components/      # Map, legend, search bar, forms, report list, banners
+│   ├── context/         # AuthContext: who is logged in
+│   ├── data/            # The 25 streets and the fictional offender records
+│   ├── pages/           # Home (map), street, profile, log in, sign up, about
+│   ├── services/        # Reading and writing Firestore (streets, ratings, reports)
+│   ├── utils/           # Street search
+│   ├── firebase.js      # Shared Firebase connection (auth, db)
+│   └── App.jsx          # Page routes
+└── tests/               # npm test
 ```
+
+## Known limits
+
+- Street averages are calculated in the browser after each rating. Fully trusted averages would need Cloud Functions (Firebase's paid plan).
+- The offender data is made up. A real version would only be possible with an official data agreement with the government and a legal review.
 
 ## Contributing
 
