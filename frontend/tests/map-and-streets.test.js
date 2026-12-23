@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { safetyBand, unrated } from '../src/components/mapColors.js'
+import { offenders } from '../src/data/offenders.js'
+import { streets } from '../src/data/streets.js'
+import { recentReports } from '../src/services/recentReports.js'
+import { searchStreets } from '../src/utils/searchStreets.js'
+
+test('every demo street has a unique route and a distinct marker', () => {
+  assert.equal(streets.length, 25)
+  assert.equal(new Set(streets.map(s => s.id)).size, streets.length)
+  assert.equal(new Set(streets.map(s => [s.lat, s.lng].join(','))).size, streets.length)
+  for (const street of streets) {
+    assert.ok(street.id && street.name && street.neighborhood)
+    assert.ok(Number.isFinite(street.lat) && Number.isFinite(street.lng), street.id)
+    assert.ok(searchStreets(streets, street.name).includes(street), street.name)
+  }
+})
+
+test('the 18 fictional records reference seven known streets', () => {
+  assert.equal(offenders.length, 18)
+  assert.equal(new Set(offenders.map(record => record.streetId)).size, 7)
+  for (const record of offenders) {
+    assert.equal(record.isDemo, true)
+    assert.match(record.caseCode, /^DEMO-\d{3}$/)
+    assert.ok(streets.some(street => street.id === record.streetId), record.caseCode)
+  }
+})
+
+test('search handles aliases, case and Bosnian letters without accents', () => {
+  assert.equal(searchStreets(streets, ' TITOVA ')[0].name, 'Maršala Tita')
+  assert.equal(searchStreets(streets, 'dzemala bijedica')[0].name, 'Džemala Bijedića')
+  assert.equal(searchStreets(streets, 'srdana')[0].name, 'Srđana Aleksića')
+})
+
+test('search limits results and handles empty or missing queries', () => {
+  assert.equal(searchStreets(streets, 'a').length, 5)
+  for (const query of ['  ', '---', 'zzzzz']) assert.deepEqual(searchStreets(streets, query), [])
+})
+
+test('safety colors change at 3 and 4 and exclude unrated streets', () => {
+  for (const [score, min] of [[1, 1], [2.9, 1], [3, 3], [3.9, 3], [4, 4], [5, 4]]) {
+    assert.equal(safetyBand(score, 1).min, min)
+  }
+  for (const score of [undefined, null, 0, 6, NaN]) assert.equal(safetyBand(score, 1), unrated)
+  assert.equal(safetyBand(5, 0), unrated)
+})
+
+test('reports exclude hidden and blank entries before taking the newest ten', () => {
+  const rows = Array.from({ length: 14 }, (_, id) => ({
+    id, text: id === 13 ? '  ' : 'Street report', flagged: id === 11,
+    createdAt: { toMillis: () => id },
+  }))
+  assert.deepEqual(recentReports(rows).map(row => row.id), [12, 10, 9, 8, 7, 6, 5, 4, 3, 2])
+  assert.deepEqual(recentReports([]), [])
+})
