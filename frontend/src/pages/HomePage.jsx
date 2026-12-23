@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Outlet, useNavigate, useParams } from 'react-router'
+import MapLegend from '../components/MapLegend.jsx'
 import MapView from '../components/MapView.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import { watchStreets } from '../services/streets.js'
+
+// The 3D map is big, so the browser downloads it only when someone presses 3D.
+const Map3D = lazy(() => import('../components/Map3D.jsx'))
 
 // Home page: a panel on the left, the search bar and the Sarajevo map on the right.
 // The panel (Outlet) is CityPanel, or StreetPage when a street is open. See App.jsx.
@@ -13,6 +17,8 @@ function HomePage() {
   const navigate = useNavigate()
   const [streets, setStreets] = useState([])
   const [loadFailed, setLoadFailed] = useState(false)
+  const [familyMode, setFamilyMode] = useState(true)
+  const [show3D, setShow3D] = useState(false)
 
   useEffect(() => watchStreets(setStreets, () => setLoadFailed(true)), [])
 
@@ -24,7 +30,22 @@ function HomePage() {
           streets={streets}
           onSelect={(street) => navigate(`/street/${encodeURIComponent(street.id)}`)}
         />
-        <MapView streets={streets} loadFailed={loadFailed} streetId={streetId} />
+        {show3D ? (
+          <Suspense fallback={<p role="status">Loading 3D map...</p>}>
+            <Map3D streets={streets} streetId={streetId} familyMode={familyMode} />
+          </Suspense>
+        ) : (
+          <MapView
+            streets={streets}
+            loadFailed={loadFailed}
+            streetId={streetId}
+            familyMode={familyMode}
+          />
+        )}
+        <button type="button" className="nav-button map-button" onClick={() => setShow3D(!show3D)}>
+          {show3D ? '2D' : '3D'}
+        </button>
+        <MapLegend familyMode={familyMode} onFamilyModeChange={setFamilyMode} />
       </div>
     </div>
   )

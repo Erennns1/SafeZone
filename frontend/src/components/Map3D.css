@@ -1,0 +1,31 @@
+/* 3D map. The dots are HTML buttons that MapLibre keeps in place. */
+.map-3d {
+  position: absolute;
+  inset: 0;
+  font-family: inherit;
+}
+
+/* Same trick as on the flat map: paler by day, dark by night. */
+.map-3d canvas {
+  filter: grayscale(0.4);
+}
+
+[data-theme='night'] .map-3d canvas {
+  filter: invert(0.9) hue-rotate(180deg) grayscale(0.5);
+}
+
+.dot-3d {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 50%);
+  cursor: pointer;
+  transition: background 0.8s;
+}
+
+/* Purple edge: the street has fictional demo records. */
+.dot-3d.demo {
+  border: 4px solid var(--purple);
+}

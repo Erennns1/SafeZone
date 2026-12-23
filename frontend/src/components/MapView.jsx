@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { CircleMarker, MapContainer, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { Link, useLocation } from 'react-router'
 import 'leaflet/dist/leaflet.css'
-import MapLegend from './MapLegend.jsx'
 import { demoRing, safetyBand, unrated } from './mapColors.js'
 
 // Center of Sarajevo
@@ -30,9 +29,7 @@ function FlyToStreet({ lat, lng }) {
   return null
 }
 
-function MapView({ streets, loadFailed, streetId }) {
-  const [familyMode, setFamilyMode] = useState(true)
-
+function MapView({ streets, loadFailed, streetId, familyMode }) {
   const openStreet = streets.find(({ id }) => id === streetId)
 
   return (
@@ -100,7 +97,6 @@ function MapView({ streets, loadFailed, streetId }) {
           </p>
         )}
       </MapContainer>
-      <MapLegend familyMode={familyMode} onFamilyModeChange={setFamilyMode} />
     </div>
   )
 }
