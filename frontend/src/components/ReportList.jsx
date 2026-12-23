@@ -21,7 +21,7 @@ function ReportList({ streetId }) {
       ) : reports.length === 0 ? (
         <p>No reports yet.</p>
       ) : (
-        <ul>
+        <ul className="rows">
           {reports.map(({ id, userName, text, createdAt }) => {
             const date = createdAt?.toDate?.()
             return (

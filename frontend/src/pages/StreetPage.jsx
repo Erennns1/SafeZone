@@ -53,25 +53,40 @@ function StreetDetails({ streetId }) {
 
   return (
     <>
-      <h2>{name}</h2>
-      <OffenderAlert streetId={streetId} />
-      <p>Neighborhood: {neighborhood}</p>
-      <p>{hasRatings ? `Average rating: ${avgScore.toFixed(1)} / 5` : 'No ratings yet'}</p>
-      <p>{ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}</p>
-      <ScoreBars street={street} />
+      <div className="sign street-sign">
+        <p>{neighborhood}</p>
+        <h2>{name}</h2>
+      </div>
 
-      {user && (
-        <>
-          <RatingForm streetId={streetId} user={user} onSaved={refreshStreet} />
-          <ReportForm streetId={streetId} user={user} />
-        </>
-      )}
-      {!user && !userLoading && (
-        <p>
-          <Link to="/login" state={{ from: `/street/${streetId}` }}>Log in</Link> to rate this street or write a report.
-        </p>
-      )}
-      <ReportList streetId={streetId} />
+      <div className="street-columns">
+        <div>
+          <OffenderAlert streetId={streetId} />
+          {hasRatings ? (
+            <p className="street-score-big">
+              <strong>{avgScore.toFixed(1)}</strong>
+              out of 5, from {ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}
+            </p>
+          ) : (
+            <p>No ratings yet</p>
+          )}
+          <ScoreBars street={street} />
+        </div>
+
+        <div>
+          {user && (
+            <>
+              <RatingForm streetId={streetId} user={user} onSaved={refreshStreet} />
+              <ReportForm streetId={streetId} user={user} />
+            </>
+          )}
+          <ReportList streetId={streetId} />
+          {!user && !userLoading && (
+            <p>
+              <Link to="/login" state={{ from: `/street/${streetId}` }}>Log in</Link> to rate this street or write a report.
+            </p>
+          )}
+        </div>
+      </div>
     </>
   )
 }
@@ -80,7 +95,7 @@ function StreetPage() {
   const { streetId } = useParams()
 
   return (
-    <div className="page">
+    <div className="page street-page">
       <Link to="/">Back to map</Link>
       <StreetDetails key={streetId} streetId={streetId} />
     </div>

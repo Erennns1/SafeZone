@@ -61,10 +61,10 @@ function MapView({ focusStreet }) {
             <CircleMarker
               key={id}
               center={[lat, lng]}
-              radius={4}
+              radius={7}
               pathOptions={{
-                color: highlight ? demoRing : band.color,
-                weight: highlight ? 2 : 1,
+                color: highlight ? demoRing : '#ffffff',
+                weight: highlight ? 4 : 2,
                 fillColor: band.color,
                 fillOpacity: 1,
               }}

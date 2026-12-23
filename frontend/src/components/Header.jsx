@@ -17,7 +17,7 @@ function Header() {
   return (
     <header className="header">
       <Link to="/" className="logo">
-        <h1>SafeZone</h1>
+        <h1 className="sign">SafeZone</h1>
         <p>Find safe streets in Sarajevo, rated by local residents</p>
       </Link>
       <nav className="nav">

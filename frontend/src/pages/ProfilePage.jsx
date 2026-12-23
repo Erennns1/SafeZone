@@ -74,7 +74,7 @@ function MyRatings({ userId }) {
       {ratings.length === 0 ? (
         <p>You have not rated any streets yet. Pick a street on the map to rate it.</p>
       ) : (
-        <ul>
+        <ul className="rows">
           {ratings.map(({ id, streetId, streetName, safety, lighting, noise, cleanliness }) => (
             <li key={id}>
               <Link to={`/street/${encodeURIComponent(streetId)}`}>{streetName}</Link>
@@ -137,7 +137,7 @@ function MyReports({ userId }) {
       {reports.length === 0 ? (
         <p>You have not written any reports yet. Open a street to write one.</p>
       ) : (
-        <ul>
+        <ul className="rows">
           {reports.map(({ id, streetId, streetName, text, createdAt, flagged }) => (
             <li key={id}>
               <Link to={`/street/${encodeURIComponent(streetId)}`}>{streetName}</Link>

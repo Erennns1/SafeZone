@@ -1,22 +1,9 @@
-.street-scores {
-  margin: 24px 0;
-  padding: 16px;
-  border-radius: 10px;
-  background: #f3f7fb;
-  color: #1f3a5f;
-}
-
-.street-scores h3 {
-  margin: 0 0 16px;
-}
-
 .street-score {
   display: grid;
   grid-template-columns: 6em 1fr 4em;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-top: 12px;
-  font-size: 0.9rem;
 }
 
 .street-score span:last-child {
@@ -25,13 +12,24 @@
 }
 
 .score-track {
-  background: #dce5ee;
-  border-radius: 8px;
-  height: 10px;
+  position: relative;
+  height: 14px;
+  background: #d3dae3;
 }
 
 .score-track > div {
-  background: #176e82;
-  border-radius: inherit;
   height: 100%;
+  background: var(--blue);
+}
+
+/* Cuts the bar into 5 blocks, one for each point. */
+.score-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(20% - 3px),
+    var(--wall) calc(20% - 3px) 20%
+  );
 }
