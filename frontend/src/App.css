@@ -571,7 +571,7 @@ a.sign:active {
   text-decoration: none;
 }
 
-/* Ask the map: a question on top, the answer and the picked streets under it. */
+/* The AI guide. */
 .ask-map form {
   display: flex;
   gap: 10px;
@@ -590,19 +590,76 @@ a.sign:active {
   font: inherit;
 }
 
-.ask-answer {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-left: 5px solid var(--yellow);
+/* The chat: questions on the right, answers on the left. It scrolls when it gets long. */
+.chat {
+  max-height: 360px;
+  margin-bottom: 12px;
+  padding-right: 6px;
+  overflow-y: auto;
+}
+
+/* .page p also sets a margin, so these start with .page to win. */
+.page .chat p {
+  margin: 0;
+}
+
+.page .chat .chat-question {
+  width: fit-content;
+  max-width: 85%;
+  margin: 12px 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 12px 12px 2px 12px;
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.page .chat .chat-answer {
+  width: fit-content;
+  max-width: 92%;
+  margin: 8px 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px 12px 12px 2px;
   background: var(--paper);
 }
 
-.ask-answer .mini-sign {
-  margin: 0 8px 8px 0;
+.chat .mini-sign {
+  margin: 10px 8px 0 0;
 }
 
-.page .ask-answer .demo-note {
-  margin: 4px 0 12px;
+/* Three dots that jump while the AI is writing. */
+.chat-dots i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: chat-dot 0.9s infinite;
+}
+
+.chat-dots i:nth-child(2) { animation-delay: 0.15s; }
+.chat-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes chat-dot {
+  30% { transform: translateY(-6px); }
+  60% { transform: translateY(0); }
+}
+
+.chat-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 18px;
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .page .city-tools {

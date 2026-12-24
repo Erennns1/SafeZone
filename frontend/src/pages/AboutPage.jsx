@@ -24,8 +24,8 @@ function AboutPage() {
       <h3>What we send to other services</h3>
       <p>
         When you press "Summarize with AI", the scores and report texts of that street are sent to
-        Google Gemini. "Ask the map" sends your question and the street scores. Names and accounts
-        are not sent. The AI can be wrong, so read the ratings and reports too.
+        Google Gemini. "Ask the guide" sends your messages, the street scores and the reports.
+        Names and accounts are not sent. The AI can be wrong, so read the ratings and reports too.
       </p>
       <p>
         "Plan a walk" sends the positions of the streets you pick to a free OpenStreetMap route
