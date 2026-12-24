@@ -33,6 +33,10 @@ function RegisterPage() {
       setError('Please enter your name.')
       return
     }
+    if (!email.trim()) {
+      setError('Please enter your email.')
+      return
+    }
     if (password.length < 6) {
       setError('Password must be at least 6 characters.')
       return
@@ -58,7 +62,8 @@ function RegisterPage() {
   return (
     <div className="page">
       <h2>Sign up</h2>
-      <form className="form" onSubmit={handleSubmit}>
+      {/* noValidate: browsers write their warnings in their own language, we show ours in English. */}
+      <form className="form" onSubmit={handleSubmit} noValidate>
         <label>
           Name
           <input
@@ -66,7 +71,6 @@ function RegisterPage() {
             value={name}
             onChange={(event) => setName(event.target.value)}
             autoComplete="name"
-            required
           />
         </label>
         <label>
@@ -76,7 +80,6 @@ function RegisterPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="email"
-            required
           />
         </label>
         <label>
@@ -86,7 +89,6 @@ function RegisterPage() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             autoComplete="new-password"
-            required
           />
           <span className="hint">At least 6 characters.</span>
         </label>
