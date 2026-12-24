@@ -2,6 +2,7 @@ import { Link, useOutletContext, useParams } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
 import AiSummary from '../components/AiSummary.jsx'
 import CountUp from '../components/CountUp.jsx'
+import NightScore from '../components/NightScore.jsx'
 import OffenderAlert from '../components/OffenderAlert.jsx'
 import RatingForm from '../components/RatingForm.jsx'
 import ReportForm from '../components/ReportForm.jsx'
@@ -48,7 +49,11 @@ function StreetDetails({ streetId }) {
         <p>No ratings yet</p>
       )}
       <ScoreBars street={street} />
+      {hasRatings && <NightScore street={street} />}
       {hasRatings && <AiSummary street={street} />}
+      <Link to={`/compare?a=${encodeURIComponent(streetId)}`} className="nav-button compare-link">
+        Compare with another street
+      </Link>
       <OffenderAlert streetId={streetId} />
       {user && (
         <>

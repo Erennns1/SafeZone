@@ -2,6 +2,7 @@ import {
   collection,
   doc,
   getDocs,
+  onSnapshot,
   query,
   serverTimestamp,
   setDoc,
@@ -13,7 +14,7 @@ import { db } from '../firebase.js'
 // Saves one person's rating of one street. Owner: Serkan.
 // The document id is "{streetId}_{userId}", so if the same person rates the
 // same street again, the old rating is replaced: one rating per person per street.
-export async function saveRating(streetId, userId, { safety, lighting, noise, cleanliness }) {
+export async function saveRating(streetId, userId, { safety, lighting, noise, cleanliness, night }) {
   await setDoc(doc(db, 'ratings', `${streetId}_${userId}`), {
     streetId,
     userId,
@@ -21,6 +22,7 @@ export async function saveRating(streetId, userId, { safety, lighting, noise, cl
     lighting,
     noise,
     cleanliness,
+    night,
     createdAt: serverTimestamp(),
   })
   await updateStreetAverages(streetId)
@@ -46,6 +48,19 @@ export async function updateStreetAverages(streetId) {
     avgCleanliness: oneDecimal(cleanliness),
     ratingCount: ratings.length,
   })
+}
+
+// Live "after dark" score of a street: { average, count }. It is not part of avgScore.
+// Ratings from before we asked this question have no night score, so they are left out.
+export function watchNightScore(streetId, onScore) {
+  return onSnapshot(
+    query(collection(db, 'ratings'), where('streetId', '==', streetId)),
+    (snapshot) => {
+      const scores = snapshot.docs.map((rating) => rating.data().night).filter((night) => night >= 1 && night <= 5)
+      onScore({ average: average(scores), count: scores.length })
+    },
+    console.error,
+  )
 }
 
 function average(numbers) {

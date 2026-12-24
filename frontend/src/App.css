@@ -536,6 +536,151 @@ a.sign:active {
   margin: 12px 0 0;
 }
 
+/* Day and night safety of a street. */
+.day-night {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 22px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.page .day-night p {
+  margin: 0;
+  padding: 10px 16px 12px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-family: var(--sign-font);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.page .day-night p:last-child {
+  background: #14284f;
+  color: #ffffff;
+}
+
+.day-night small {
+  display: block;
+  font-size: 15px;
+}
+
+.page .compare-link {
+  display: inline-block;
+  margin-top: 18px;
+  text-decoration: none;
+}
+
+/* Ask the map: a question on top, the answer and the picked streets under it. */
+.ask-map form {
+  display: flex;
+  gap: 10px;
+}
+
+.ask-map input,
+.street-select select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+
+.ask-answer {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-left: 5px solid var(--yellow);
+  background: var(--paper);
+}
+
+.ask-answer .mini-sign {
+  margin: 0 8px 8px 0;
+}
+
+.page .ask-answer .demo-note {
+  margin: 4px 0 12px;
+}
+
+.page .city-tools {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.city-tools a {
+  text-decoration: none;
+}
+
+/* Compare and walk panels. */
+.two-selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.street-select {
+  min-width: 0;
+  font-weight: 500;
+}
+
+.street-select select {
+  margin-top: 4px;
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 86px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.compare-row strong {
+  color: var(--muted);
+  font-family: var(--sign-font);
+  font-size: 22px;
+}
+
+.compare-row strong.better {
+  color: var(--green);
+}
+
+.score-track.flipped {
+  transform: scaleX(-1);
+}
+
+.page .compare-counts {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+.walks {
+  margin: 22px 0;
+}
+
+.page .walk {
+  padding: 12px 16px;
+  border-left: 7px solid #52657a; /* same colors as the lines on the map */
+  background: var(--paper);
+}
+
+.page .walk.better {
+  border-color: var(--yellow);
+}
+
+.walk strong,
+.walk small {
+  display: block;
+}
+
 /* Offender alert box on the street page. Owner: Serkan. */
 .offender-alert {
   margin: 28px 0;
@@ -585,11 +730,6 @@ a.sign:active {
 
   .street-page {
     overflow-y: visible;
-  }
-
-  /* Phones have no room for this panel next to the map. */
-  .city-panel {
-    display: none;
   }
 
   .street-city {

@@ -1,11 +1,5 @@
+import { criteria } from './criteria.js'
 import './ScoreBars.css'
-
-const criteria = [
-  ['avgSafety', 'Safety'],
-  ['avgLighting', 'Lighting'],
-  ['avgNoise', 'Quietness'],
-  ['avgCleanliness', 'Cleanliness'],
-]
 
 function ScoreBars({ street }) {
   return (

@@ -85,7 +85,7 @@ function MyRatings({ userId }) {
         <p>You have not rated any streets yet. Pick a street on the map to rate it.</p>
       ) : (
         <ul className="rating-cards">
-          {ratings.map(({ id, streetId, streetName, safety, lighting, noise, cleanliness }) => (
+          {ratings.map(({ id, streetId, streetName, safety, lighting, noise, cleanliness, night }) => (
             <li key={id}>
               <Link to={`/street/${encodeURIComponent(streetId)}`} className="sign mini-sign">
                 {streetName}
@@ -94,6 +94,7 @@ function MyRatings({ userId }) {
               <p>Lighting <Stars score={lighting} /></p>
               <p>Quietness <Stars score={noise} /></p>
               <p>Cleanliness <Stars score={cleanliness} /></p>
+              {night && <p>After dark <Stars score={night} /></p>}
             </li>
           ))}
         </ul>

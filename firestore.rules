@@ -49,7 +49,9 @@ service cloud.firestore {
         && isScore(request.resource.data.safety)
         && isScore(request.resource.data.lighting)
         && isScore(request.resource.data.noise)
-        && isScore(request.resource.data.cleanliness);
+        && isScore(request.resource.data.cleanliness)
+        // Older ratings have no night score.
+        && (!('night' in request.resource.data) || isScore(request.resource.data.night));
     }
 
     // Reports are written by their author and start unflagged.

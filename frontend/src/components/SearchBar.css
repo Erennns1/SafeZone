@@ -81,11 +81,16 @@
   z-index: 1001;
 }
 
-/* Phones: an open street goes under a small map, and the whole page scrolls. */
+/* Phones: the panel goes under the map, and the whole page scrolls.
+   The map is smaller when a street is open. */
 @media (max-width: 760px) {
-  .home.with-street {
+  .home {
     position: static;
     flex-direction: column-reverse;
+  }
+
+  .home-map {
+    flex: 0 0 65vh;
   }
 
   .with-street .home-map {

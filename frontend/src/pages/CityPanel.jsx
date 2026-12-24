@@ -1,4 +1,5 @@
 import { Link, useOutletContext } from 'react-router'
+import AskMap from '../components/AskMap.jsx'
 import CountUp from '../components/CountUp.jsx'
 import { safetyBand } from '../components/mapColors.js'
 
@@ -24,6 +25,12 @@ function CityPanel() {
         <p><strong><CountUp value={rated.length} /></strong> rated</p>
         <p><strong><CountUp value={totalRatings} /></strong> {totalRatings === 1 ? 'rating' : 'ratings'}</p>
       </div>
+
+      <AskMap />
+      <p className="city-tools">
+        <Link to="/walk" className="nav-button">Plan a walk</Link>
+        <Link to="/compare" className="nav-button">Compare streets</Link>
+      </p>
 
       <h3>Best rated streets</h3>
       {best.length === 0 && <p>No ratings yet. Open a street and be the first.</p>}

@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { saveRating } from '../services/ratings.js'
 
-// The 4 things people rate. key = field name in Firestore (see the team plan, section 4).
+// The things people rate. key = field name in Firestore (see the team plan, section 4).
 // For every criterion 1 = bad and 5 = good ("noise": 5 = quiet).
 const CRITERIA = [
-  { key: 'safety', label: 'Safety' },
+  { key: 'safety', label: 'Safety by day' },
   { key: 'lighting', label: 'Lighting' },
   { key: 'noise', label: 'Quietness' },
   { key: 'cleanliness', label: 'Cleanliness' },
+  { key: 'night', label: 'Safety after dark' },
 ]
 
 const STARS = [1, 2, 3, 4, 5]

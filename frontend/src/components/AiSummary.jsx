@@ -11,7 +11,7 @@ function AiSummary({ street }) {
     setFailed(false)
     try {
       // The AI code is downloaded only when someone presses the button.
-      const { summarizeStreet } = await import('../services/streetSummary.js')
+      const { summarizeStreet } = await import('../services/ai.js')
       setSummary(await summarizeStreet(street))
     } catch (err) {
       console.error(err)

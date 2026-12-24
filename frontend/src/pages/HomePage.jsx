@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Outlet, useNavigate, useParams } from 'react-router'
+import { Outlet, useLocation, useNavigate, useParams } from 'react-router'
 import MapLegend from '../components/MapLegend.jsx'
 import MapView from '../components/MapView.jsx'
 import SearchBar from '../components/SearchBar.jsx'
@@ -9,22 +9,27 @@ import { watchStreets } from '../services/streets.js'
 const Map3D = lazy(() => import('../components/Map3D.jsx'))
 
 // Home page: a panel on the left, the search bar and the Sarajevo map on the right.
-// The panel (Outlet) is CityPanel, or StreetPage when a street is open. See App.jsx.
+// The panel (Outlet) is CityPanel, StreetPage, ComparePage or WalkPage. See App.jsx.
 // The streets are live: when anyone rates a street, the map and the panel change by themselves.
 // Owner: Yavuz. Search bar: Serkan.
 function HomePage() {
   const { streetId } = useParams()
+  const { pathname } = useLocation()
   const navigate = useNavigate()
   const [streets, setStreets] = useState([])
   const [loadFailed, setLoadFailed] = useState(false)
   const [familyMode, setFamilyMode] = useState(true)
   const [show3D, setShow3D] = useState(false)
+  const [answer, setAnswer] = useState(null) // last answer of "Ask the map"
+  // What a panel wants to show on the map: { streets, shortest, better }.
+  // The last two are walking routes, so only WalkPage sends them.
+  const [highlight, setHighlight] = useState(null)
 
   useEffect(() => watchStreets(setStreets, () => setLoadFailed(true)), [])
 
   return (
-    <div className={streetId ? 'home with-street' : 'home'}>
-      <Outlet context={{ streets, loadFailed }} />
+    <div className={pathname === '/' ? 'home' : 'home with-street'}>
+      <Outlet context={{ streets, loadFailed, answer, setAnswer, setHighlight }} />
       <div className="home-map">
         <SearchBar
           streets={streets}
@@ -32,7 +37,7 @@ function HomePage() {
         />
         {show3D ? (
           <Suspense fallback={<p role="status">Loading 3D map...</p>}>
-            <Map3D streets={streets} streetId={streetId} familyMode={familyMode} />
+            <Map3D streets={streets} streetId={streetId} familyMode={familyMode} highlight={highlight} />
           </Suspense>
         ) : (
           <MapView
@@ -40,6 +45,7 @@ function HomePage() {
             loadFailed={loadFailed}
             streetId={streetId}
             familyMode={familyMode}
+            highlight={highlight}
           />
         )}
         <button type="button" className="nav-button map-button" onClick={() => setShow3D(!show3D)}>
