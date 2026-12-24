@@ -2,6 +2,7 @@ import { Link, useOutletContext, useParams } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
 import AiSummary from '../components/AiSummary.jsx'
 import CountUp from '../components/CountUp.jsx'
+import EmergencyNumbers from '../components/EmergencyNumbers.jsx'
 import NightScore from '../components/NightScore.jsx'
 import OffenderAlert from '../components/OffenderAlert.jsx'
 import RatingForm from '../components/RatingForm.jsx'
@@ -62,6 +63,7 @@ function StreetDetails({ streetId }) {
         </>
       )}
       <ReportList streetId={streetId} />
+      <EmergencyNumbers />
       {!user && !userLoading && (
         <p>
           <Link to="/login" state={{ from: `/street/${streetId}` }}>Log in</Link> to rate this street or write a report.

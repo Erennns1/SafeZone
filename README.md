@@ -4,6 +4,8 @@
 
 SafeZone is a community-driven map of Sarajevo. Residents rate the streets they know and report problems they see, and everyone else can use those ratings to decide where to live, rent, or buy.
 
+**Why?** Only 62% of women in Bosnia and Herzegovina feel safe walking alone at night where they live ([Georgetown WPS Index 2025](https://giwps.georgetown.edu/?p=1976)). In a survey of 213 women in Sarajevo Canton, three in four did not feel safe on public transport or on the way to the stop, and bad lighting was one of the main reasons ([Sarajevo Open Centre, 2023](https://bankwatch.org/wp-content/uploads/2023/12/2023_12_05_Gender-related-issues-in-the-urban-mobility-sector-in-the-Canton-of-Sarajevo-1.pdf)).
+
 **Live demo: https://safezone-38a42.web.app**
 
 > **Demo data:** every registered offender record in this app is fictional and does not refer to real people. See the [About page](https://safezone-38a42.web.app/about).
@@ -25,6 +27,7 @@ SafeZone is a community-driven map of Sarajevo. Residents rate the streets they 
 - 👨‍👩‍👧 **Family mode**: highlights streets with (fictional) registered offender records and shows an alert on the street page
 - 👤 **User accounts**: sign up, log in, and a profile page with your own ratings and reports
 - 🛡️ **Moderation**: any logged in user can hide an inappropriate report
+- 🆘 **Emergency numbers** on every street page
 - 🔒 **Firestore security rules** so people can only write their own ratings and reports
 
 | Street page | A walk in 3D | About page |
@@ -67,7 +70,12 @@ npm run dev
 
 Then open http://localhost:5173. No extra setup is needed: the Firebase config is already in `src/firebase.js`. Only the AI buttons do not work on localhost: they need a private App Check debug token in `frontend/.env.local` (`VITE_APPCHECK_DEBUG_TOKEN=...`).
 
-Run the tests with `npm test` (from `frontend/`).
+Run the tests from `frontend/`:
+
+```bash
+npm test            # search, colors, averages, reports, walks
+npm run test:rules  # security rules on a local Firestore (needs Java 21 and firebase-tools)
+```
 
 ## Deploying
 
@@ -90,7 +98,7 @@ frontend/
 │   ├── data/            # The 25 streets and the fictional offender records
 │   ├── pages/           # Home (map), street, compare, walk, profile, log in, sign up, about
 │   ├── services/        # Firestore (streets, ratings, reports), AI and walking routes
-│   ├── utils/           # Street search, picking a street for a walk
+│   ├── utils/           # Street search, averages, picking a street for a walk
 │   ├── firebase.js      # Shared Firebase connection (auth, db)
 │   └── App.jsx          # Page routes
 └── tests/               # npm test

@@ -794,3 +794,56 @@ a.sign:active {
     padding: 70px 16px 18px;
   }
 }
+
+/* About page: the two numbers that explain the problem. */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 12px 0 18px;
+}
+
+.page .facts p {
+  margin: 0;
+  padding: 16px 18px;
+  border-top: 6px solid var(--yellow);
+  background: var(--paper);
+}
+
+.facts strong {
+  display: block;
+  font-family: var(--sign-font);
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.facts a {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+@media (max-width: 520px) {
+  .facts { grid-template-columns: 1fr; }
+}
+
+/* Emergency phone numbers. On a phone you can tap a number to call it. */
+.emergency {
+  margin-top: 26px;
+  padding: 14px 18px;
+  border-left: 6px solid var(--red);
+  background: var(--red-light);
+}
+
+.page .emergency p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 6px 0 0;
+}
+
+.emergency a {
+  color: var(--red);
+  font-weight: 600;
+}
