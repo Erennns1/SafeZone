@@ -1,6 +1,6 @@
 # Map and street checks
 
-Run `npm test` from `frontend` after installing dependencies. The six Node tests use local fixtures and do not read or write Firestore. Run `npm run lint` and `npm run build` separately.
+Run `npm test` from `frontend` after installing dependencies. The seven Node tests use local fixtures and do not read or write Firestore. Run `npm run lint` and `npm run build` separately.
 
 ## Browser checks on 22 December 2026
 

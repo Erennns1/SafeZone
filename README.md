@@ -8,23 +8,27 @@ SafeZone is a community-driven map of Sarajevo. Residents rate the streets they 
 
 > **Demo data:** every registered offender record in this app is fictional and does not refer to real people. See the [About page](https://safezone-38a42.web.app/about).
 
-![Map of Sarajevo with streets colored by safety](docs/screenshots/map.png)
+![Map of Sarajevo with the answer to a question and two picked streets](docs/screenshots/map.png)
 
 ## Features
 
 - 🗺️ **Interactive map** of Sarajevo with 25 streets colored by their safety score, plus a legend
+- 🏙️ **3D view** of the city with real buildings
+- 💬 **Ask the map**: ask for a street in your own words, the AI picks from the rated streets and the map flies there
+- 🚶 **Plan a walk** between two streets: the shortest way, and one through a well rated street
+- ⚖️ **Compare** two streets side by side
 - 🔎 **Street search** that works without Bosnian letters (type "dzemala" to find "Džemala Bijedića")
-- ⭐ **Street ratings** from 1 to 5 for safety, lighting, quietness and cleanliness (one rating per person per street)
+- ⭐ **Street ratings** from 1 to 5 for safety, lighting, quietness and cleanliness (one rating per person per street), plus a separate score for after dark
 - 📝 **Reports**: short text reports about a street, newest first
-- 📊 **Street detail page** with the average score, a bar for each category and recent reports
+- 📊 **Street detail page** with the average score, a bar for each category recent reports and an AI summary
 - 👨‍👩‍👧 **Family mode**: highlights streets with (fictional) registered offender records and shows an alert on the street page
 - 👤 **User accounts**: sign up, log in, and a profile page with your own ratings and reports
 - 🛡️ **Moderation**: any logged in user can hide an inappropriate report
 - 🔒 **Firestore security rules** so people can only write their own ratings and reports
 
-| Street page | About page |
-|---|---|
-| ![Street page with offender alert and category scores](docs/screenshots/street.png) | ![About page explaining the demo data](docs/screenshots/about.png) |
+| Street page | A walk in 3D | About page |
+|---|---|---|
+| ![Street page with offender alert and category scores](docs/screenshots/street.png) | ![Two walking routes on the 3D map](docs/screenshots/walk.png) | ![About page explaining the demo data](docs/screenshots/about.png) |
 
 ## Team
 
@@ -42,6 +46,9 @@ Work was split **by feature**: each member built their feature end-to-end (data,
 |---|---|
 | Frontend | [React](https://react.dev) + [Vite](https://vite.dev) |
 | Map | [Leaflet](https://leafletjs.com) + [OpenStreetMap](https://www.openstreetmap.org) |
+| 3D map | [MapLibre GL](https://maplibre.org) + [OpenFreeMap](https://openfreemap.org) |
+| Walking routes | [OSRM](https://project-osrm.org), hosted by FOSSGIS |
+| AI | Gemini through Firebase AI Logic, protected by App Check |
 | Authentication | Firebase Authentication |
 | Database | Cloud Firestore |
 | Hosting | Firebase Hosting |
@@ -57,7 +64,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. No extra setup is needed: the Firebase config is already in `src/firebase.js`.
+Then open http://localhost:5173. No extra setup is needed: the Firebase config is already in `src/firebase.js`. Only the AI buttons do not work on localhost: they need a private App Check debug token in `frontend/.env.local` (`VITE_APPCHECK_DEBUG_TOKEN=...`).
 
 Run the tests with `npm test` (from `frontend/`).
 
@@ -67,7 +74,7 @@ The site runs on Firebase Hosting. From the repo root (needs `npm install -g fir
 
 ```bash
 cd frontend && npm run build && cd ..
-firebase deploy --only hosting
+firebase deploy --only firestore:rules,hosting
 ```
 
 ## Project Structure
@@ -80,9 +87,9 @@ frontend/
 │   ├── components/      # Map, legend, search bar, forms, report list, banners
 │   ├── context/         # AuthContext: who is logged in
 │   ├── data/            # The 25 streets and the fictional offender records
-│   ├── pages/           # Home (map), street, profile, log in, sign up, about
-│   ├── services/        # Reading and writing Firestore (streets, ratings, reports)
-│   ├── utils/           # Street search
+│   ├── pages/           # Home (map), street, compare, walk, profile, log in, sign up, about
+│   ├── services/        # Firestore (streets, ratings, reports), AI and walking routes
+│   ├── utils/           # Street search, picking a street for a walk
 │   ├── firebase.js      # Shared Firebase connection (auth, db)
 │   └── App.jsx          # Page routes
 └── tests/               # npm test
@@ -91,6 +98,7 @@ frontend/
 ## Known limits
 
 - Street averages are calculated in the browser after each rating. Fully trusted averages would need Cloud Functions (Firebase's paid plan).
+- The AI only knows the ratings and reports on the site, and it can be wrong. Streets with a low safety score are never recommended.
 - The offender data is made up. A real version would only be possible with an official data agreement with the government and a legal review.
 
 ## Contributing
