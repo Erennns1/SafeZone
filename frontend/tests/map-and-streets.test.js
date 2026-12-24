@@ -4,6 +4,7 @@ import { safetyBand, unrated } from '../src/components/mapColors.js'
 import { offenders } from '../src/data/offenders.js'
 import { streets } from '../src/data/streets.js'
 import { recentReports } from '../src/services/recentReports.js'
+import { pickStop } from '../src/utils/pickStop.js'
 import { searchStreets } from '../src/utils/searchStreets.js'
 
 test('every demo street has a unique route and a distinct marker', () => {
@@ -53,4 +54,15 @@ test('reports exclude hidden and blank entries before taking the newest ten', ()
   }))
   assert.deepEqual(recentReports(rows).map(row => row.id), [12, 10, 9, 8, 7, 6, 5, 4, 3, 2])
   assert.deepEqual(recentReports([]), [])
+})
+
+test('a walk goes through the best rated street, but only without a big detour', () => {
+  const from = { id: 'from', lat: 43.858, lng: 18.41 }
+  const to = { id: 'to', lat: 43.858, lng: 18.43 }
+  const near = { id: 'near', lat: 43.859, lng: 18.42, ratingCount: 2, avgScore: 3.8, avgSafety: 4 }
+  const best = { id: 'best', lat: 43.857, lng: 18.42, ratingCount: 1, avgScore: 4.5, avgSafety: 4 }
+  const far = { id: 'far', lat: 43.9, lng: 18.42, ratingCount: 9, avgScore: 5, avgSafety: 5 }
+  const low = { id: 'low', lat: 43.858, lng: 18.42, ratingCount: 3, avgScore: 4.6, avgSafety: 2 }
+  assert.equal(pickStop(from, to, [from, to, near, best, far, low]), best)
+  assert.equal(pickStop(from, to, [from, to, far, low]), undefined)
 })

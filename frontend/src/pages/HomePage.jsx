@@ -1,17 +1,58 @@
-import { useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Outlet, useLocation, useNavigate, useParams } from 'react-router'
+import MapLegend from '../components/MapLegend.jsx'
 import MapView from '../components/MapView.jsx'
 import SearchBar from '../components/SearchBar.jsx'
+import { watchStreets } from '../services/streets.js'
 
-// Home page: the search bar and the Sarajevo map.
+// The 3D map is big, so the browser downloads it only when someone presses 3D.
+const Map3D = lazy(() => import('../components/Map3D.jsx'))
+
+// Home page: a panel on the left, the search bar and the Sarajevo map on the right.
+// The panel (Outlet) is CityPanel, StreetPage, ComparePage or WalkPage. See App.jsx.
+// The streets are live: when anyone rates a street, the map and the panel change by themselves.
 // Owner: Yavuz. Search bar: Serkan.
 function HomePage() {
-  const [focusStreet, setFocusStreet] = useState(null)
+  const { streetId } = useParams()
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const [streets, setStreets] = useState([])
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [familyMode, setFamilyMode] = useState(true)
+  const [show3D, setShow3D] = useState(false)
+  const [answer, setAnswer] = useState(null) // last answer of "Ask the map"
+  // What a panel wants to show on the map: { streets, shortest, better }.
+  // The last two are walking routes, so only WalkPage sends them.
+  const [highlight, setHighlight] = useState(null)
 
-  // The copy ({ ...street }) makes the map fly again when the same street is picked twice.
+  useEffect(() => watchStreets(setStreets, () => setLoadFailed(true)), [])
+
   return (
-    <div className="home">
-      <SearchBar onSelect={(street) => setFocusStreet({ ...street })} />
-      <MapView focusStreet={focusStreet} />
+    <div className={pathname === '/' ? 'home' : 'home with-street'}>
+      <Outlet context={{ streets, loadFailed, answer, setAnswer, setHighlight }} />
+      <div className="home-map">
+        <SearchBar
+          streets={streets}
+          onSelect={(street) => navigate(`/street/${encodeURIComponent(street.id)}`)}
+        />
+        {show3D ? (
+          <Suspense fallback={<p role="status">Loading 3D map...</p>}>
+            <Map3D streets={streets} streetId={streetId} familyMode={familyMode} highlight={highlight} />
+          </Suspense>
+        ) : (
+          <MapView
+            streets={streets}
+            loadFailed={loadFailed}
+            streetId={streetId}
+            familyMode={familyMode}
+            highlight={highlight}
+          />
+        )}
+        <button type="button" className="nav-button map-button" onClick={() => setShow3D(!show3D)}>
+          {show3D ? '2D' : '3D'}
+        </button>
+        <MapLegend familyMode={familyMode} onFamilyModeChange={setFamilyMode} />
+      </div>
     </div>
   )
 }

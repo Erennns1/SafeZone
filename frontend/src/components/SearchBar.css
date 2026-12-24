@@ -1,7 +1,14 @@
-/* The map fills the home page. The search box lies on top of it. */
+/* The map fills the home page. An open street takes the left side.
+   The search box lies on top of the map. */
 .home {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.home-map {
   position: relative;
-  height: 100%;
+  flex: 1;
 }
 
 .search-bar {
@@ -64,4 +71,34 @@
   color: var(--purple);
   font-size: 14px;
   white-space: nowrap;
+}
+
+/* Switches between the flat and the 3D map. */
+.map-button {
+  position: absolute;
+  top: 100px;
+  right: 10px;
+  z-index: 1001;
+}
+
+/* Phones: the panel goes under the map, and the whole page scrolls.
+   The map is smaller when a street is open. */
+@media (max-width: 760px) {
+  .home {
+    position: static;
+    flex-direction: column-reverse;
+  }
+
+  .home-map {
+    flex: 0 0 65vh;
+  }
+
+  .with-street .home-map {
+    flex: 0 0 230px;
+  }
+
+  .with-street .search-bar,
+  .with-street .map-legend {
+    display: none;
+  }
 }

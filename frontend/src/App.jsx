@@ -3,9 +3,12 @@ import DemoBanner from './components/DemoBanner.jsx'
 import Header from './components/Header.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import HomePage from './pages/HomePage.jsx'
+import CityPanel from './pages/CityPanel.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
+import ComparePage from './pages/ComparePage.jsx'
+import WalkPage from './pages/WalkPage.jsx'
 import StreetPage from './pages/StreetPage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
@@ -20,7 +23,13 @@ function App() {
       <Header />
       <main className="content">
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          {/* These open inside the home page, next to the map. */}
+          <Route path="/" element={<HomePage />}>
+            <Route index element={<CityPanel />} />
+            <Route path="street/:streetId" element={<StreetPage />} />
+            <Route path="compare" element={<ComparePage />} />
+            <Route path="walk" element={<WalkPage />} />
+          </Route>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route
@@ -31,7 +40,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/street/:streetId" element={<StreetPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

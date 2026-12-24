@@ -1,32 +1,12 @@
-import { useEffect, useState } from 'react'
-import { getStreets } from '../services/streets.js'
+import { useState } from 'react'
 import { searchStreets } from '../utils/searchStreets.js'
 import './SearchBar.css'
 
 // Search box above the map. Owner: Serkan.
 // onSelect gets the street the user picked, so the map can fly to it.
-function SearchBar({ onSelect }) {
-  const [streets, setStreets] = useState([])
-  const [loadFailed, setLoadFailed] = useState(false)
+function SearchBar({ streets, onSelect }) {
   const [text, setText] = useState('')
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    let active = true
-
-    getStreets().then(
-      (result) => {
-        if (active) setStreets(result)
-      },
-      () => {
-        if (active) setLoadFailed(true)
-      },
-    )
-
-    return () => {
-      active = false
-    }
-  }, [])
 
   const results = searchStreets(streets, text)
 
@@ -55,7 +35,6 @@ function SearchBar({ onSelect }) {
         aria-label="Search for a street"
         autoComplete="off"
       />
-      {loadFailed && <p role="alert">Could not load streets. Refresh the page to try again.</p>}
       {open && results.length > 0 && (
         <ul>
           {results.map((street) => (

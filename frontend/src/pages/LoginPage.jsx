@@ -30,6 +30,10 @@ function LoginPage() {
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')
+    if (!email.trim() || !password) {
+      setError('Please enter your email and password.')
+      return
+    }
     setSubmitting(true)
 
     try {
@@ -44,7 +48,8 @@ function LoginPage() {
   return (
     <div className="page">
       <h2>Log in</h2>
-      <form className="form" onSubmit={handleSubmit}>
+      {/* noValidate: browsers write their warnings in their own language, we show ours in English. */}
+      <form className="form" onSubmit={handleSubmit} noValidate>
         <label>
           Email
           <input
@@ -52,7 +57,6 @@ function LoginPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="email"
-            required
           />
         </label>
         <label>
@@ -62,7 +66,6 @@ function LoginPage() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             autoComplete="current-password"
-            required
           />
         </label>
         {error && <p className="form-error">{error}</p>}

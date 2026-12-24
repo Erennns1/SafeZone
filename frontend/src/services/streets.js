@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs } from 'firebase/firestore'
+import { collection, getDocs, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebase.js'
 
 export async function getStreets() {
@@ -6,7 +6,12 @@ export async function getStreets() {
   return snapshot.docs.map((street) => ({ ...street.data(), id: street.id }))
 }
 
-export async function getStreet(id) {
-  const street = await getDoc(doc(db, 'streets', id))
-  return street.exists() ? { ...street.data(), id: street.id } : null
+// Like getStreets, but live: onStreets runs again every time a street changes in Firestore.
+// Returns a function that stops listening.
+export function watchStreets(onStreets, onError) {
+  return onSnapshot(
+    collection(db, 'streets'),
+    (snapshot) => onStreets(snapshot.docs.map((street) => ({ ...street.data(), id: street.id }))),
+    onError,
+  )
 }

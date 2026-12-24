@@ -1,46 +1,26 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useOutletContext, useParams } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
-import { getStreet } from '../services/streets.js'
+import AiSummary from '../components/AiSummary.jsx'
+import CountUp from '../components/CountUp.jsx'
+import NightScore from '../components/NightScore.jsx'
 import OffenderAlert from '../components/OffenderAlert.jsx'
 import RatingForm from '../components/RatingForm.jsx'
 import ReportForm from '../components/ReportForm.jsx'
 import ReportList from '../components/ReportList.jsx'
 import ScoreBars from '../components/ScoreBars.jsx'
 
-// Street detail page. Owner: Yavuz (Dec 18).
+// Street panel, shown next to the map. Owner: Yavuz (Dec 18).
+// The street comes from HomePage and is live, so a new rating shows here right away.
 function StreetDetails({ streetId }) {
   const { user, loading: userLoading } = useAuth()
-  const [street, setStreet] = useState(undefined)
-  const [loadFailed, setLoadFailed] = useState(false)
-
-  useEffect(() => {
-    let active = true
-
-    getStreet(streetId).then(
-      (result) => {
-        if (active) setStreet(result)
-      },
-      () => {
-        if (active) setLoadFailed(true)
-      },
-    )
-
-    return () => {
-      active = false
-    }
-  }, [streetId])
-
-  // Shows the new averages after a rating. If this fails the page keeps the old ones.
-  function refreshStreet() {
-    getStreet(streetId).then(setStreet, console.error)
-  }
+  const { streets, loadFailed } = useOutletContext()
+  const street = streets.find(({ id }) => id === streetId)
 
   if (loadFailed) {
     return <p role="alert">Could not load the street. Refresh the page to try again.</p>
   }
 
-  if (street === undefined) {
+  if (streets.length === 0) {
     return <p role="status">Loading street...</p>
   }
 
@@ -53,40 +33,40 @@ function StreetDetails({ streetId }) {
 
   return (
     <>
-      <div className="sign street-sign">
-        <p>{neighborhood}</p>
-        <h2>{name}</h2>
-      </div>
-
-      <div className="street-columns">
-        <div>
-          <OffenderAlert streetId={streetId} />
-          {hasRatings ? (
-            <p className="street-score-big">
-              <strong>{avgScore.toFixed(1)}</strong>
-              out of 5, from {ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}
-            </p>
-          ) : (
-            <p>No ratings yet</p>
-          )}
-          <ScoreBars street={street} />
-        </div>
-
-        <div>
-          {user && (
-            <>
-              <RatingForm streetId={streetId} user={user} onSaved={refreshStreet} />
-              <ReportForm streetId={streetId} user={user} />
-            </>
-          )}
-          <ReportList streetId={streetId} />
-          {!user && !userLoading && (
-            <p>
-              <Link to="/login" state={{ from: `/street/${streetId}` }}>Log in</Link> to rate this street or write a report.
-            </p>
-          )}
+      <div className="street-city">
+        <div className="sign street-sign">
+          <p>{neighborhood}</p>
+          <h2>{name}</h2>
         </div>
       </div>
+
+      {hasRatings ? (
+        <p className="street-score-big">
+          <strong><CountUp value={avgScore} decimals={1} /></strong>
+          out of 5, from {ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}
+        </p>
+      ) : (
+        <p>No ratings yet</p>
+      )}
+      <ScoreBars street={street} />
+      {hasRatings && <NightScore street={street} />}
+      {hasRatings && <AiSummary street={street} />}
+      <Link to={`/compare?a=${encodeURIComponent(streetId)}`} className="nav-button compare-link">
+        Compare with another street
+      </Link>
+      <OffenderAlert streetId={streetId} />
+      {user && (
+        <>
+          <RatingForm streetId={streetId} user={user} />
+          <ReportForm streetId={streetId} user={user} />
+        </>
+      )}
+      <ReportList streetId={streetId} />
+      {!user && !userLoading && (
+        <p>
+          <Link to="/login" state={{ from: `/street/${streetId}` }}>Log in</Link> to rate this street or write a report.
+        </p>
+      )}
     </>
   )
 }
@@ -96,7 +76,7 @@ function StreetPage() {
 
   return (
     <div className="page street-page">
-      <Link to="/">Back to map</Link>
+      <Link to="/" className="nav-button street-close">Close</Link>
       <StreetDetails key={streetId} streetId={streetId} />
     </div>
   )

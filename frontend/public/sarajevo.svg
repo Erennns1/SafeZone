@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 180" preserveAspectRatio="xMidYMid slice">
+<!-- Sarajevo skyline, drawn by Yavuz for his design preview. -->
+<defs>
+ <linearGradient id="sky" x2="1" y2=".1"><stop stop-color="#123889"/><stop offset=".6" stop-color="#2155c7"/><stop offset="1" stop-color="#447de6"/></linearGradient>
+ <pattern id="windows" width="9" height="10" patternUnits="userSpaceOnUse"><path fill="#709add" d="M1 2h3v5H1z"/></pattern>
+ <g id="house"><path fill="#7399e2" d="M0 2h20v13H0z"/><path fill="#113982" d="m-2 3 6-6h12l6 6zM3 6h3v5H3zm6 0h3v5H9zm6 0h3v5h-3z"/></g>
+ <g id="tree" fill="#123477"><path d="M-2 4v-17h4V4z"/><ellipse rx="5" ry="15" cy="-17"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h410v180H0z"/>
+<circle cx="302" cy="57" r="30" fill="#ffcf54"/>
+<g fill="none" stroke="#cfdeff" stroke-linecap="round" opacity=".8"><path d="M219 41q4-3 8 2 2-6 8-5m-33-6q3-2 6 2 1-4 6-4m31-9q3-1 5 2 2-4 6-3"/><path opacity=".45" d="M94 51h53m-13-6h37m115 18h68m-47-5h27M32 32h40"/></g>
+<path d="m0 75 38-11 34 6 41-17 19 8 27-4 43 20 33-12 19 3 28-12 40 13 20-14 13 3 20-6 35-22v150H0" fill="#729ce3" opacity=".75"/>
+<path d="m0 82 26-6 47 9 45-12 17 5 26-10 53 26 35-15 17 7 45-12 35 3 29-7 35-18v128H0" fill="#426fc5"/>
+<g opacity=".8"><use href="#house" x="125" y="87"/><use href="#house" x="147" y="82"/><use href="#house" x="170" y="88"/><use href="#house" x="256" y="89"/><use href="#house" x="330" y="85"/><use href="#house" x="354" y="82"/><use href="#house" x="378" y="76"/></g>
+<path fill="#295abb" d="M0 60q55 15 100 38l65-9 74 17 54-16 53 8 64-24v102H0"/>
+<g fill="#103987">
+<path d="M195 110V78h5q2-19 21-21 18 2 20 21h6v40zm25-54v-7h2v7z"/>
+<path d="M248 110V63l-3-6h4V39l2-23 3 23v18h4l-3 6v47z"/>
+<path d="M234 97h20V80h-20q-1-10-11-10t-10 10h-6v17z"/>
+<path d="M305 115V81l4-4V49l7-16 7 16v28l4 4v33z"/>
+<path d="M290 110V85l17-8 19-2 18 12v29zM355 114V59h19v55zM377 114V71h16v43z"/>
+</g>
+<path fill="url(#windows)" d="M296 90h43v18h-43zm61-29h15v45h-15zm23 12h12v30h-12zM204 82h30v15h-30z"/>
+<circle cx="316" cy="56" r="4" fill="#ffdb87"/><path stroke="#124191" fill="none" d="M316 53v3l2 1"/>
+<g><use href="#tree" x="178" y="113"/><use href="#tree" x="186" y="119"/><use href="#tree" x="269" y="109"/><use href="#tree" x="282" y="116"/><use href="#tree" x="350" y="115"/><use href="#tree" x="399" y="111"/></g>
+<path fill="#4076c7" d="M0 111h410v69H0z"/>
+<path fill="#0c327f" fill-rule="evenodd" d="M0 101q231 17 410-3v34H0zM239 132q22-29 44 0zm53 0q21-34 44 0zm55 0q24-39 50 0z"/>
+<path stroke="#8dafff" fill="none" d="M132 107q140 5 278-8M301 142h31m14-5h46m-145 3h32m39 7h44"/>
+</svg>

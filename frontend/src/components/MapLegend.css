@@ -24,9 +24,38 @@
   left: auto;
 }
 
+/* Dots light up when the map opens and when a street gets a new rating. */
+.map path.leaflet-interactive {
+  animation: dot-in 1.2s ease-out;
+}
+
+@keyframes dot-in {
+  from {
+    stroke-width: 50;
+    stroke-opacity: 0;
+  }
+}
+
+/* Walking routes. The line draws itself: one long dash slides into view. */
+.map .walk-line {
+  stroke: #52657a;
+  stroke-width: 13; /* wider, so it shows on both sides of the yellow line */
+  stroke-dasharray: 6000;
+  animation: walk-draw 3s ease-out;
+}
+
+.map .walk-line.better {
+  stroke: var(--yellow);
+  stroke-width: 6;
+}
+
+@keyframes walk-draw {
+  from { stroke-dashoffset: 6000; }
+}
+
 /* A street dot gets a thicker edge under the mouse. */
 .map path.leaflet-interactive {
-  transition: stroke-width 0.15s;
+  transition: stroke-width 0.15s, fill 0.8s; /* the color fades when a new rating comes in */
 }
 
 .map path.leaflet-interactive:hover {
@@ -61,6 +90,17 @@
 
 .leaflet-popup-content .mini-sign {
   margin-bottom: 8px;
+}
+
+/* The sign above the open street. */
+.leaflet-tooltip.mini-sign {
+  border: 3px solid var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.leaflet-tooltip.mini-sign::before {
+  border-top-color: var(--blue);
 }
 
 .street-popup-demo {
@@ -113,6 +153,11 @@
 }
 
 @media (max-width: 760px) {
+  .leaflet-tooltip.mini-sign {
+    padding: 2px 9px 3px;
+    font-size: 14px;
+  }
+
   .map-legend {
     right: 16px;
     bottom: 28px; /* keeps the OpenStreetMap credit visible */

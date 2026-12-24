@@ -1,74 +1,84 @@
-import { useEffect, useState } from 'react'
-import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from 'react-leaflet'
-import { Link } from 'react-router'
+import { useEffect } from 'react'
+import { CircleMarker, MapContainer, Pane, Polyline, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { Link, useLocation } from 'react-router'
 import 'leaflet/dist/leaflet.css'
-import { getStreets } from '../services/streets.js'
-import MapLegend from './MapLegend.jsx'
 import { demoRing, safetyBand, unrated } from './mapColors.js'
 
 // Center of Sarajevo
 const SARAJEVO_CENTER = [43.8563, 18.4131]
-const DEFAULT_ZOOM = 13
+const FAR_ZOOM = 11 // the map starts here and flies closer
+const CITY_ZOOM = 13
 const STREET_ZOOM = 17
 
-// Moves the map to the street picked in the search bar. Must be inside MapContainer.
-function FlyToStreet({ street }) {
+// Moves the map to the open street, to what a panel highlights, or to the whole city.
+// Must be inside MapContainer.
+// location.key is new on every visit, so picking the same street again also moves the map.
+function FlyToStreet({ lat, lng, highlight }) {
   const map = useMap()
+  const { key } = useLocation()
 
   useEffect(() => {
-    if (street) map.flyTo([street.lat, street.lng], STREET_ZOOM)
-  }, [map, street])
+    map.invalidateSize() // the street panel changes the width of the map
+    if (lat && lng) {
+      map.closePopup()
+      map.flyTo([lat, lng], STREET_ZOOM)
+    } else if (highlight?.streets.length > 0) {
+      map.closePopup()
+      const points = highlight.better ?? highlight.shortest ?? highlight.streets
+      map.flyToBounds(points, { padding: [70, 70], maxZoom: 16 })
+    } else {
+      map.flyTo(SARAJEVO_CENTER, CITY_ZOOM)
+    }
+  }, [map, lat, lng, highlight, key])
 
   return null
 }
 
-function MapView({ focusStreet }) {
-  const [streets, setStreets] = useState([])
-  const [loadFailed, setLoadFailed] = useState(false)
-  const [familyMode, setFamilyMode] = useState(true)
-
-  useEffect(() => {
-    let active = true
-
-    getStreets().then(
-      (result) => {
-        if (active) {
-          setStreets(result.filter(({ lat, lng }) => Number.isFinite(lat) && Number.isFinite(lng)))
-        }
-      },
-      () => {
-        if (active) setLoadFailed(true)
-      },
-    )
-
-    return () => {
-      active = false
-    }
-  }, [])
+function MapView({ streets, loadFailed, streetId, familyMode, highlight }) {
+  const openStreet = streets.find(({ id }) => id === streetId)
+  // The big dots with a sign. The other dots fade when a panel highlights something.
+  const picked = openStreet ? [openStreet.id] : (highlight?.streets.map(({ id }) => id) ?? [])
+  const fade = !openStreet && picked.length > 0
 
   return (
     <div className="street-map">
-      <MapContainer center={SARAJEVO_CENTER} zoom={DEFAULT_ZOOM} className="map">
+      <MapContainer center={SARAJEVO_CENTER} zoom={FAR_ZOOM} className="map">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <FlyToStreet street={focusStreet} />
+        <FlyToStreet lat={openStreet?.lat} lng={openStreet?.lng} highlight={highlight} />
+        {/* Walking routes, in their own layer below the street dots (those are at 400). */}
+        <Pane name="walks" style={{ zIndex: 390 }}>
+          {highlight?.shortest && (
+            <Polyline positions={highlight.shortest} interactive={false} className="walk-line" />
+          )}
+          {highlight?.better && (
+            <Polyline positions={highlight.better} interactive={false} className="walk-line better" />
+          )}
+        </Pane>
         {streets.map(({ id, name, neighborhood, lat, lng, avgScore, avgSafety, ratingCount, offenderCount }) => {
           const band = safetyBand(avgSafety, ratingCount)
-          const highlight = familyMode && offenderCount > 0
+          const isPicked = picked.includes(id)
+          const demo = familyMode && offenderCount > 0
           return (
             <CircleMarker
-              key={id}
+              key={`${id}-${ratingCount}`} // a new rating makes a new dot, so it lights up again
               center={[lat, lng]}
-              radius={7}
+              radius={isPicked ? 12 : 7}
               pathOptions={{
-                color: highlight ? demoRing : '#ffffff',
-                weight: highlight ? 4 : 2,
+                color: demo ? demoRing : '#ffffff',
+                weight: demo ? 4 : 2,
                 fillColor: band.color,
-                fillOpacity: 1,
+                opacity: fade && !isPicked ? 0.3 : 1,
+                fillOpacity: fade && !isPicked ? 0.3 : 1,
               }}
             >
+              {isPicked && (
+                <Tooltip permanent direction="top" offset={[0, -14]} className="sign mini-sign">
+                  {name}
+                </Tooltip>
+              )}
               {/* Keep popups clear of search, zoom controls and the mobile legend. */}
               <Popup autoPanPaddingTopLeft={[8, 84]} autoPanPaddingBottomRight={[8, 174]}>
                 <strong className="sign mini-sign">{name}</strong>
@@ -106,7 +116,6 @@ function MapView({ focusStreet }) {
           </p>
         )}
       </MapContainer>
-      <MapLegend familyMode={familyMode} onFamilyModeChange={setFamilyMode} />
     </div>
   )
 }
