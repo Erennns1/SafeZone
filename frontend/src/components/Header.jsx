@@ -33,6 +33,7 @@ function Header() {
       </Link>
       <nav className="nav">
         <NavLink to="/" end>Map</NavLink>
+        <NavLink to="/about">About</NavLink>
         {!loading && user && (
           <>
             <NavLink to="/profile">Profile</NavLink>

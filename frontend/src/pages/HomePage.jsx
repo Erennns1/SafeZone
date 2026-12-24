@@ -20,7 +20,7 @@ function HomePage() {
   const [loadFailed, setLoadFailed] = useState(false)
   const [familyMode, setFamilyMode] = useState(true)
   const [show3D, setShow3D] = useState(false)
-  const [answer, setAnswer] = useState(null) // last answer of "Ask the map"
+  const [chat, setChat] = useState([]) // messages with the AI guide, see AskMap
   // What a panel wants to show on the map: { streets, shortest, better }.
   // The last two are walking routes, so only WalkPage sends them.
   const [highlight, setHighlight] = useState(null)
@@ -29,7 +29,7 @@ function HomePage() {
 
   return (
     <div className={pathname === '/' ? 'home' : 'home with-street'}>
-      <Outlet context={{ streets, loadFailed, answer, setAnswer, setHighlight }} />
+      <Outlet context={{ streets, loadFailed, chat, setChat, setHighlight }} />
       <div className="home-map">
         <SearchBar
           streets={streets}

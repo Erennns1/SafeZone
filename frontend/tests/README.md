@@ -1,6 +1,6 @@
 # Map and street checks
 
-Run `npm test` from `frontend` after installing dependencies. The seven Node tests use local fixtures and do not read or write Firestore. Run `npm run lint` and `npm run build` separately.
+Run `npm test` from `frontend` after installing dependencies. The nine Node tests use local fixtures and do not read or write Firestore. `npm run test:rules` runs seven tests for `firestore.rules` on a local Firestore. Run `npm run lint` and `npm run build` separately.
 
 ## Browser checks on 22 December 2026
 
@@ -27,4 +27,4 @@ Used a local signed-in test identity and in-memory data in Chrome at 320px. Rati
 
 ## Before the demo
 
-- Verify authenticated writes and flagging against the deployed rules with approved test data. The isolated checks do not cover those permissions.
+- Rate a street and write a report on the live site once. The rules tests use a local copy, not the live site.

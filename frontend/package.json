@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/map-and-streets.test.js",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-safezone \"node --test tests/firestore-rules.test.js\"",
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
@@ -20,6 +21,7 @@
     "react-router": "^8.5.4"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",

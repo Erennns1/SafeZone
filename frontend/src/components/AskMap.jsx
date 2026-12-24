@@ -1,62 +1,98 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useOutletContext } from 'react-router'
 
-// Ask for a street in your own words. The AI picks streets and the map flies to them.
-// The answer is kept in HomePage, so it is still there after you open a street and close it.
+const EXAMPLES = ['A quiet and clean street', 'What is Telali like?', 'How do I rate a street?']
+
+// Chat with the AI guide. When it talks about streets, the map flies to them.
+// The messages are kept in HomePage, so they are still there after you open a street and close it.
 function AskMap() {
-  const { streets, answer, setAnswer, setHighlight } = useOutletContext()
+  const { streets, chat, setChat, setHighlight } = useOutletContext()
   const [question, setQuestion] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [waitingFor, setWaitingFor] = useState('') // the question the AI is answering now
   const [failed, setFailed] = useState(false)
+  const messages = useRef(null)
 
+  // Shows the streets of the last answer on the map.
   useEffect(() => {
-    setHighlight(answer && { streets: answer.streets })
+    setHighlight(chat.at(-1) ?? null)
     return () => setHighlight(null)
-  }, [answer, setHighlight])
+  }, [chat, setHighlight])
 
-  async function handleSubmit(event) {
-    event.preventDefault()
-    setLoading(true)
+  // Keeps the newest message in view.
+  useEffect(() => {
+    messages.current.scrollTop = messages.current.scrollHeight
+  }, [chat, waitingFor])
+
+  async function ask(text) {
+    setQuestion('')
+    setWaitingFor(text)
     setFailed(false)
-    setAnswer(null)
     try {
       // The AI code is downloaded only when someone asks something.
-      const { askAboutStreets } = await import('../services/ai.js')
-      setAnswer(await askAboutStreets(question, streets))
+      const { askGuide } = await import('../services/ai.js')
+      setChat([...chat, await askGuide(text, streets, chat)])
     } catch (err) {
       console.error(err)
       setFailed(true)
+      setQuestion(text)
     }
-    setLoading(false)
+    setWaitingFor('')
   }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    ask(question.trim())
+  }
+
+  const busy = waitingFor !== '' || streets.length === 0
 
   return (
     <section className="ask-map">
-      <h3>Ask the map</h3>
+      <h3>Ask the guide</h3>
+      <div className="chat" ref={messages} role="log">
+        {chat.map((message, index) => (
+          <div key={index}>
+            <p className="chat-question">{message.question}</p>
+            <div className="chat-answer">
+              <p>{message.text}</p>
+              {message.streets.map(({ id, name }) => (
+                <Link key={id} to={`/street/${encodeURIComponent(id)}`} className="sign mini-sign">
+                  {name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
+        {waitingFor && <p className="chat-question">{waitingFor}</p>}
+        {waitingFor && <p className="chat-answer chat-dots" aria-label="Writing an answer"><i /><i /><i /></p>}
+      </div>
+
+      {chat.length === 0 && !waitingFor && (
+        <div className="chat-examples">
+          {EXAMPLES.map((example) => (
+            <button key={example} type="button" className="nav-button" disabled={busy} onClick={() => ask(example)}>
+              {example}
+            </button>
+          ))}
+        </div>
+      )}
+      {failed && <p role="alert">The guide is not available right now. Please try again in a minute.</p>}
+
       <form onSubmit={handleSubmit}>
         <input
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          placeholder="A quiet street with good lighting"
+          placeholder="Ask about streets in Sarajevo"
           aria-label="Your question"
           maxLength={200}
         />
-        <button type="submit" className="submit-button" disabled={loading || !question.trim() || streets.length === 0}>
-          {loading ? 'Looking...' : 'Ask'}
-        </button>
+        <button type="submit" className="submit-button" disabled={busy || !question.trim()}>Ask</button>
       </form>
-      {failed && <p role="alert">The AI is not available right now.</p>}
-      {answer && (
-        <div className="ask-answer" role="status">
-          <p>{answer.text}</p>
-          {answer.streets.map(({ id, name }) => (
-            <Link key={id} to={`/street/${encodeURIComponent(id)}`} className="sign mini-sign">
-              {name}
-            </Link>
-          ))}
-          <p className="demo-note">Written by AI from the ratings. It can be wrong.</p>
-          <button type="button" className="nav-button" onClick={() => setAnswer(null)}>Clear</button>
-        </div>
+      {chat.length > 0 && (
+        <p className="demo-note">
+          Written by AI from the ratings and reports. It can be wrong.{' '}
+          <button type="button" className="link-button" onClick={() => setChat([])}>Clear chat</button>
+        </p>
       )}
     </section>
   )

@@ -4,6 +4,7 @@ import { safetyBand, unrated } from '../src/components/mapColors.js'
 import { offenders } from '../src/data/offenders.js'
 import { streets } from '../src/data/streets.js'
 import { recentReports } from '../src/services/recentReports.js'
+import { streetAverages } from '../src/utils/averages.js'
 import { pickStop } from '../src/utils/pickStop.js'
 import { searchStreets } from '../src/utils/searchStreets.js'
 
@@ -65,4 +66,27 @@ test('a walk goes through the best rated street, but only without a big detour',
   const low = { id: 'low', lat: 43.858, lng: 18.42, ratingCount: 3, avgScore: 4.6, avgSafety: 2 }
   assert.equal(pickStop(from, to, [from, to, near, best, far, low]), best)
   assert.equal(pickStop(from, to, [from, to, far, low]), undefined)
+})
+
+test('street averages use every rating, round to one decimal and ignore the night score', () => {
+  const ratings = [
+    { safety: 5, lighting: 4, noise: 3, cleanliness: 4, night: 1 },
+    { safety: 4, lighting: 4, noise: 2, cleanliness: 5, night: 1 },
+    { safety: 4, lighting: 5, noise: 3, cleanliness: 5 },
+  ]
+  assert.deepEqual(streetAverages(ratings), {
+    avgScore: 4,
+    avgSafety: 4.3,
+    avgLighting: 4.3,
+    avgNoise: 2.7,
+    avgCleanliness: 4.7,
+    ratingCount: 3,
+  })
+})
+
+test('one rating gives the same scores back', () => {
+  const averages = streetAverages([{ safety: 2, lighting: 4, noise: 4, cleanliness: 3 }])
+  assert.equal(averages.avgScore, 3.3)
+  assert.equal(averages.avgSafety, 2)
+  assert.equal(averages.ratingCount, 1)
 })
