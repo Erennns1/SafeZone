@@ -645,10 +645,15 @@ a.sign:active {
   margin: 10px 8px 0 0;
 }
 
-.page .chat .low-scores {
+.page .chat .low-scores,
+.page .chat .demo-records {
   margin-top: 10px;
   font-size: 14px;
   font-weight: 600;
+}
+
+.page .chat .demo-records {
+  color: var(--purple);
 }
 
 /* Three dots that jump while the AI is writing. */
