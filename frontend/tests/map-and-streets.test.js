@@ -4,7 +4,7 @@ import { safetyBand, unrated } from '../src/components/mapColors.js'
 import { offenders } from '../src/data/offenders.js'
 import { streets } from '../src/data/streets.js'
 import { recentReports } from '../src/services/recentReports.js'
-import { streetAverages } from '../src/utils/averages.js'
+import { lowScores, streetAverages } from '../src/utils/averages.js'
 import { pickStop } from '../src/utils/pickStop.js'
 import { searchStreets } from '../src/utils/searchStreets.js'
 import { areaLabel, withLocation } from '../src/utils/streetLocation.js'
@@ -105,4 +105,10 @@ test('one rating gives the same scores back', () => {
   assert.equal(averages.avgScore, 3.3)
   assert.equal(averages.avgSafety, 2)
   assert.equal(averages.ratingCount, 1)
+})
+
+test('low scores list only the rated things below 3', () => {
+  assert.deepEqual(lowScores({ avgSafety: 4, avgLighting: 2, avgNoise: 4, avgCleanliness: 4 }), ['lighting 2 / 5'])
+  assert.deepEqual(lowScores({ avgSafety: 2.9, avgLighting: 3, avgNoise: 1, avgCleanliness: 5 }), ['safety 2.9 / 5', 'quietness 1 / 5'])
+  assert.deepEqual(lowScores({ avgSafety: 0 }), [])
 })

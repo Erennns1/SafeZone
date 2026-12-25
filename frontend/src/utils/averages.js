@@ -16,6 +16,14 @@ export function streetAverages(ratings) {
   }
 }
 
+// The scores of a street below 3, as text: ['lighting 2 / 5'].
+export function lowScores({ avgSafety, avgLighting, avgNoise, avgCleanliness }) {
+  const scores = { safety: avgSafety, lighting: avgLighting, quietness: avgNoise, cleanliness: avgCleanliness }
+  return Object.keys(scores)
+    .filter((name) => scores[name] > 0 && scores[name] < 3)
+    .map((name) => `${name} ${scores[name]} / 5`)
+}
+
 export function average(numbers) {
   return numbers.reduce((sum, number) => sum + number, 0) / numbers.length
 }
