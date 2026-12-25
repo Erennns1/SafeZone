@@ -416,7 +416,8 @@ a.sign:active {
   resize: vertical;
 }
 
-.form .hint {
+.form .hint,
+.rating-form .hint {
   font-size: 14px;
   font-weight: 400;
   color: var(--muted);
