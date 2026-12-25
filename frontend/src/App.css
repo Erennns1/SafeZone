@@ -110,7 +110,11 @@ a.sign:active {
 }
 
 .nav-user {
+  max-width: 160px;
+  overflow: hidden;
   color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .nav-button {
@@ -416,7 +420,8 @@ a.sign:active {
   resize: vertical;
 }
 
-.form .hint {
+.form .hint,
+.rating-form .hint {
   font-size: 14px;
   font-weight: 400;
   color: var(--muted);
@@ -645,10 +650,15 @@ a.sign:active {
   margin: 10px 8px 0 0;
 }
 
-.page .chat .low-scores {
+.page .chat .low-scores,
+.page .chat .demo-records {
   margin-top: 10px;
   font-size: 14px;
   font-weight: 600;
+}
+
+.page .chat .demo-records {
+  color: var(--purple);
 }
 
 /* Three dots that jump while the AI is writing. */
@@ -792,12 +802,18 @@ a.sign:active {
   color: var(--muted);
 }
 
+/* Without the slogan the logo and the links fit on one line. */
+@media (max-width: 1200px) {
+  .header p {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .header {
     padding: 10px 16px;
   }
 
-  .header p,
   .nav-user {
     display: none;
   }

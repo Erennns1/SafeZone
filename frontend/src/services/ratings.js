@@ -1,6 +1,7 @@
 import {
   collection,
   doc,
+  getDoc,
   getDocs,
   onSnapshot,
   query,
@@ -27,6 +28,12 @@ export async function saveRating(streetId, userId, { safety, lighting, noise, cl
     createdAt: serverTimestamp(),
   })
   await updateStreetAverages(streetId)
+}
+
+// The rating this person gave this street before, or null.
+export async function getMyRating(streetId, userId) {
+  const snapshot = await getDoc(doc(db, 'ratings', `${streetId}_${userId}`))
+  return snapshot.exists() ? snapshot.data() : null
 }
 
 // Reads every rating of a street and saves the new averages on the street.

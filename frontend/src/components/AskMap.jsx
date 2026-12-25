@@ -67,6 +67,12 @@ function AskMap() {
                   Low scores for {street.name}: {lowScores(street).join(', ')}
                 </p>
               ))}
+              {/* For families. The AI never gets the demo records, so this line comes from our own data. */}
+              {message.streets.filter(({ offenderCount }) => offenderCount > 0).map(({ id, name, offenderCount }) => (
+                <p key={id} className="demo-records">
+                  {name}: {offenderCount} fictional offender {offenderCount === 1 ? 'record' : 'records'} (demo data)
+                </p>
+              ))}
             </div>
           </div>
         ))}
