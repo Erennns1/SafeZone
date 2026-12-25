@@ -3,6 +3,7 @@ import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-ch
 import { collection, getDocs, limit, query, where } from 'firebase/firestore'
 import { auth, db } from '../firebase.js'
 import { recentReports } from './recentReports.js'
+import { areaLabel } from '../utils/streetLocation.js'
 
 // App Check proves that a request comes from our website, so nobody else can use up our AI quota.
 // The site key is public. On localhost a private debug token from .env.local is used instead.
@@ -71,13 +72,14 @@ async function askGemini(rules, data, generationConfig) {
 
 // Only what the AI needs. The fictional offender records are never sent.
 // goodAt and notGoodAt are worked out here, because the AI sometimes compares numbers wrong.
-function streetForAi({ id, name, neighborhood, ratingCount, avgScore, avgSafety, avgLighting, avgNoise, avgCleanliness }) {
+function streetForAi(street) {
+  const { id, name, ratingCount, avgScore, avgSafety, avgLighting, avgNoise, avgCleanliness } = street
   const scores = { safety: avgSafety, lighting: avgLighting, quietness: avgNoise, cleanliness: avgCleanliness }
   const names = Object.keys(scores)
   return {
     id,
     name,
-    neighborhood,
+    neighborhood: areaLabel(street),
     ratingCount,
     average: avgScore,
     ...scores,

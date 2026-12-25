@@ -3,6 +3,7 @@ import { CircleMarker, MapContainer, Pane, Polyline, Popup, TileLayer, Tooltip, 
 import { Link, useLocation } from 'react-router'
 import 'leaflet/dist/leaflet.css'
 import { demoRing, safetyBand, unrated } from './mapColors.js'
+import { areaLabel } from '../utils/streetLocation.js'
 
 // Center of Sarajevo
 const SARAJEVO_CENTER = [43.8563, 18.4131]
@@ -57,7 +58,8 @@ function MapView({ streets, loadFailed, streetId, familyMode, highlight }) {
             <Polyline positions={highlight.better} interactive={false} className="walk-line better" />
           )}
         </Pane>
-        {streets.map(({ id, name, neighborhood, lat, lng, avgScore, avgSafety, ratingCount, offenderCount }) => {
+        {streets.map((street) => {
+          const { id, name, lat, lng, avgScore, avgSafety, ratingCount, offenderCount } = street
           const band = safetyBand(avgSafety, ratingCount)
           const isPicked = picked.includes(id)
           const demo = familyMode && offenderCount > 0
@@ -82,7 +84,7 @@ function MapView({ streets, loadFailed, streetId, familyMode, highlight }) {
               {/* Keep popups clear of search, zoom controls and the mobile legend. */}
               <Popup autoPanPaddingTopLeft={[8, 84]} autoPanPaddingBottomRight={[8, 174]}>
                 <strong className="sign mini-sign">{name}</strong>
-                <div>{neighborhood}</div>
+                <div>{areaLabel(street)}</div>
                 <div>{band === unrated ? 'Safety: unrated' : `Safety: ${avgSafety} / 5`}</div>
                 <div>
                   {ratingCount > 0 && Number.isFinite(avgScore)

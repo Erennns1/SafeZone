@@ -2,6 +2,7 @@ import { Link, useOutletContext } from 'react-router'
 import AskMap from '../components/AskMap.jsx'
 import CountUp from '../components/CountUp.jsx'
 import { safetyBand } from '../components/mapColors.js'
+import { areaLabel } from '../utils/streetLocation.js'
 
 // Panel next to the map when no street is open: totals and the best rated streets.
 function CityPanel() {
@@ -35,14 +36,14 @@ function CityPanel() {
       <h3>Best rated streets</h3>
       {best.length === 0 && <p>No ratings yet. Open a street and be the first.</p>}
       <ol className="best-streets">
-        {best.map(({ id, name, neighborhood, avgScore, avgSafety, ratingCount }) => (
-          <li key={id}>
-            <Link to={`/street/${encodeURIComponent(id)}`}>
-              <i aria-hidden="true" style={{ background: safetyBand(avgSafety, ratingCount).color }} />
+        {best.map((street) => (
+          <li key={street.id}>
+            <Link to={`/street/${encodeURIComponent(street.id)}`}>
+              <i aria-hidden="true" style={{ background: safetyBand(street.avgSafety, street.ratingCount).color }} />
               <span>
-                {name} <small>{neighborhood}</small>
+                {street.name} <small>{areaLabel(street)}</small>
               </span>
-              <strong>{avgScore.toFixed(1)}</strong>
+              <strong>{street.avgScore.toFixed(1)}</strong>
             </Link>
           </li>
         ))}
