@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useOutletContext } from 'react-router'
+import { lowScores } from '../utils/averages.js'
 
-const EXAMPLES = ['A quiet and clean street', 'What is Telali like?', 'How do I rate a street?']
+const EXAMPLES = ['Where should I rent a flat?', 'A quiet and clean street', 'How do I rate a street?']
 
 // Chat with the AI guide. When it talks about streets, the map flies to them.
 // The messages are kept in HomePage, so they are still there after you open a street and close it.
@@ -59,6 +60,12 @@ function AskMap() {
                 <Link key={id} to={`/street/${encodeURIComponent(id)}`} className="sign mini-sign">
                   {name}
                 </Link>
+              ))}
+              {/* Straight from the ratings, because the AI sometimes forgets a low score. */}
+              {message.streets.filter((street) => lowScores(street).length > 0).map((street) => (
+                <p key={street.id} className="low-scores">
+                  Low scores for {street.name}: {lowScores(street).join(', ')}
+                </p>
               ))}
             </div>
           </div>

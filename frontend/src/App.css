@@ -626,6 +626,12 @@ a.sign:active {
   margin: 10px 8px 0 0;
 }
 
+.page .chat .low-scores {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* Three dots that jump while the AI is writing. */
 .chat-dots i {
   display: inline-block;

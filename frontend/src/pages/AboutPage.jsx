@@ -25,12 +25,14 @@ function AboutPage() {
         </p>
       </div>
       <p>
-        People who live on a street know if it is dark, loud or dirty. Someone who wants to rent a
-        flat there, or walk home at night, usually does not.
+        When you look for a home, the ad shows the rooms and the price. It does not say if the
+        street is dark, loud or dirty. The people who live there know, but someone who wants to
+        stay, rent or buy there usually does not.
       </p>
 
       <h3>What SafeZone does about it</h3>
       <ul>
+        <li>You can check and compare streets before you choose where to live.</li>
         <li>Residents rate safety, lighting, quietness and cleanliness, and safety after dark on its own.</li>
         <li>Short reports say what the numbers cannot, like "the lights are broken near the park".</li>
         <li>"Plan a walk" shows a way through a better rated street, not only the shortest one.</li>

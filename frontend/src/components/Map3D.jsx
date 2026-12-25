@@ -24,6 +24,11 @@ function Map3D({ streets, streetId, familyMode, highlight }) {
     const newMap = new Map({ container: box.current, style: MAP_STYLE, ...CITY_VIEW })
     newMap.addControl(new NavigationControl({ visualizePitch: true }))
     newMap.once('style.load', () => setMap(newMap)) // lines can only be added after this
+    // On a phone the map credits start closed behind the (i) button, so they do not cover the map.
+    newMap.once('load', () => {
+      if (window.innerWidth > 640) return
+      box.current.querySelector('.maplibregl-compact')?.classList.remove('maplibregl-compact-show')
+    })
     return () => newMap.remove()
   }, [])
 
