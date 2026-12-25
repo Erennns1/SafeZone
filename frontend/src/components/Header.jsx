@@ -29,7 +29,7 @@ function Header() {
     <header className="header">
       <Link to="/" className="logo">
         <h1 className="sign">SafeZone</h1>
-        <p>Find safe streets in Sarajevo, rated by local residents</p>
+        <p>Find a safe street to stay, rent or buy a home in Sarajevo</p>
       </Link>
       <nav className="nav">
         <NavLink to="/" end>Map</NavLink>

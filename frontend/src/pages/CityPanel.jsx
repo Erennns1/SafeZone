@@ -21,6 +21,10 @@ function CityPanel() {
         </div>
       </div>
 
+      <p>
+        Looking for a place to stay, rent or buy? See what local residents say about the street
+        before you decide.
+      </p>
       <div className="city-numbers">
         <p><strong><CountUp value={streets.length} /></strong> streets</p>
         <p><strong><CountUp value={rated.length} /></strong> rated</p>

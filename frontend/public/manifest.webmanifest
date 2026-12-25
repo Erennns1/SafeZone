@@ -1,7 +1,7 @@
 {
   "name": "SafeZone Sarajevo",
   "short_name": "SafeZone",
-  "description": "Find safe streets in Sarajevo, rated by local residents",
+  "description": "Find a safe street to stay, rent or buy a home in Sarajevo",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#14469f",

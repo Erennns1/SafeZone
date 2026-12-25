@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useOutletContext } from 'react-router'
 import { lowScores } from '../utils/averages.js'
 
-const EXAMPLES = ['A quiet and clean street', 'What is Telali like?', 'How do I rate a street?']
+const EXAMPLES = ['Where should I rent a flat?', 'A quiet and clean street', 'How do I rate a street?']
 
 // Chat with the AI guide. When it talks about streets, the map flies to them.
 // The messages are kept in HomePage, so they are still there after you open a street and close it.
