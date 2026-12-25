@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { searchStreets } from '../utils/searchStreets.js'
+import { areaLabel } from '../utils/streetLocation.js'
 import './SearchBar.css'
 
 // Search box above the map. Owner: Serkan.
@@ -41,7 +42,7 @@ function SearchBar({ streets, onSelect }) {
             <li key={street.id}>
               <button type="button" onClick={() => handleSelect(street)}>
                 <span>
-                  {street.name} <small>{street.neighborhood}</small>
+                  {street.name} <small>{areaLabel(street)}</small>
                 </span>
                 {street.offenderCount > 0 && (
                   <span

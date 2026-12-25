@@ -1,5 +1,6 @@
 import { Link, useOutletContext, useParams } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
+import { areaLabel } from '../utils/streetLocation.js'
 import AiSummary from '../components/AiSummary.jsx'
 import CountUp from '../components/CountUp.jsx'
 import EmergencyNumbers from '../components/EmergencyNumbers.jsx'
@@ -29,14 +30,14 @@ function StreetDetails({ streetId }) {
     return <h2>Street not found</h2>
   }
 
-  const { name, neighborhood, avgScore, ratingCount = 0 } = street
+  const { name, avgScore, ratingCount = 0 } = street
   const hasRatings = ratingCount > 0 && Number.isFinite(avgScore)
 
   return (
     <>
       <div className="street-city">
         <div className="sign street-sign">
-          <p>{neighborhood}</p>
+          <p>{areaLabel(street)}</p>
           <h2>{name}</h2>
         </div>
       </div>

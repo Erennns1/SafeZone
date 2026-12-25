@@ -35,8 +35,8 @@ try {
 
     for (const [index, snapshot] of streetSnapshots.entries()) {
       const street = streets[index]
-      const { lat, lng } = street
-      const fields = { lat, lng, offenderCount: offenderCounts.get(street.id) }
+      const { name, municipality, neighborhood, approximateArea = false, lat, lng } = street
+      const fields = { name, municipality, neighborhood, approximateArea, lat, lng, offenderCount: offenderCounts.get(street.id) }
       if (!snapshot.exists()) {
         transaction.set(streetRefs[index], { ...street, ...initialScores, ...fields })
         addedStreets += 1

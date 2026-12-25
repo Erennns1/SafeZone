@@ -7,6 +7,22 @@ import { recentReports } from '../src/services/recentReports.js'
 import { streetAverages } from '../src/utils/averages.js'
 import { pickStop } from '../src/utils/pickStop.js'
 import { searchStreets } from '../src/utils/searchStreets.js'
+import { areaLabel, withLocation } from '../src/utils/streetLocation.js'
+
+test('legacy records use reviewed map locations without losing community data', () => {
+  for (const street of streets) {
+    assert.ok(street.municipality && street.neighborhood !== street.municipality)
+    const old = { id: street.id, lat: 0, lng: 0, neighborhood: street.municipality, ratingCount: 7, avgSafety: 4, offenderCount: 2 }
+    const result = withLocation(old)
+    assert.deepEqual(result, { ...old, ...street, approximateArea: street.approximateArea })
+    assert.ok(areaLabel(result).endsWith(' · ' + street.municipality))
+  }
+  const extra = { id: 'new-street', neighborhood: 'Other' }
+  assert.equal(withLocation(extra), extra)
+  assert.equal(areaLabel(extra), 'Other')
+  assert.equal(areaLabel(withLocation({ id: 'butmirska-cesta' })), 'Butmir · Ilidža')
+  assert.equal(areaLabel(withLocation({ id: 'hrasnicka-cesta' })), 'Near Lužani · Ilidža')
+})
 
 test('every demo street has a unique route and a distinct marker', () => {
   assert.equal(streets.length, 25)
