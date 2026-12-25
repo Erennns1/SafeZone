@@ -51,6 +51,13 @@ function AboutPage() {
         people.
       </p>
 
+      <h3>The ratings are sample data for now</h3>
+      <p>
+        The streets are real, but our team entered most of the ratings to show how the site works.
+        Do not use them to judge a street. In real use, the scores would come from the people who
+        live there.
+      </p>
+
       <h3>What we send to other services</h3>
       <p>
         When you press "Summarize with AI", the scores and report texts of that street are sent to

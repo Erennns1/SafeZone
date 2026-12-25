@@ -8,7 +8,7 @@ SafeZone is a community-driven map of Sarajevo. Residents rate the streets they 
 
 **Live demo: https://safezone-38a42.web.app**
 
-> **Demo data:** every registered offender record in this app is fictional and does not refer to real people. See the [About page](https://safezone-38a42.web.app/about).
+> **Demo data:** every registered offender record in this app is fictional and does not refer to real people. Most of the ratings are sample data entered by our team, so they do not say how a street really is. See the [About page](https://safezone-38a42.web.app/about).
 
 ![Map of Sarajevo with the answer to a question and two picked streets](docs/screenshots/map.png)
 
