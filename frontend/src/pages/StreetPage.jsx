@@ -43,14 +43,19 @@ function StreetDetails({ streetId }) {
       </div>
 
       {hasRatings ? (
-        <p className="street-score-big">
-          <strong><CountUp value={avgScore} decimals={1} /></strong>
-          out of 5, from {ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}
-        </p>
+        <>
+          <p className="street-score-big">
+            <strong><CountUp value={avgScore} decimals={1} /></strong>
+            out of 5, from {ratingCount} {ratingCount === 1 ? 'rating' : 'ratings'}
+          </p>
+          <ScoreBars street={street} />
+        </>
       ) : (
-        <p>No ratings yet</p>
+        <div className="no-ratings">
+          <strong>No ratings yet</strong>
+          <p>Be the first to rate this street.</p>
+        </div>
       )}
-      <ScoreBars street={street} />
       {hasRatings && <NightScore street={street} />}
       {hasRatings && <AiSummary street={street} />}
       <Link to={`/compare?a=${encodeURIComponent(streetId)}`} className="nav-button compare-link">
