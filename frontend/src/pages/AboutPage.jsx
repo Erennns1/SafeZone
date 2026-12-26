@@ -48,7 +48,7 @@ function AboutPage() {
       <p>
         This is a student project. Every registered offender record on this site is made up for the
         demo. The records have no names, photos or house numbers, and they do not refer to real
-        people.
+        people. They show different crimes, for example robbery, assault and child sexual abuse.
       </p>
 
       <h3>The ratings are sample data for now</h3>
