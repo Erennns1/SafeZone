@@ -96,7 +96,7 @@ function MapView({ streets, loadFailed, streetId, familyMode, highlight }) {
                     Demo data: {offenderCount} fictional offender {offenderCount === 1 ? 'record' : 'records'}
                   </div>
                 )}
-                <Link to={`/street/${encodeURIComponent(id)}`}>Details</Link>
+                <Link to={`/street/${encodeURIComponent(id)}`} state={{ showDetails: true }}>Details</Link>
               </Popup>
             </CircleMarker>
           )

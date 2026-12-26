@@ -101,4 +101,20 @@
   .with-street .map-legend {
     display: none;
   }
+
+  /* An open street: the map keeps the whole screen, the sheet lies on its lower edge. */
+  .with-sheet {
+    position: absolute;
+    display: block;
+    overflow: hidden; /* the sheet slides in from below the screen */
+  }
+
+  .with-sheet .home-map {
+    position: absolute;
+    inset: 0 0 var(--sheet-height);
+  }
+
+  .with-sheet .map-legend {
+    display: none;
+  }
 }
