@@ -27,8 +27,13 @@ function HomePage() {
 
   useEffect(() => watchStreets(setStreets, () => setLoadFailed(true)), [])
 
+  // On a phone an open street is a sheet over the map. The other panels go under the map.
+  let layout = 'home'
+  if (streetId) layout = 'home with-sheet'
+  else if (pathname !== '/') layout = 'home with-street'
+
   return (
-    <div className={pathname === '/' ? 'home' : 'home with-street'}>
+    <div className={layout}>
       <Outlet context={{ streets, loadFailed, chat, setChat, setHighlight }} />
       <div className="home-map">
         <SearchBar

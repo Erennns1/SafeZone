@@ -314,6 +314,10 @@ a.sign:active {
   font-size: 22px;
 }
 
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+}
+
 /* The Sarajevo skyline on top of the panel. The street sign hangs in front of it. */
 .street-city {
   margin: -32px -24px 24px;
@@ -335,6 +339,11 @@ a.sign:active {
   background: var(--screws), var(--blue);
   transform-origin: 18px 50%;
   animation: sign-swing 0.9s ease-out;
+}
+
+/* Opens and closes the street panel on a phone, see the phone styles below. */
+.sheet-handle {
+  display: none;
 }
 
 /* The street sign swings on its left screw and settles. */
@@ -833,6 +842,105 @@ a.sign:active {
   .street-city {
     margin: -22px -16px 20px;
     padding: 70px 16px 18px;
+  }
+
+  /* The street panel is a sheet over the map. Small: name and score. Open: everything. */
+  .street-sheet {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1002; /* above the search box */
+    height: var(--sheet-height);
+    padding-top: 0;
+    border-radius: 16px 16px 0 0;
+    background: var(--wall);
+    box-shadow: 0 -4px 18px rgb(23 32 46 / 30%);
+    overflow: hidden;
+    transition: height 0.25s ease-out;
+    animation-name: sheet-in;
+  }
+
+  .street-sheet.open {
+    height: 88%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .street-sheet:not(.open) .street-more {
+    display: none;
+  }
+
+  .sheet-handle {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: block;
+    width: calc(100% + 32px);
+    height: 44px;
+    margin: 0 -16px;
+    padding: 12px 0 0;
+    border: none;
+    background: var(--paper);
+    color: var(--link);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: none; /* a swipe moves the sheet, not the page */
+  }
+
+  .sheet-handle::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: calc(50% - 22px);
+    width: 44px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--muted);
+  }
+
+  .street-sheet .street-city {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  .street-sheet:not(.open) .street-city {
+    padding: 12px 16px;
+  }
+
+  .street-sheet .street-sign {
+    padding: 6px 34px 9px;
+  }
+
+  .street-sheet .street-sign p {
+    font-size: 14px;
+  }
+
+  .street-sheet .street-sign h2 {
+    font-size: 25px;
+  }
+
+  /* In the handle bar, so it never covers a long street name. */
+  .street-sheet .street-close {
+    top: 5px;
+    right: 10px;
+    z-index: 2;
+    padding: 2px 12px;
+  }
+
+  .street-sheet .street-score-big strong {
+    font-size: 42px;
+  }
+
+  .street-sheet:not(.open) {
+    padding-bottom: 0;
+  }
+
+  .street-sheet:not(.open) .no-ratings {
+    margin: 0;
+    padding: 0;
+    border: none;
+    line-height: 1.25;
   }
 }
 
