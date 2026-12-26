@@ -5,6 +5,7 @@ import { offenders } from '../src/data/offenders.js'
 import { streets } from '../src/data/streets.js'
 import { recentReports } from '../src/services/recentReports.js'
 import { lowScores, streetAverages } from '../src/utils/averages.js'
+import { withOffenseType } from '../src/utils/offenseType.js'
 import { pickStop } from '../src/utils/pickStop.js'
 import { searchStreets } from '../src/utils/searchStreets.js'
 import { areaLabel, withLocation } from '../src/utils/streetLocation.js'
@@ -43,6 +44,16 @@ test('the 18 fictional records reference seven known streets', () => {
     assert.match(record.caseCode, /^DEMO-\d{3}$/)
     assert.ok(streets.some(street => street.id === record.streetId), record.caseCode)
   }
+})
+
+test('the fictional records show different crimes, not only crimes against children', () => {
+  const againstChildren = offenders.filter(({ offenseType }) => /child|minor/i.test(offenseType))
+  assert.equal(againstChildren.length, 6)
+  assert.equal(new Set(offenders.map(({ offenseType }) => offenseType)).size, 10)
+  const old = { id: 'demo-002', streetId: 'ferhadija', offenseType: 'Possession of child sexual abuse material' }
+  assert.deepEqual(withOffenseType(old), { ...old, offenseType: 'Robbery' })
+  const unknown = { id: 'demo-999', offenseType: 'Fraud' }
+  assert.deepEqual(withOffenseType(unknown), unknown)
 })
 
 test('search handles aliases, case and Bosnian letters without accents', () => {
