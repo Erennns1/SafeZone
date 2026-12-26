@@ -24,7 +24,7 @@ SafeZone is a community-driven map of Sarajevo. Residents rate the streets they 
 - ⭐ **Street ratings** from 1 to 5 for safety, lighting, quietness and cleanliness (one rating per person per street), plus a separate score for after dark
 - 📝 **Reports**: short text reports about a street, newest first
 - 📊 **Street detail page** with the average score, a bar for each category recent reports and an AI summary
-- 👨‍👩‍👧 **Family mode**: highlights streets with (fictional) registered offender records and shows an alert on the street page
+- 👨‍👩‍👧 **Family mode**: highlights streets with (fictional) registered offender records (robbery, assault, crimes against children and more) and shows an alert on the street page
 - 👤 **User accounts**: sign up, log in, and a profile page with your own ratings and reports
 - 🛡️ **Moderation**: any logged in user can hide an inappropriate report
 - 🆘 **Emergency numbers** on every street page
