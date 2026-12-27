@@ -38,6 +38,11 @@ function ReportSpot({ streets, areas }) {
               {place.type === 'street' ? place.name : areaName(place, streets)}
             </strong>
             <div>{texts[place.type]}</div>
+            {place.type === 'area' && (
+              <div>
+                <Link to={placePath(place.id)} state={{ showDetails: true }}>See the reports</Link>
+              </div>
+            )}
             <Link to={placePath(place.id)} state={{ showDetails: true, writeReport: true }}>
               Write a report here
             </Link>

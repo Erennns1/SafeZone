@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 import { Circle, CircleMarker, MapContainer, Pane, Polyline, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import 'leaflet/dist/leaflet.css'
 import ReportSpot from './ReportSpot.jsx'
 import { demoRing, safetyBand, unrated } from './mapColors.js'
-import { areaName, placePath, RADIUS, readArea } from '../utils/places.js'
+import { areaName, RADIUS, readArea } from '../utils/places.js'
 import { areaLabel } from '../utils/streetLocation.js'
 
 // Center of Sarajevo
@@ -39,7 +39,6 @@ function FlyToStreet({ lat, lng, zoom, highlight }) {
 }
 
 function MapView({ streets, areas, loadFailed, streetId, areaId, familyMode, highlight }) {
-  const navigate = useNavigate()
   const openStreet = streets.find(({ id }) => id === streetId)
   const openArea = areaId ? readArea(areaId) : null
   const openPlace = openStreet ?? openArea
@@ -72,15 +71,14 @@ function MapView({ streets, areas, loadFailed, streetId, areaId, familyMode, hig
             <Polyline positions={highlight.better} interactive={false} className="walk-line better" />
           )}
         </Pane>
-        {/* Places outside our streets where people wrote reports. */}
+        {/* Places outside our streets where people wrote reports. They have no click of their own:
+            a street circle can overlap them, so ReportSpot decides for every click on the map. */}
         {shownAreas.map(({ id, lat, lng, reportCount }) => (
           <Circle
             key={id}
             center={[lat, lng]}
             radius={RADIUS}
-            bubblingMouseEvents={false} // the click opens the area, not a new report
             className={id === areaId ? 'area-circle open' : 'area-circle'}
-            eventHandlers={{ click: () => navigate(placePath(id)) }}
           >
             <Tooltip direction="top">
               {areaName({ lat, lng }, streets)}: {reportCount} {reportCount === 1 ? 'report' : 'reports'}
