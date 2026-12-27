@@ -14,7 +14,7 @@ SafeZone is a community-driven map of Sarajevo. Residents rate the streets they 
 
 ## Features
 
-- 🗺️ **Interactive map** of Sarajevo with 25 streets colored by their safety score, plus a legend
+- 🗺️ **Interactive map** of Sarajevo with 150 streets in all parts of the city, colored by their safety score, plus a legend
 - 🏙️ **3D view** of the city with real buildings
 - 💬 **Ask the guide**: a chat with AI that picks, describes and compares streets, and the map flies there
 - 📱 **Add to home screen**: opens full screen on a phone, like an app
@@ -95,7 +95,7 @@ frontend/
 ├── src/
 │   ├── components/      # Map, legend, search bar, forms, report list, banners
 │   ├── context/         # AuthContext: who is logged in
-│   ├── data/            # The 25 streets and the fictional offender records
+│   ├── data/            # The 150 streets and the fictional offender records
 │   ├── pages/           # Home (map), street, compare, walk, profile, log in, sign up, about
 │   ├── services/        # Firestore (streets, ratings, reports), AI and walking routes
 │   ├── utils/           # Street search, averages, picking a street for a walk

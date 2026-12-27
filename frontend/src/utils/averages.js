@@ -1,6 +1,10 @@
 // Turns all ratings of one street into the numbers we save on the street.
 // The night score is not part of the average, see watchNightScore in services/ratings.js.
 export function streetAverages(ratings) {
+  if (ratings.length === 0) {
+    return { avgScore: 0, avgSafety: 0, avgLighting: 0, avgNoise: 0, avgCleanliness: 0, ratingCount: 0 }
+  }
+
   const safety = average(ratings.map((rating) => rating.safety))
   const lighting = average(ratings.map((rating) => rating.lighting))
   const noise = average(ratings.map((rating) => rating.noise))
@@ -30,4 +34,15 @@ export function average(numbers) {
 
 function oneDecimal(number) {
   return Math.round(number * 10) / 10
+}
+
+// How many streets have ratings right now. The guide gets these numbers, so it never has to count.
+export function ratingCoverage(streets) {
+  const rated = streets.filter(({ ratingCount }) => ratingCount > 0)
+  return {
+    streets: streets.length,
+    ratedStreets: rated.length,
+    unratedStreets: streets.length - rated.length,
+    ratings: rated.reduce((sum, { ratingCount }) => sum + ratingCount, 0),
+  }
 }
