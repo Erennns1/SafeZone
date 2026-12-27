@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Circle, CircleMarker, MapContainer, Pane, Polyline, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { Link, useLocation } from 'react-router'
 import 'leaflet/dist/leaflet.css'
+import { LEGEND_HEIGHT } from './legendHeight.js'
 import ReportSpot from './ReportSpot.jsx'
 import { demoRing, safetyBand, unrated } from './mapColors.js'
 import { areaName, RADIUS, readArea } from '../utils/places.js'
@@ -109,8 +110,8 @@ function MapView({ streets, areas, loadFailed, streetId, areaId, familyMode, hig
                   {name}
                 </Tooltip>
               )}
-              {/* Keep popups clear of search, zoom controls and the mobile legend. */}
-              <Popup autoPanPaddingTopLeft={[8, 84]} autoPanPaddingBottomRight={[8, 174]}>
+              {/* Keep popups clear of search, zoom controls and the legend. */}
+              <Popup autoPanPaddingTopLeft={[8, 84]} autoPanPaddingBottomRight={[8, LEGEND_HEIGHT]}>
                 <strong className="sign mini-sign">{name}</strong>
                 <div>{areaLabel(street)}</div>
                 <div>{band === unrated ? 'Safety: unrated' : `Safety: ${avgSafety} / 5`}</div>
