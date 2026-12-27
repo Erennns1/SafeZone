@@ -64,8 +64,8 @@
 
 .map .leaflet-control-zoom a,
 .map .leaflet-control-attribution,
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
+.map .leaflet-popup-content-wrapper,
+.map .leaflet-popup-tip {
   background: var(--paper);
   color: var(--ink);
 }
@@ -74,8 +74,8 @@
   background: var(--yellow);
 }
 
-.leaflet-container,
-.leaflet-container .leaflet-popup-content {
+.map.leaflet-container,
+.map .leaflet-popup-content {
   font-family: inherit;
   font-size: 15px;
 }
@@ -84,7 +84,7 @@
   background: var(--wall);
 }
 
-.leaflet-container a {
+.map.leaflet-container a {
   color: var(--link);
 }
 
