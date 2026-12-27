@@ -21,8 +21,8 @@ function Header() {
   }
 
   async function handleLogout() {
+    navigate('/') // first, because the profile page sends logged out visitors to the log in page
     await signOut(auth)
-    navigate('/')
   }
 
   return (

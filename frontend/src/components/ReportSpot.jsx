@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Circle, Popup, useMapEvents } from 'react-leaflet'
 import { Link } from 'react-router'
+import { LEGEND_HEIGHT } from './legendHeight.js'
 import { areaName, findPlace, placePath, RADIUS } from '../utils/places.js'
 
 // Click on the map to write a report there. Owner: Serkan.
@@ -29,7 +30,7 @@ function ReportSpot({ streets, areas }) {
         position={point}
         maxWidth={220} // on a phone it fits next to the zoom and 3D buttons
         autoPanPaddingTopLeft={[8, 84]}
-        autoPanPaddingBottomRight={[72, 190]}
+        autoPanPaddingBottomRight={[72, LEGEND_HEIGHT]}
         eventHandlers={{ remove: () => setPoint((now) => (now === point ? null : now)) }}
       >
         {place ? (
