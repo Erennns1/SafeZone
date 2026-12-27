@@ -9,7 +9,7 @@ import { withOffenseType } from '../src/utils/offenseType.js'
 import { pickStop } from '../src/utils/pickStop.js'
 import { areaName, areasFromReports, findPlace, metersBetween, placePath, RADIUS, readArea } from '../src/utils/places.js'
 import { searchStreets } from '../src/utils/searchStreets.js'
-import { areaLabel, withLocation } from '../src/utils/streetLocation.js'
+import { allStreets, areaLabel, withLocation } from '../src/utils/streetLocation.js'
 
 test('legacy records use reviewed map locations without losing community data', () => {
   for (const street of streets) {
@@ -27,7 +27,7 @@ test('legacy records use reviewed map locations without losing community data', 
 })
 
 test('every demo street has a unique route and a distinct marker', () => {
-  assert.equal(streets.length, 25)
+  assert.equal(streets.length, 150)
   assert.equal(new Set(streets.map(s => s.id)).size, streets.length)
   assert.equal(new Set(streets.map(s => [s.lat, s.lng].join(','))).size, streets.length)
   for (const street of streets) {
@@ -139,17 +139,18 @@ test('a click inside a circle belongs to the nearest street', () => {
 })
 
 test('a click outside every circle starts an area, and later clicks join it', () => {
+  const few = streets.slice(0, 25)
   const click = { lat: 43.87012, lng: 18.41049 }
-  const created = findPlace(click, streets, [])
+  const created = findPlace(click, few, [])
   assert.deepEqual([created.type, created.id], ['new', 'area_43.870_18.410'])
   assert.ok(metersBetween(click, created) <= RADIUS)
 
   const areas = [readArea(created.id)]
-  assert.equal(findPlace({ lat: 43.8708, lng: 18.4108 }, streets, areas).id, created.id)
-  assert.equal(findPlace({ lat: 43.8708, lng: 18.4108 }, streets, areas).type, 'area')
-  assert.equal(findPlace({ lat: 43.874, lng: 18.4108 }, streets, areas).type, 'new')
-  assert.equal(areaName(created, streets), '1.1 km from Alipašina')
-  assert.equal(areaName(readArea('area_43.859_18.408'), streets), 'Near Alipašina')
+  assert.equal(findPlace({ lat: 43.8708, lng: 18.4108 }, few, areas).id, created.id)
+  assert.equal(findPlace({ lat: 43.8708, lng: 18.4108 }, few, areas).type, 'area')
+  assert.equal(findPlace({ lat: 43.874, lng: 18.4108 }, few, areas).type, 'new')
+  assert.equal(areaName(created, few), '1.1 km from Alipašina')
+  assert.equal(areaName(readArea('area_43.859_18.408'), few), 'Near Alipašina')
 })
 
 test('areas stay in Sarajevo and never mix with streets', () => {
@@ -171,4 +172,32 @@ test('areas come from their visible reports', () => {
     { streetId: 'telali', flagged: false },
   ]
   assert.deepEqual(areasFromReports(reports), [{ id: streetId, lat: 43.87, lng: 18.41, reportCount: 2 }])
+})
+
+test('streets without a Firestore document get their averages from the ratings', () => {
+  const saved = [{ id: 'telali', avgSafety: 4, avgScore: 4, ratingCount: 1, offenderCount: 0 }]
+  const ratings = [
+    { streetId: 'logavina', safety: 5, lighting: 4, noise: 3, cleanliness: 4 },
+    { streetId: 'logavina', safety: 4, lighting: 4, noise: 3, cleanliness: 4 },
+    { streetId: 'telali', safety: 1, lighting: 1, noise: 1, cleanliness: 1 },
+  ]
+  const all = allStreets(saved, ratings)
+  const find = (id) => all.find((street) => street.id === id)
+  assert.equal(all.length, streets.length)
+  assert.deepEqual([find('logavina').avgSafety, find('logavina').ratingCount], [4.5, 2])
+  assert.deepEqual([find('sedrenik').avgScore, find('sedrenik').ratingCount], [0, 0])
+  assert.equal(find('telali').avgSafety, 4) // a saved document wins
+  assert.equal(find('telali').name, 'Telali')
+})
+
+test('the streets cover the city without crowding it', () => {
+  const added = streets.slice(25)
+  for (const street of added) {
+    const others = streets.filter((other) => other !== street)
+    assert.ok(Math.min(...others.map((other) => metersBetween(street, other))) >= 300, street.name)
+  }
+  const count = (name) => streets.filter(({ municipality }) => municipality === name).length
+  for (const name of ['Stari Grad', 'Centar', 'Novo Sarajevo', 'Novi Grad', 'Ilidža']) {
+    assert.ok(count(name) >= 20, name)
+  }
 })
