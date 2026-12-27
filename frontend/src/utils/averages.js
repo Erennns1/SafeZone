@@ -35,3 +35,14 @@ export function average(numbers) {
 function oneDecimal(number) {
   return Math.round(number * 10) / 10
 }
+
+// How many streets have ratings right now. The guide gets these numbers, so it never has to count.
+export function ratingCoverage(streets) {
+  const rated = streets.filter(({ ratingCount }) => ratingCount > 0)
+  return {
+    streets: streets.length,
+    ratedStreets: rated.length,
+    unratedStreets: streets.length - rated.length,
+    ratings: rated.reduce((sum, { ratingCount }) => sum + ratingCount, 0),
+  }
+}

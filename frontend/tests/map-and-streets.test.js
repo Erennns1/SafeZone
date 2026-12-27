@@ -4,7 +4,7 @@ import { safetyBand, unrated } from '../src/components/mapColors.js'
 import { offenders } from '../src/data/offenders.js'
 import { streets } from '../src/data/streets.js'
 import { recentReports } from '../src/services/recentReports.js'
-import { lowScores, streetAverages } from '../src/utils/averages.js'
+import { lowScores, streetAverages, ratingCoverage } from '../src/utils/averages.js'
 import { withOffenseType } from '../src/utils/offenseType.js'
 import { pickStop } from '../src/utils/pickStop.js'
 import { areaName, areasFromReports, findPlace, metersBetween, placePath, RADIUS, readArea } from '../src/utils/places.js'
@@ -200,4 +200,11 @@ test('the streets cover the city without crowding it', () => {
   for (const name of ['Stari Grad', 'Centar', 'Novo Sarajevo', 'Novi Grad', 'Ilidža']) {
     assert.ok(count(name) >= 20, name)
   }
+})
+
+test('the coverage for the guide follows the current ratings', () => {
+  const now = [{ ratingCount: 2 }, { ratingCount: 0 }, { ratingCount: 1 }, {}]
+  assert.deepEqual(ratingCoverage(now), { streets: 4, ratedStreets: 2, unratedStreets: 2, ratings: 3 })
+  now[1].ratingCount = 1
+  assert.deepEqual(ratingCoverage(now), { streets: 4, ratedStreets: 3, unratedStreets: 1, ratings: 4 })
 })
