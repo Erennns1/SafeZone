@@ -1,16 +1,25 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router'
 import { addReport } from '../services/reports.js'
 
 const MIN_LENGTH = 10
 const MAX_LENGTH = 500
 
-// Form to write a short text report about a street. Owner: Serkan.
+// Form to write a short text report about a street or an area. Owner: Serkan.
 // user = the logged in Firebase user.
 function ReportForm({ streetId, user }) {
   const [text, setText] = useState('')
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+
+  const field = useRef(null)
+  const { key, state } = useLocation()
+
+  // "Write a report here" on the map puts the cursor in the form, also when the panel was open already.
+  useEffect(() => {
+    if (state?.writeReport) field.current.focus()
+  }, [key, state])
 
   const length = text.trim().length
   const isValid = length >= MIN_LENGTH && length <= MAX_LENGTH
@@ -42,14 +51,16 @@ function ReportForm({ streetId, user }) {
     <form className="report-form" onSubmit={handleSubmit}>
       <h3>Write a report</h3>
       <textarea
+        ref={field}
+        aria-label="Your report"
         value={text}
         onChange={handleChange}
         maxLength={MAX_LENGTH}
         rows={4}
-        placeholder="What is this street like? For example: dark at night, busy, clean..."
+        placeholder="What is it like here? For example: dark at night, busy, clean..."
       />
       <div className="report-info">
-        <span className="hint">Describe the street, not people. Do not name or accuse anyone.</span>
+        <span className="hint">Describe the place, not people. Do not name or accuse anyone.</span>
         <span className={showInvalid ? 'counter invalid' : 'counter'}>
           {length}/{MAX_LENGTH}
         </span>

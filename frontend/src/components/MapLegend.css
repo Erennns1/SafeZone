@@ -53,6 +53,30 @@
   from { stroke-dashoffset: 6000; }
 }
 
+/* Places outside our streets with reports, and the circle a new report will belong to.
+   The classes start with .map path to win from the street dots. */
+.map path.area-circle,
+.map path.report-circle {
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  fill: var(--link);
+  fill-opacity: 0.15;
+  animation: none;
+  outline: none; /* a click drew a square around the circle, the keyboard never gets here */
+}
+
+.map path.area-circle.open,
+.map path.area-circle:hover,
+.map path.report-circle {
+  stroke-width: 3;
+  fill-opacity: 0.25;
+}
+
+.map-legend .area-key {
+  border: 2px dashed var(--link);
+}
+
 /* A street dot gets a thicker edge under the mouse. */
 .map path.leaflet-interactive {
   transition: stroke-width 0.15s, fill 0.8s; /* the color fades when a new rating comes in */
@@ -64,8 +88,8 @@
 
 .map .leaflet-control-zoom a,
 .map .leaflet-control-attribution,
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
+.map .leaflet-popup-content-wrapper,
+.map .leaflet-popup-tip {
   background: var(--paper);
   color: var(--ink);
 }
@@ -74,8 +98,8 @@
   background: var(--yellow);
 }
 
-.leaflet-container,
-.leaflet-container .leaflet-popup-content {
+.map.leaflet-container,
+.map .leaflet-popup-content {
   font-family: inherit;
   font-size: 15px;
 }
@@ -84,7 +108,7 @@
   background: var(--wall);
 }
 
-.leaflet-container a {
+.map.leaflet-container a {
   color: var(--link);
 }
 

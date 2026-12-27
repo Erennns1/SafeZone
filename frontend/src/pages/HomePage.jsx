@@ -3,20 +3,22 @@ import { Outlet, useLocation, useNavigate, useParams } from 'react-router'
 import MapLegend from '../components/MapLegend.jsx'
 import MapView from '../components/MapView.jsx'
 import SearchBar from '../components/SearchBar.jsx'
+import { watchAreas } from '../services/areas.js'
 import { watchStreets } from '../services/streets.js'
 
 // The 3D map is big, so the browser downloads it only when someone presses 3D.
 const Map3D = lazy(() => import('../components/Map3D.jsx'))
 
 // Home page: a panel on the left, the search bar and the Sarajevo map on the right.
-// The panel (Outlet) is CityPanel, StreetPage, ComparePage or WalkPage. See App.jsx.
+// The panel (Outlet) is CityPanel, StreetPage, AreaPage, ComparePage or WalkPage. See App.jsx.
 // The streets are live: when anyone rates a street, the map and the panel change by themselves.
 // Owner: Yavuz. Search bar: Serkan.
 function HomePage() {
-  const { streetId } = useParams()
+  const { streetId, areaId } = useParams()
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [streets, setStreets] = useState([])
+  const [areas, setAreas] = useState([]) // places with reports outside our streets
   const [loadFailed, setLoadFailed] = useState(false)
   const [familyMode, setFamilyMode] = useState(true)
   const [show3D, setShow3D] = useState(false)
@@ -26,15 +28,17 @@ function HomePage() {
   const [highlight, setHighlight] = useState(null)
 
   useEffect(() => watchStreets(setStreets, () => setLoadFailed(true)), [])
+  // Without the areas the rest of the map still works.
+  useEffect(() => watchAreas(setAreas, console.error), [])
 
-  // On a phone an open street is a sheet over the map. The other panels go under the map.
+  // On a phone an open street or area is a sheet over the map. The other panels go under the map.
   let layout = 'home'
-  if (streetId) layout = 'home with-sheet'
+  if (streetId || areaId) layout = 'home with-sheet'
   else if (pathname !== '/') layout = 'home with-street'
 
   return (
     <div className={layout}>
-      <Outlet context={{ streets, loadFailed, chat, setChat, setHighlight }} />
+      <Outlet context={{ streets, areas, loadFailed, chat, setChat, setHighlight }} />
       <div className="home-map">
         <SearchBar
           streets={streets}
@@ -47,8 +51,10 @@ function HomePage() {
         ) : (
           <MapView
             streets={streets}
+            areas={areas}
             loadFailed={loadFailed}
             streetId={streetId}
+            areaId={areaId}
             familyMode={familyMode}
             highlight={highlight}
           />

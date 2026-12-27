@@ -7,6 +7,7 @@ import { recentReports } from '../src/services/recentReports.js'
 import { lowScores, streetAverages } from '../src/utils/averages.js'
 import { withOffenseType } from '../src/utils/offenseType.js'
 import { pickStop } from '../src/utils/pickStop.js'
+import { areaName, areasFromReports, findPlace, metersBetween, placePath, RADIUS, readArea } from '../src/utils/places.js'
 import { searchStreets } from '../src/utils/searchStreets.js'
 import { areaLabel, withLocation } from '../src/utils/streetLocation.js'
 
@@ -122,4 +123,52 @@ test('low scores list only the rated things below 3', () => {
   assert.deepEqual(lowScores({ avgSafety: 4, avgLighting: 2, avgNoise: 4, avgCleanliness: 4 }), ['lighting 2 / 5'])
   assert.deepEqual(lowScores({ avgSafety: 2.9, avgLighting: 3, avgNoise: 1, avgCleanliness: 5 }), ['safety 2.9 / 5', 'quietness 1 / 5'])
   assert.deepEqual(lowScores({ avgSafety: 0 }), [])
+})
+
+test('a click inside a circle belongs to the nearest street', () => {
+  for (const street of streets) {
+    assert.equal(findPlace(street, streets, []).id, street.id)
+    const near = { lat: street.lat + 0.0002, lng: street.lng }
+    assert.equal(findPlace(near, streets, []).id, street.id)
+  }
+  const vrazova = streets.find(({ id }) => id === 'vrazova')
+  const inside = { lat: vrazova.lat - 149 / 111320, lng: vrazova.lng }
+  const outside = { lat: vrazova.lat - 151 / 111320, lng: vrazova.lng }
+  assert.equal(findPlace(inside, streets, []).type, 'street')
+  assert.equal(findPlace(outside, streets, []).type, 'new')
+})
+
+test('a click outside every circle starts an area, and later clicks join it', () => {
+  const click = { lat: 43.87012, lng: 18.41049 }
+  const created = findPlace(click, streets, [])
+  assert.deepEqual([created.type, created.id], ['new', 'area_43.870_18.410'])
+  assert.ok(metersBetween(click, created) <= RADIUS)
+
+  const areas = [readArea(created.id)]
+  assert.equal(findPlace({ lat: 43.8708, lng: 18.4108 }, streets, areas).id, created.id)
+  assert.equal(findPlace({ lat: 43.8708, lng: 18.4108 }, streets, areas).type, 'area')
+  assert.equal(findPlace({ lat: 43.874, lng: 18.4108 }, streets, areas).type, 'new')
+  assert.equal(areaName(created, streets), '1.1 km from Alipašina')
+  assert.equal(areaName(readArea('area_43.859_18.408'), streets), 'Near Alipašina')
+})
+
+test('areas stay in Sarajevo and never mix with streets', () => {
+  assert.equal(findPlace({ lat: 44.5, lng: 18.4 }, streets, []), null)
+  for (const id of ['telali', 'area_', 'area_44.500_18.400', 'area_43.87_18.41', 'area_43.870_18.410/x']) {
+    assert.equal(readArea(id), null, id)
+  }
+  assert.equal(placePath('telali'), '/street/telali')
+  assert.equal(placePath('area_43.870_18.410'), '/area/area_43.870_18.410')
+})
+
+test('areas come from their visible reports', () => {
+  const streetId = 'area_43.870_18.410'
+  const reports = [
+    { streetId, flagged: false },
+    { streetId, flagged: false },
+    { streetId, flagged: true },
+    { streetId: 'area_43.880_18.410', flagged: true },
+    { streetId: 'telali', flagged: false },
+  ]
+  assert.deepEqual(areasFromReports(reports), [{ id: streetId, lat: 43.87, lng: 18.41, reportCount: 2 }])
 })
