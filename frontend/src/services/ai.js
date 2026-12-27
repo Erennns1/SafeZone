@@ -49,7 +49,7 @@ About the website:
 - Write a report: log in, open the street, write 10 to 500 characters. Anyone who is logged in can flag a bad report, which hides it.
 - Other tools: street search, Plan a walk, Compare streets, 3D map, night colors.
 - Family mode marks streets with registered offender records. Those records are made up for the demo and are not about real people.
-- It is a student project with 25 streets.`
+- It is a student project with streets in all parts of Sarajevo. Most of them have no ratings yet.`
 
 // The answer to a question always comes back in this shape.
 // The AI picks the streets first and then writes about them, so the text and the streets match.
@@ -77,6 +77,9 @@ async function askGemini(rules, data, generationConfig) {
 // goodAt and notGoodAt are worked out here, because the AI sometimes compares numbers wrong.
 function streetForAi(street) {
   const { id, name, ratingCount, avgScore, avgSafety, avgLighting, avgNoise, avgCleanliness } = street
+  // Most streets have no ratings yet, so a short line is enough for them.
+  if (!ratingCount) return { id, name, neighborhood: areaLabel(street), ratingCount: 0 }
+
   const scores = { safety: avgSafety, lighting: avgLighting, quietness: avgNoise, cleanliness: avgCleanliness }
   const names = Object.keys(scores)
   return {
@@ -126,6 +129,8 @@ export async function askGuide(question, streets, chat) {
   )
   const { answer, streetIds } = JSON.parse(json)
   // The AI sometimes names a street and forgets its id, so the text is checked too.
-  const found = streets.filter(({ id, name }) => streetIds.includes(id) || answer.includes(name))
+  // Only for rated streets: Sedrenik and Skenderija are also names of neighborhoods.
+  const found = streets.filter(({ id, name, ratingCount }) =>
+    streetIds.includes(id) || (ratingCount > 0 && answer.includes(name)))
   return { question, text: answer, streets: found }
 }
