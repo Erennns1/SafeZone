@@ -63,6 +63,7 @@
   fill: var(--link);
   fill-opacity: 0.15;
   animation: none;
+  outline: none; /* a click drew a square around the circle, the keyboard never gets here */
 }
 
 .map path.area-circle.open,
