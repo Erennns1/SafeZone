@@ -23,6 +23,7 @@ before(async () => {
   vite = await createServer({
     appType: 'custom',
     logLevel: 'error',
+    cacheDir: 'node_modules/.vite-test', // a running dev server keeps its own cache
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     optimizeDeps: { noDiscovery: true },
     ssr: { noExternal: ['react-leaflet'] },
