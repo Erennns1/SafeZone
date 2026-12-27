@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/map-and-streets.test.js",
+    "test": "node --test tests/map-and-streets.test.js tests/map-clicks.test.js",
     "test:rules": "firebase emulators:exec --only firestore --project demo-safezone \"node --test tests/firestore-rules.test.js\"",
     "dev": "vite",
     "build": "vite build",
