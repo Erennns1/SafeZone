@@ -24,12 +24,16 @@ function AskMap() {
     messages.current.scrollTop = messages.current.scrollHeight
   }, [chat, waitingFor])
 
+  // Loads the AI code when someone is about to ask, so the first answer comes sooner.
+  function getReady() {
+    import('../services/ai.js').catch(console.error)
+  }
+
   async function ask(text) {
     setQuestion('')
     setWaitingFor(text)
     setFailed(false)
     try {
-      // The AI code is downloaded only when someone asks something.
       const { askGuide } = await import('../services/ai.js')
       setChat([...chat, await askGuide(text, streets, chat)])
     } catch (err) {
@@ -48,7 +52,7 @@ function AskMap() {
   const busy = waitingFor !== '' || streets.length === 0
 
   return (
-    <section className="ask-map">
+    <section className="ask-map" onPointerEnter={getReady} onFocus={getReady}>
       <h3>Ask the guide</h3>
       <div className="chat" ref={messages} role="log">
         {chat.map((message, index) => (

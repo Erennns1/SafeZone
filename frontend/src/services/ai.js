@@ -1,5 +1,5 @@
 import { getAI, getGenerativeModel, GoogleAIBackend, Schema, ThinkingLevel } from 'firebase/ai'
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
+import { getToken, initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
 import { collection, getDocs, limit, query, where } from 'firebase/firestore'
 import { auth, db } from '../firebase.js'
 import { recentReports } from './recentReports.js'
@@ -12,7 +12,9 @@ const SITE_KEY = '6LdOdE8uAAAAAEE0_Xbv1Z9lvqCZ1nO7kxNtdSu5'
 if (import.meta.env.DEV) {
   self.FIREBASE_APPCHECK_DEBUG_TOKEN = import.meta.env.VITE_APPCHECK_DEBUG_TOKEN
 }
-initializeAppCheck(auth.app, { provider: new ReCaptchaEnterpriseProvider(SITE_KEY) })
+const appCheck = initializeAppCheck(auth.app, { provider: new ReCaptchaEnterpriseProvider(SITE_KEY) })
+// The check takes about a second, so it starts as soon as this file is loaded.
+getToken(appCheck).catch(console.error)
 
 const SUMMARY_RULES = `You summarize one street for the SafeZone website in 2 short sentences.
 Use only the scores and reports you get. Scores go from 1 (bad) to 5 (good).
@@ -132,7 +134,7 @@ export async function askGuide(question, streets, chat) {
     {
       responseMimeType: 'application/json',
       responseSchema: CHAT_ANSWER,
-      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }, // thinks a little before it answers
+      thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL }, // a fast answer, the rules above are enough
     },
   )
   const { answer, streetIds } = JSON.parse(json)
