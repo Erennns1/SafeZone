@@ -12,6 +12,10 @@ function MapLegend({ familyMode, onFamilyModeChange }) {
             {label}
           </span>
         ))}
+        <span>
+          <i aria-hidden="true" className="area-key" />
+          Area with reports
+        </span>
       </div>
       <label className="family-mode">
         <input type="checkbox" checked={familyMode}

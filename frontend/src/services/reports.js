@@ -2,6 +2,7 @@ import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/fi
 import { db } from '../firebase.js'
 
 // Saves a text report about a street. Owner: Serkan.
+// streetId can also be the id of an area, see utils/places.js.
 // user = the logged in Firebase user (we use user.uid and user.displayName).
 // New reports start with flagged: false; a flagged report is hidden from the list.
 export async function addReport(streetId, user, text) {

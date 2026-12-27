@@ -4,6 +4,7 @@ import { collection, getDocs, query, where } from 'firebase/firestore'
 import { db } from '../firebase.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import { getStreets } from '../services/streets.js'
+import { areaName, placePath, readArea } from '../utils/places.js'
 
 // Profile page: the user's ratings (Dec 19) and reports (Dec 20). Owner: Eren.
 // Only logged in users get here (App.jsx wraps this page in ProtectedRoute).
@@ -117,7 +118,9 @@ function MyReports({ userId }) {
       const streetNames = Object.fromEntries(streets.map((street) => [street.id, street.name]))
       const list = snapshot.docs.map((report) => {
         const data = report.data()
-        return { ...data, id: report.id, streetName: streetNames[data.streetId] || data.streetId }
+        const area = readArea(data.streetId)
+        const placeName = area ? areaName(area, streets) : streetNames[data.streetId] || data.streetId
+        return { ...data, id: report.id, placeName }
       })
       // Sorted here instead of in the query, so Firestore needs no extra index.
       return list.sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0))
@@ -150,12 +153,12 @@ function MyReports({ userId }) {
     <section>
       <h3>My reports ({reports.length})</h3>
       {reports.length === 0 ? (
-        <p>You have not written any reports yet. Open a street to write one.</p>
+        <p>You have not written any reports yet. Open a street or click on the map to write one.</p>
       ) : (
         <ul className="rows">
-          {reports.map(({ id, streetId, streetName, text, createdAt, flagged }) => (
+          {reports.map(({ id, streetId, placeName, text, createdAt, flagged }) => (
             <li key={id}>
-              <Link to={`/street/${encodeURIComponent(streetId)}`}>{streetName}</Link>
+              <Link to={placePath(streetId)}>{placeName}</Link>
               {createdAt && ` · ${createdAt.toDate().toLocaleDateString('en-GB')}`}
               {flagged && ' · hidden after a flag'}
               <p>{text}</p>

@@ -78,7 +78,11 @@ function AboutPage() {
       <h3>Not for targeting anyone</h3>
       <p>
         SafeZone must never be used to find, harass or point at any person. Users cannot add
-        offender records, and reports are about streets, not about people.
+        offender records, and reports are about places, not about people.
+      </p>
+      <p>
+        You can report any spot in Sarajevo, but the map only shows a circle 300 m wide with a rough
+        center. It never marks a single house.
       </p>
 
       <p>

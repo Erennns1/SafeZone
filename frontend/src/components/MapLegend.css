@@ -53,6 +53,29 @@
   from { stroke-dashoffset: 6000; }
 }
 
+/* Places outside our streets with reports, and the circle a new report will belong to.
+   The classes start with .map path to win from the street dots. */
+.map path.area-circle,
+.map path.report-circle {
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  fill: var(--link);
+  fill-opacity: 0.15;
+  animation: none;
+}
+
+.map path.area-circle.open,
+.map path.area-circle:hover,
+.map path.report-circle {
+  stroke-width: 3;
+  fill-opacity: 0.25;
+}
+
+.map-legend .area-key {
+  border: 2px dashed var(--link);
+}
+
 /* A street dot gets a thicker edge under the mouse. */
 .map path.leaflet-interactive {
   transition: stroke-width 0.15s, fill 0.8s; /* the color fades when a new rating comes in */

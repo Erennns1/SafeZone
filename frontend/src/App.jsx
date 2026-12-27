@@ -9,6 +9,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import ComparePage from './pages/ComparePage.jsx'
 import WalkPage from './pages/WalkPage.jsx'
+import AreaPage from './pages/AreaPage.jsx'
 import StreetPage from './pages/StreetPage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
@@ -27,6 +28,7 @@ function App() {
           <Route path="/" element={<HomePage />}>
             <Route index element={<CityPanel />} />
             <Route path="street/:streetId" element={<StreetPage />} />
+            <Route path="area/:areaId" element={<AreaPage />} />
             <Route path="compare" element={<ComparePage />} />
             <Route path="walk" element={<WalkPage />} />
           </Route>
