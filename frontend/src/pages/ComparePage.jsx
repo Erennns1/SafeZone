@@ -13,7 +13,7 @@ function ComparePage() {
 
   // Shows both streets on the map.
   useEffect(() => {
-    setHighlight({ streets: [a, b].filter(Boolean) })
+    setHighlight({ streets: a === b && a ? [a] : [a, b].filter(Boolean) })
     return () => setHighlight(null)
   }, [a, b, setHighlight])
 
@@ -37,7 +37,9 @@ function ComparePage() {
         <StreetSelect label="Second street" streets={streets} value={b?.id ?? ''} onChange={(id) => pick('b', id)} />
       </div>
 
-      {a && b ? (
+      {a && a === b ? (
+        <p role="status" className="city-hint">Choose two different streets to compare.</p>
+      ) : a && b ? (
         <>
           <CompareRow label="Average" left={a.avgScore} right={b.avgScore} />
           {criteria.map(([field, label]) => (
@@ -49,8 +51,9 @@ function ComparePage() {
           </p>
         </>
       ) : (
-        <p className="city-hint">Pick two streets to see which one people rate higher.</p>
+        <p className="city-hint">Pick two streets to compare their scores.</p>
       )}
+      <p className="demo-note">Most ratings are sample data for this demo.</p>
     </div>
   )
 }
