@@ -38,7 +38,11 @@ export async function getMyRating(streetId, userId) {
 
 // Reads every rating of a street and saves the new averages on the street.
 // It never touches offenderCount: offender records do not change the score.
+// Streets without a document have nothing to save, see allStreets in utils/streetLocation.js.
 export async function updateStreetAverages(streetId) {
+  const street = await getDoc(doc(db, 'streets', streetId))
+  if (!street.exists()) return
+
   const snapshot = await getDocs(query(collection(db, 'ratings'), where('streetId', '==', streetId)))
   const ratings = snapshot.docs.map((rating) => rating.data())
   if (ratings.length === 0) return
