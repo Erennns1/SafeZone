@@ -905,10 +905,16 @@ a.sign:active {
   }
 
   .street-sheet:not(.open) .street-city {
-    padding: 12px 16px;
+    padding: 8px 16px;
+    margin-bottom: 4px;
+  }
+
+  .street-sheet:not(.open) .street-score-big {
+    margin-bottom: 0;
   }
 
   .street-sheet .street-sign {
+    overflow-wrap: anywhere;
     padding: 6px 34px 9px;
   }
 
@@ -933,7 +939,25 @@ a.sign:active {
   }
 
   .street-sheet:not(.open) {
-    padding-bottom: 0;
+    height: auto;
+    min-height: min(var(--sheet-height), 75%);
+    max-height: 75%;
+    padding-bottom: 6px;
+    overflow-y: auto;
+  }
+
+  @media (max-width: 360px) {
+    .street-sheet:not(.open) .street-city {
+      padding-block: 4px;
+    }
+
+    .street-sheet:not(.open) .street-sign h2 {
+      font-size: 22px;
+    }
+
+    .street-sheet:not(.open) .street-score-big strong {
+      font-size: 36px;
+    }
   }
 
   .street-sheet:not(.open) .no-ratings {

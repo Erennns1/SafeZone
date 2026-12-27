@@ -22,8 +22,8 @@ function CityPanel() {
       </div>
 
       <p>
-        Looking for a place to stay, rent or buy? See what local residents say about the street
-        before you decide.
+        Explore Sarajevo streets and compare lighting, quietness, cleanliness and safety scores.
+        <strong> Most ratings are sample data entered by our team for this demo.</strong>
       </p>
       <p>
         Something to report? Click that spot on the map, also when it is not one of our streets.

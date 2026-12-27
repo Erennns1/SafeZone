@@ -2,9 +2,9 @@
 const ROUTE_URL = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/'
 
 // Returns the way through the given streets: { points, km, minutes }.
-export async function getWalk(streets) {
+export async function getWalk(streets, signal) {
   const stops = streets.map(({ lat, lng }) => `${lng},${lat}`).join(';')
-  const response = await fetch(`${ROUTE_URL}${stops}?overview=full&geometries=geojson`)
+  const response = await fetch(`${ROUTE_URL}${stops}?overview=full&geometries=geojson`, { signal })
   if (!response.ok) throw new Error(`Route service: ${response.status}`)
 
   const { routes } = await response.json()
